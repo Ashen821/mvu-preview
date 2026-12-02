@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>《安姆大陆》独立战斗与检定沙盒测试器</title>
+  <title>《安姆大陆》离线酒馆模拟器 · 战斗与检定控制台</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -12,11 +12,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     .st-shell {
-      display: flex; flex-direction: column; height: 100dvh; max-width: 720px; margin: 0 auto;
+      display: flex; flex-direction: column; height: 100dvh; max-width: 740px; margin: 0 auto;
       background: #15161c; border-left: 1px solid #2b2933; border-right: 1px solid #2b2933;
     }
     .st-topbar {
-      padding: 9px 13px; background: #101116; border-bottom: 1px solid #2c3547;
+      padding: 8px 12px; background: #101116; border-bottom: 1px solid #2c3547;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       font-size: 13px;
     }
@@ -27,28 +27,117 @@
       border-radius: 6px; padding: 3px 7px; font-size: 11px; outline: none; cursor: pointer;
       max-width: 210px;
     }
+    .st-top-btn {
+      border: 1px solid rgba(148, 163, 184, 0.36); background: #1b202d; color: #cbd5e1;
+      border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+      white-space: nowrap;
+    }
+    .st-top-btn:hover { border-color: #93c5fd; color: #fff; }
+    .st-top-btn.danger-reset {
+      border-color: rgba(248, 113, 113, 0.52); background: rgba(127, 29, 29, 0.35); color: #fecaca;
+    }
+    .st-top-btn.danger-reset:hover {
+      border-color: #f87171; background: rgba(185, 28, 28, 0.55); color: #fff;
+    }
+
     .st-presets {
-      padding: 7px 12px; background: #13141a; border-bottom: 1px solid #262936;
+      padding: 6px 12px; background: #13141a; border-bottom: 1px solid #262936;
       display: flex; align-items: center; gap: 6px; overflow-x: auto; font-size: 11px;
     }
     .st-presets span { color: #9db0c7; white-space: nowrap; }
+    .st-presets-sep { width: 1px; height: 16px; background: #2e3447; flex-shrink: 0; margin: 0 2px; }
     .st-pbtn {
       flex-shrink: 0; border: 1px solid rgba(114, 160, 214, 0.32); background: #1c2230;
       color: #d4e4f7; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;
+      white-space: nowrap;
     }
+    .st-pbtn:hover { border-color: #6eb8ff; color: #fff; }
     .st-pbtn.active {
       border-color: #6eb8ff; background: rgba(54, 128, 224, 0.34); color: #ffffff; font-weight: 700;
     }
-    .st-pbtn.warn { border-color: rgba(236, 175, 78, 0.45); color: #fde68a; }
+    .st-pbtn.ally { border-color: rgba(168, 85, 247, 0.45); background: rgba(68, 28, 108, 0.35); color: #e9d5ff; }
+    .st-pbtn.ally.open { border-color: #c084fc; background: rgba(126, 34, 206, 0.48); color: #fff; font-weight: 700; }
+    .st-pbtn.bag { border-color: rgba(212, 167, 88, 0.45); background: rgba(64, 46, 20, 0.35); color: #fde68a; }
+    .st-pbtn.bag.open { border-color: #facc15; background: rgba(133, 77, 14, 0.5); color: #fff; font-weight: 700; }
+
+    /* Expandable Simulator Panels (Ally Roster / Bag & Equipment) */
+    .sim-drawer {
+      display: none; padding: 9px 12px; background: #12151e;
+      border-bottom: 1px solid rgba(164, 130, 76, 0.38);
+      max-height: 265px; overflow-y: auto; font-size: 11.5px;
+    }
+    .sim-drawer.open { display: block; }
+    .sim-drawer-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 7px; padding-bottom: 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .sim-drawer-title { font-weight: 700; color: #f0d290; font-size: 12px; }
+    .sim-drawer-acts { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .sim-mini-btn {
+      border: 1px solid rgba(148, 163, 184, 0.34); background: #1e2433; color: #dbe7f5;
+      border-radius: 5px; padding: 2px 7px; font-size: 10.5px; cursor: pointer;
+    }
+    .sim-mini-btn:hover { border-color: #93c5fd; color: #fff; }
+    .sim-mini-btn.gold { border-color: rgba(234, 179, 8, 0.45); color: #fde68a; background: rgba(78, 56, 18, 0.4); }
+    .sim-mini-btn.red { border-color: rgba(248, 113, 113, 0.45); color: #fecaca; background: rgba(108, 26, 26, 0.35); }
+    .ally-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .ally-tpl-card {
+      text-align: left; padding: 6px 8px; border-radius: 7px; cursor: pointer;
+      background: rgba(24, 28, 40, 0.85); border: 1px solid rgba(110, 134, 172, 0.28);
+      color: #d8e2f0; display: flex; flex-direction: column; gap: 2px; transition: border-color 0.15s;
+    }
+    .ally-tpl-card:hover { border-color: #93c5fd; }
+    .ally-tpl-card.recruited {
+      border-color: #34d399; background: rgba(16, 72, 52, 0.38); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.25);
+    }
+    .ally-tpl-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .ally-tpl-name { font-weight: 700; color: #f8fafc; font-size: 11.8px; }
+    .ally-tpl-sub { font-size: 10.2px; color: #9db0c7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .role-badge {
+      font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 999px; border: 1px solid;
+    }
+    .role-守护 { color: #bae6fd; background: rgba(14, 116, 144, 0.35); border-color: rgba(56, 189, 248, 0.5); }
+    .role-强攻 { color: #fecaca; background: rgba(153, 27, 27, 0.38); border-color: rgba(248, 113, 113, 0.5); }
+    .role-牵制 { color: #bbf7d0; background: rgba(22, 101, 52, 0.38); border-color: rgba(74, 222, 128, 0.5); }
+    .role-奥术 { color: #e9d5ff; background: rgba(107, 33, 168, 0.38); border-color: rgba(192, 132, 252, 0.5); }
+    .role-辅助 { color: #fef08a; background: rgba(133, 77, 14, 0.42); border-color: rgba(250, 204, 21, 0.5); }
+    .ally-custom-row {
+      margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .sim-input {
+      background: #0d1018; color: #eef2f7; border: 1px solid rgba(132, 168, 214, 0.35);
+      border-radius: 5px; padding: 3px 6px; font-size: 11px; outline: none;
+    }
+    .bag-sec { margin-bottom: 8px; }
+    .bag-sec:last-child { margin-bottom: 0; }
+    .bag-sec-label { font-size: 10.8px; color: #d4b67e; font-weight: 700; margin-bottom: 4px; }
+    .bag-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .bag-chip {
+      font-size: 10.5px; padding: 2px 7px; border-radius: 5px;
+      background: rgba(28, 25, 22, 0.9); border: 1px solid rgba(164, 130, 76, 0.36); color: #ede3cf;
+    }
+    .bag-chip.heal { border-color: rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+    .bag-chip.combat { border-color: rgba(251, 146, 60, 0.45); color: #fed7aa; }
+    .bag-equip-box {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
+    }
+    .bag-equip-card {
+      padding: 5px 7px; border-radius: 6px; background: rgba(18, 21, 30, 0.85);
+      border: 1px solid rgba(140, 109, 63, 0.28); font-size: 10.5px; line-height: 1.45; color: #c7d2e0;
+    }
+    .bag-equip-card strong { color: #f0d290; }
 
     /* Live HUD */
     .hud-wrap {
-      padding: 10px 12px; background: linear-gradient(180deg, #1b1815 0%, #14151c 100%);
+      padding: 9px 12px; background: linear-gradient(180deg, #1b1815 0%, #14151c 100%);
       border-bottom: 1px solid rgba(164, 130, 76, 0.32);
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 7px;
     }
     .hud-enc-box {
-      padding: 9px 11px; border-radius: 9px;
+      padding: 8px 11px; border-radius: 9px;
       background: rgba(22, 18, 16, 0.88); border: 1px solid rgba(164, 130, 76, 0.36);
       display: flex; flex-direction: column; gap: 6px;
     }
@@ -59,7 +148,7 @@
     .hud-enc-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .hud-enc-name { font-size: 13.5px; font-weight: 700; color: #fce9c5; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hud-enc-name { font-size: 13px; font-weight: 700; color: #fce9c5; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .hud-tag {
       font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
       background: rgba(212, 167, 88, 0.2); border: 1px solid rgba(212, 167, 88, 0.45); color: #fde68a;
@@ -68,6 +157,11 @@
     .hud-tag.shield { background: rgba(56, 189, 248, 0.22); border-color: rgba(125, 211, 252, 0.55); color: #bae6fd; }
     .hud-tag.bio { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.42); color: #a7f3d0; }
     .hud-tag.fac { background: rgba(168, 85, 247, 0.2); border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+    .hud-tag.danger-btn { cursor: pointer; user-select: none; }
+    .hud-tag.d-safe { background: rgba(20, 74, 52, 0.55); border-color: rgba(110, 219, 168, 0.5); color: #84e6bd; }
+    .hud-tag.d-unstable { background: rgba(96, 62, 18, 0.58); border-color: rgba(236, 175, 78, 0.55); color: #f6c478; }
+    .hud-tag.d-high { background: rgba(118, 24, 24, 0.68); border-color: rgba(239, 68, 68, 0.58); color: #fca5a5; }
+    .hud-tag.cd { background: rgba(51, 65, 85, 0.55); border-color: rgba(148, 163, 184, 0.42); color: #cbd5e1; }
     .hud-res-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .hud-pip {
       width: 18px; height: 8px; border-radius: 2px;
@@ -83,6 +177,8 @@
     .hud-btn:hover { border-color: #f0c869; background: rgba(74, 54, 28, 0.85); }
     .hud-btn.primary { border-color: #ef4444; background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%); color: #fff; }
     .hud-btn.purple { border-color: rgba(192, 132, 252, 0.55); background: rgba(76, 29, 149, 0.45); color: #f3e8ff; }
+    .hud-btn.rest { border-color: rgba(52, 211, 153, 0.52); background: rgba(16, 78, 56, 0.52); color: #a7f3d0; }
+    .hud-btn.rest:hover { border-color: #6ee7b7; background: rgba(22, 108, 76, 0.65); color: #ecfdf5; }
     .hud-btn.subtle { border-color: rgba(148, 163, 184, 0.35); background: rgba(30, 35, 48, 0.8); color: #cbd5e1; font-weight: 600; }
 
     .hud-party {
@@ -93,10 +189,11 @@
       border: 1px solid rgba(102, 130, 168, 0.24); display: flex; flex-direction: column; gap: 2px;
       font-size: 11px;
     }
+    .hud-char.ally-card { border-color: rgba(168, 85, 247, 0.34); background: rgba(26, 20, 36, 0.84); }
     .hud-char-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .hud-char-name { font-weight: 700; color: #e2eaf5; }
+    .hud-char-name { font-weight: 700; color: #e2eaf5; display: flex; align-items: center; gap: 4px; min-width: 0; }
     .hud-hp {
-      font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; line-height: 1.5;
+      font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; line-height: 1.5; flex-shrink: 0;
     }
     .hp-4 { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
     .hp-3 { background: rgba(234, 179, 8, 0.22); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4); }
@@ -122,8 +219,17 @@
     .log-card.tier-sys    { border-left: 3px solid #c084fc; background: linear-gradient(90deg, rgba(168,85,247,0.08), #1a1c24 35%); }
     .log-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .log-title { font-weight: 700; color: #f3e8d2; font-size: 12.5px; }
+    .log-player {
+      font-size: 11.2px; color: #a5b4fc; background: rgba(49, 46, 129, 0.24);
+      border-left: 2px solid #818cf8; padding: 3px 8px; border-radius: 4px;
+    }
+    .log-story {
+      font-size: 12.2px; color: #f1e6d2; line-height: 1.62;
+      background: rgba(34, 28, 22, 0.56); border: 1px solid rgba(164, 130, 76, 0.22);
+      padding: 6px 9px; border-radius: 6px;
+    }
     .log-formula { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: #9ec5f0; background: rgba(10,13,20,0.65); padding: 4px 7px; border-radius: 5px; }
-    .log-desc { color: #d4dce8; font-size: 11.8px; }
+    .log-desc { color: #c7d2e2; font-size: 11.4px; }
     .log-meta { font-size: 11px; color: #99abc2; display: flex; flex-wrap: wrap; gap: 6px; }
     .log-warn { font-size: 11px; color: #fcd34d; }
 
@@ -164,7 +270,7 @@
 <body>
   <div class="st-shell">
     <div class="st-topbar">
-      <div><strong>《安姆大陆》</strong> · 独立战斗与检定沙盒</div>
+      <div><strong>《安姆大陆》</strong> · 离线酒馆模拟器</div>
       <div class="st-top-tools">
         <select id="locSelect" class="st-loc-select" onchange="applyLocationPreset(this.value)" title="快速切换测试地图与生态">
           <option value="corridor">回响风廊 · 青苔回廊 (山地/无)</option>
@@ -179,16 +285,23 @@
           <option value="mistmarsh">琉璃沙漠 · 迷雾湿地 (沼泽/古遗迹)</option>
           <option value="fogsea">迷雾洋 · 远洋航道 (海域/灰区)</option>
         </select>
+        <button type="button" class="st-top-btn danger-reset" onclick="resetToActivePreset()" title="完全重置为当前预设初始状态（会清除等级、历练、升级点、道具与遭遇进度）">♻️ 完全重置</button>
+        <button type="button" class="st-top-btn" onclick="clearBattleLogs()" title="仅清空战报日志，保留当前队伍进度">🧹 清空日志</button>
       </div>
     </div>
 
     <div class="st-presets">
-      <span>队伍预设：</span>
-      <button type="button" class="st-pbtn active" onclick="applyPreset(this, 'normal')">开局满状态</button>
-      <button type="button" class="st-pbtn" onclick="applyPreset(this, 'crisis')">残血/昏迷/枯竭</button>
-      <button type="button" class="st-pbtn" onclick="applyPreset(this, 'cleric')">含临时援军(牧/圣)</button>
-      <button type="button" class="st-pbtn warn" onclick="clearBattleLogs()">🧹 清空战报</button>
+      <span>预设：</span>
+      <button type="button" class="st-pbtn active" data-preset="normal" onclick="applyPreset(this, 'normal')">开局满状态</button>
+      <button type="button" class="st-pbtn" data-preset="crisis" onclick="applyPreset(this, 'crisis')">残血/昏迷/枯竭</button>
+      <button type="button" class="st-pbtn" data-preset="cleric" onclick="applyPreset(this, 'cleric')">双援军(辅/守)</button>
+      <button type="button" class="st-pbtn" data-preset="allroles" onclick="applyPreset(this, 'allroles')">五职能全援军</button>
+      <span class="st-presets-sep"></span>
+      <button type="button" class="st-pbtn ally" id="btnToggleAllyDrawer" onclick="toggleSimPanel('ally')">🤝 援军编成</button>
+      <button type="button" class="st-pbtn bag" id="btnToggleBagDrawer" onclick="toggleSimPanel('bag')">🎒 行囊档案</button>
     </div>
+
+    <div class="sim-drawer" id="simDrawer"></div>
 
     <div class="hud-wrap" id="battleHud"></div>
 
@@ -200,8 +313,8 @@
       <button type="button" class="st-main-btn dice" onclick="window.__anmuQuickMenu__.openSheet('dice')">🎲 日常检定</button>
     </div>
     <div class="st-composer">
-      <textarea id="send_textarea" placeholder="点上方生成怪开战，或在下方三按钮配好技能/检定后，点右侧「执行本轮」跑真规则结算..."></textarea>
-      <button type="button" id="runTurnBtn" class="st-sim-btn" onclick="executeSandboxTurn()">⚔️ 执行本轮</button>
+      <textarea id="send_textarea" placeholder="可自由写行动正文，或点下方三按钮配好技能/检定/休整/援军，点右侧「执行本轮」跑完整酒馆结算..."></textarea>
+      <button type="button" id="runTurnBtn" class="st-sim-btn" onclick="executeSandboxTurn()">🎲 执行本轮</button>
     </div>
   </div>
 
@@ -222,64 +335,133 @@
       fogsea:      { 当前位置: '迷雾洋 · 远洋航道', 环境状态: '海雾压浪，暗礁隐现', 危险度: '危险', 地形: '海域远洋', 威胁势力: '灰区' },
     };
 
-    const PRESETS = {
-      normal: {
-        世界: { 时间: '深秋 · 清晨', ...LOC_PRESETS.corridor },
-        主角: {
-          姓名: '霍妮特',
-          职业: { 游侠: { 子职: '妖精漫游者', 等级: 7 }, 战士: { 子职: '战斗大师', 等级: 4 } },
-          等级: 11, 生命状态: '完好', 战技骰: 4, 动作如潮: 1, 自然法术位: 7, 高环自然位: 0,
-          历练计数: 0, 升级点数: 0,
-          伙伴: { 流光: '骄傲锐利的银化灵雀鹰，通人性。', 月光: '纯白精灵骏马，只允许霍妮特和米耶尔骑乘的高大母马。' }
-        },
-        同行伙伴: {
-          米耶尔: { 职业: { 法师: { 子职: '防护学派', 等级: 11 } }, 等级: 11, 生命状态: '完好', 常规法术位: 10, 高环法术位: 6, 传奇奥术位: 0, 伙伴: {} },
-          莉娜: { 职业: '游荡者', 等级: 8, 职能: '牵制', 协战技: '双刃掩护', 专属技: '潜行/手弩偷袭', 生命状态: '完好', 能力存留: 4, 伙伴: {} },
-          艾米: { 职业: '战士', 等级: 8, 职能: '守护', 协战技: '护卫援手', 专属技: '月盾庇护', 生命状态: '完好', 能力存留: 4, 伙伴: {} }
-        },
-        临时援军: {},
-        队伍账本: { 物品: { '治疗药水[治疗]': 3, '光辉圣油[战斗]': 2 } },
-        当前遭遇: { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 }
+    const DEFAULT_EQUIP = {
+      hero: {
+        武器: { 斩风与风灵: '风属性对剑，可引动风刃与高速突进', 唤月长弓: '王室传承铁木魔法长弓', 誓言之牙: '嵌抗魅惑绿宝石的防身短匕' },
+        护甲: { 双足飞龙皮甲: '抗黑魔法与物理防护精制皮甲', 符文精金护腕: '极纯精金制，减重卸力并偏折低阶法术' },
+        饰品: { 风之翼戒指: '每日3次意念释放风推、驱雾或缓冲', 月光石手镯: '双生圣殿赠物，蕴含温和月华守护' }
       },
-      crisis: {
-        世界: { 时间: '深秋 · 深夜', ...LOC_PRESETS.deadforest },
-        主角: {
-          姓名: '霍妮特',
-          职业: { 游侠: { 子职: '妖精漫游者', 等级: 7 }, 战士: { 子职: '战斗大师', 等级: 4 } },
-          等级: 11, 生命状态: '重伤', 战技骰: 1, 动作如潮: 0, 自然法术位: 0, 高环自然位: 0,
-          历练计数: 0, 升级点数: 0,
-          伙伴: { 流光: '骄傲锐利的银化灵雀鹰，通人性。', 月光: '纯白精灵骏马，只允许霍妮特和米耶尔骑乘的高大母马。' }
-        },
-        同行伙伴: {
-          米耶尔: { 职业: { 法师: { 子职: '防护学派', 等级: 11 } }, 等级: 11, 生命状态: '昏迷', 常规法术位: 4, 高环法术位: 2, 传奇奥术位: 0, 伙伴: {} },
-          莉娜: { 职业: '游荡者', 等级: 8, 职能: '牵制', 协战技: '双刃掩护', 专属技: '潜行/手弩偷袭', 生命状态: '濒危', 能力存留: 2, 伙伴: {} },
-          艾米: { 职业: '战士', 等级: 8, 职能: '守护', 协战技: '护卫援手', 专属技: '月盾庇护', 生命状态: '轻伤', 能力存留: 0, 伙伴: {} }
-        },
-        临时援军: {},
-        队伍账本: { 物品: { '治疗药水[治疗]': 1, '光辉圣油[战斗]': 1 } },
-        当前遭遇: { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 }
+      mireille: {
+        武器: { 橡木符文长杖: '增幅防护系法术与奥术回蓝', 礼仪细剑与骨柄短匕: '近身防身短兵' },
+        护甲: { 魔力银丝法袍: '秘银丝线编织，偏折元素伤害', 守护之心: '贴身宝物背心，每日自动触发一次保命力场' },
+        饰品: { 静滞之火戒指: '蓝焰水晶戒，内储3次瞬发护盾术', 金丝木竖琴吊坠: '双生圣殿赠物，与霍妮特手镯成对' }
       },
-      cleric: {
-        世界: { 时间: '深秋 · 午后', ...LOC_PRESETS.amber },
-        主角: {
-          姓名: '霍妮特',
-          职业: { 游侠: { 子职: '妖精漫游者', 等级: 7 }, 战士: { 子职: '战斗大师', 等级: 4 } },
-          等级: 11, 生命状态: '完好', 战技骰: 4, 动作如潮: 1, 自然法术位: 7, 高环自然位: 0,
-          历练计数: 0, 升级点数: 0,
-          伙伴: { 流光: '骄傲锐利的银化灵雀鹰，通人性。', 月光: '纯白精灵骏马，只允许霍妮特和米耶尔骑乘的高大母马。' }
-        },
-        同行伙伴: {
-          米耶尔: { 职业: { 法师: { 子职: '防护学派', 等级: 11 } }, 等级: 11, 生命状态: '完好', 常规法术位: 10, 高环法术位: 6, 传奇奥术位: 0, 伙伴: {} },
-          莉娜: { 职业: '游荡者', 等级: 8, 职能: '牵制', 协战技: '双刃掩护', 专属技: '潜行/手弩偷袭', 生命状态: '完好', 能力存留: 4, 伙伴: {} },
-          艾米: { 职业: '战士', 等级: 8, 职能: '守护', 协战技: '护卫援手', 专属技: '月盾庇护', 生命状态: '完好', 能力存留: 4, 伙伴: {} }
-        },
-        临时援军: {
-          伊莱恩: { 职业: '光明领域牧师', 职能: '辅助', 协战技: '圣光激励', 专属技: '月华抚慰', 生命状态: '完好', 能力存留: 5 },
-          霜牙: { 职业: '北境圣武士', 职能: '守护', 协战技: '枪盾联防', 专属技: '银翼战阵', 生命状态: '完好', 能力存留: 4 }
-        },
-        队伍账本: { 物品: { '治疗药水[治疗]': 3, '光辉圣油[战斗]': 2 } },
-        当前遭遇: { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 }
+      lina: {
+        武器: { 王庭对魔双短剑: '轻盈风属性短剑，附微弱破魔', 王庭手弩: '隐蔽速射，常备麻痹箭与睡眠箭' },
+        护甲: { 王庭符文轻皮甲: '加持基础防护与静音符文' },
+        饰品: { 月光守护臂盾: '危急时可激发一瞬偏折法术的净化力场' }
+      },
+      amy: {
+        武器: { 王庭对魔长剑: '精工单手对魔长剑' },
+        护甲: { 王庭符文护卫皮甲: '加持基础防护符文的护卫轻甲' },
+        饰品: { 加厚月光守护臂盾: '受击可震退近身敌人，附微弱暗魔抗性' }
       }
+    };
+
+    const ALLY_ROLE_META = {
+      守护: { icon: '🛡️', basic: '协同护卫', special: '坚守壁垒', desc: '协战+1(优先承伤)｜专属耗2·2轮护盾' },
+      强攻: { icon: '⚔️', basic: '协同突击', special: '破阵强袭', desc: '协战+1｜专属耗3·+2且大小胜追削1韧(失利反噬)' },
+      牵制: { icon: '🌿', basic: '协同扰敌', special: '扼制困敌', desc: '协战+1｜专属耗3·无论胜负必额外削1韧' },
+      奥术: { icon: '🔮', basic: '协同施法', special: '高阶秘术', desc: '协战+1｜专属耗2·+2并计入1项破限源(14/15)' },
+      辅助: { icon: '✨', basic: '激励', special: '抚慰', desc: '协战激励+2｜解锁神导1d4｜短休抚慰耗2全员+2档' },
+    };
+
+    const ALLY_TEMPLATES = [
+      { key: '伊莱恩', 职业: '王庭卫队支队长·战略战士', 职能: '守护', 协战技: '枪盾联防', 专属技: '银翼战阵', 生命状态: '完好', 能力存留: 5 },
+      { key: '巴尔达', 职业: '铜轮符文大师·奇械师', 职能: '守护', 协战技: '雷纹护盾', 专属技: '符文壁垒', 生命状态: '完好', 能力存留: 5 },
+      { key: '伊莎贝拉', 职业: '北境野玫瑰·霜流骑士', 职能: '强攻', 协战技: '霜流斩击', 专属技: '破冰重斩', 生命状态: '完好', 能力存留: 5 },
+      { key: '霜牙', 职业: '雪狼部族·图腾野蛮人', 职能: '强攻', 协战技: '霜嚎扑击', 专属技: '狂狼裂甲', 生命状态: '完好', 能力存留: 5 },
+      { key: '赛拉斯', 职业: '夜枭之冠·幽域游侠', 职能: '牵制', 协战技: '影箭袭扰', 专属技: '无声钉锁', 生命状态: '完好', 能力存留: 5 },
+      { key: '维罗妮卡', 职业: '黑帆女提督·浪客游荡者', 职能: '牵制', 协战技: '潮汐扰袭', 专属技: '渊鳞缚浪', 生命状态: '完好', 能力存留: 5 },
+      { key: '艾尔伦', 职业: '白塔首席贤者·传奇法师', 职能: '奥术', 协战技: '秘法飞弹', 专属技: '星界裂解', 生命状态: '完好', 能力存留: 5 },
+      { key: '卡米拉', 职业: '咒剑魔契·邪术师', 职能: '奥术', 协战技: '蚀骨魔焰', 专属技: '暗影裂隙', 生命状态: '完好', 能力存留: 5 },
+      { key: '艾琳', 职业: '双生圣殿·光明牧师', 职能: '辅助', 协战技: '圣光激励', 专属技: '月华抚慰', 生命状态: '完好', 能力存留: 5 },
+      { key: '卡利斯托', 职业: '星弦乐师·魅惑诗人', 职能: '辅助', 协战技: '星弦赞歌', 专属技: '宁神琴韵', 生命状态: '完好', 能力存留: 5 },
+    ];
+
+    const cloneAllyFromTemplate = tpl => ({
+      职业: tpl.职业, 职能: tpl.职能, 协战技: tpl.协战技, 专属技: tpl.专属技,
+      生命状态: tpl.生命状态 || '完好', 能力存留: tpl.能力存留 ?? 5
+    });
+
+    const buildBasePreset = (locKey, timeStr, extraAllies = {}, overrides = {}) => {
+      const base = {
+        世界: { 时间: timeStr, ...LOC_PRESETS[locKey] },
+        主角: {
+          姓名: '霍妮特',
+          职业: { 游侠: { 子职: '妖精漫游者', 等级: 7 }, 战士: { 子职: '战斗大师', 等级: 4 } },
+          等级: 11, 当前状态: '精力充沛，随车队踏上归途', 生命状态: '完好',
+          战技骰: 4, 动作如潮: 1, 自然法术位: 7, 高环自然位: 0,
+          历练计数: 0, 升级点数: 0,
+          装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.hero)),
+          伙伴: { 流光: '骄傲锐利的银化灵雀鹰，通人性。', 月光: '纯白精灵骏马，只允许霍妮特和米耶尔骑乘的高大母马。' }
+        },
+        同行伙伴: {
+          米耶尔: {
+            职业: { 法师: { 子职: '防护学派', 等级: 11 } }, 等级: 11, 生命状态: '完好',
+            常规法术位: 10, 高环法术位: 6, 传奇奥术位: 0,
+            装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.mireille)), 伙伴: {}
+          },
+          莉娜: {
+            职业: '游荡者', 等级: 8, 职能: '牵制', 协战技: '双刃掩护', 专属技: '潜行/手弩偷袭',
+            生命状态: '完好', 能力存留: 4,
+            装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.lina)), 伙伴: {}
+          },
+          艾米: {
+            职业: '战士', 等级: 8, 职能: '守护', 协战技: '护卫援手', 专属技: '月盾庇护',
+            生命状态: '完好', 能力存留: 4,
+            装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.amy)), 伙伴: {}
+          }
+        },
+        临时援军: JSON.parse(JSON.stringify(extraAllies)),
+        队伍账本: {
+          货币: { 金币: 120, 魔晶: { 晶砂管: 2, 魔晶片: 1, 魔晶珠: 0, 完整原石: 0 } },
+          物品: {
+            '治疗药水[治疗]': 3,
+            '光辉圣油[战斗]': 2,
+            高纯度精金锭: 1,
+            晨曦之火: 1,
+            月之叹息: 1,
+            黑炉堡封印碎片: 1
+          }
+        },
+        当前遭遇: { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 }
+      };
+      if (overrides.hero) Object.assign(base.主角, overrides.hero);
+      if (overrides.mireille) Object.assign(base.同行伙伴.米耶尔, overrides.mireille);
+      if (overrides.lina) Object.assign(base.同行伙伴.莉娜, overrides.lina);
+      if (overrides.amy) Object.assign(base.同行伙伴.艾米, overrides.amy);
+      if (overrides.items) base.队伍账本.物品 = overrides.items;
+      return base;
+    };
+
+    const pickAllyMap = keys => {
+      const m = {};
+      for (const k of keys) {
+        const t = ALLY_TEMPLATES.find(x => x.key === k);
+        if (t) m[t.key] = cloneAllyFromTemplate(t);
+      }
+      return m;
+    };
+
+    const PRESET_LABELS = {
+      normal: '开局满状态',
+      crisis: '残血/昏迷/枯竭',
+      cleric: '双援军(辅/守)',
+      allroles: '五职能全援军'
+    };
+
+    const PRESETS = {
+      normal: buildBasePreset('corridor', '深秋 · 清晨', {}),
+      crisis: buildBasePreset('deadforest', '深秋 · 深夜', {}, {
+        hero: { 当前状态: '带伤突围，气息略乱', 生命状态: '重伤', 战技骰: 1, 动作如潮: 0, 自然法术位: 0, 高环自然位: 0 },
+        mireille: { 生命状态: '昏迷', 常规法术位: 4, 高环法术位: 2, 传奇奥术位: 0 },
+        lina: { 生命状态: '濒危', 能力存留: 2 },
+        amy: { 生命状态: '轻伤', 能力存留: 0 },
+        items: { '治疗药水[治疗]': 1, '光辉圣油[战斗]': 1 }
+      }),
+      cleric: buildBasePreset('amber', '深秋 · 午后', pickAllyMap(['艾琳', '伊莱恩'])),
+      allroles: buildBasePreset('obsidian', '深秋 · 黄昏', pickAllyMap(['伊莱恩', '伊莎贝拉', '赛拉斯', '艾尔伦', '艾琳']))
     };
 
     const simGetExpThreshold = heroLv => {
@@ -394,12 +576,14 @@
     };
     const simEsc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&#34;');
     const simStripTag = s => String(s || '').replace(/\s*[\[【](?:治疗|战斗)[\]】]\s*/g, '').trim() || String(s || '');
+    const simSanitizeAllyKey = s => String(s ?? '').replace(/[()（）/\\|｜\s]+/g, '').trim();
 
     let activePresetKey = 'normal';
     let currentStat = JSON.parse(JSON.stringify(PRESETS.normal));
-    let currentEnemyMeta = null; // { hook, tag, scaleNote, affixNote, mode }
+    let currentEnemyMeta = null;
     let battleRound = 0;
     let battleLogs = [];
+    let openSimPanel = ''; // '' | 'ally' | 'bag'
 
     window.Mvu = {
       getMvuData: async () => ({ stat_data: currentStat })
@@ -411,10 +595,28 @@
       return !enemy || /^(无|暂无|none|安全|平静|-)$/i.test(enemy) || cr <= 0;
     }
 
+    function getDangerLevel(world) {
+      const raw = String((world && world['危险度']) || '安全').trim();
+      if (/危险/.test(raw)) return '危险';
+      if (/不稳定|不稳/.test(raw)) return '不稳定';
+      return '安全';
+    }
+
     function syncAllUI() {
       if (window.__anmuQuickMenu__) window.__anmuQuickMenu__.setStatCache(currentStat);
+      renderSimDrawer();
       renderBattleHud();
       renderBattleLogs();
+      const allyBtn = document.getElementById('btnToggleAllyDrawer');
+      const bagBtn = document.getElementById('btnToggleBagDrawer');
+      const allyCnt = Object.keys(currentStat['临时援军'] || {}).length;
+      if (allyBtn) {
+        allyBtn.textContent = allyCnt > 0 ? `🤝 援军(${allyCnt})` : '🤝 援军编成';
+        allyBtn.classList.toggle('open', openSimPanel === 'ally');
+      }
+      if (bagBtn) {
+        bagBtn.classList.toggle('open', openSimPanel === 'bag');
+      }
       const runBtn = document.getElementById('runTurnBtn');
       if (runBtn) {
         const inC = !isPeacefulStat(currentStat['当前遭遇']);
@@ -435,21 +637,302 @@
       renderBattleLogs();
     }
 
+    function toggleSimPanel(panel) {
+      openSimPanel = openSimPanel === panel ? '' : panel;
+      syncAllUI();
+    }
+
+    function renderSimDrawer() {
+      const el = document.getElementById('simDrawer');
+      if (!el) return;
+      if (!openSimPanel) {
+        el.classList.remove('open');
+        el.innerHTML = '';
+        return;
+      }
+      el.classList.add('open');
+      if (openSimPanel === 'ally') {
+        const allies = currentStat['临时援军'] || {};
+        const cards = ALLY_TEMPLATES.map(t => {
+          const on = Boolean(allies[t.key]);
+          const roleMeta = ALLY_ROLE_META[t.职能] || ALLY_ROLE_META.强攻;
+          return `
+            <button type="button" class="ally-tpl-card${on ? ' recruited' : ''}" onclick="toggleAllyTemplate('${t.key}')" title="${simEsc(roleMeta.desc)}">
+              <div class="ally-tpl-top">
+                <span class="ally-tpl-name">${on ? '✓ ' : ''}${simEsc(t.key)}</span>
+                <span class="role-badge role-${simEsc(t.职能)}">${roleMeta.icon} ${simEsc(t.职能)}</span>
+              </div>
+              <div class="ally-tpl-sub">${simEsc(t.职业)}</div>
+              <div class="ally-tpl-sub">协战：${simEsc(t.协战技)} ｜ 专属：${simEsc(t.专属技)}</div>
+            </button>
+          `;
+        }).join('');
+        const customExtras = Object.entries(allies).filter(([k]) => !ALLY_TEMPLATES.some(t => t.key === k));
+        const customHtml = customExtras.length
+          ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;">${customExtras.map(([k, v]) => `<button type="button" class="sim-mini-btn red" onclick="dismissAllyByName('${simEsc(k)}')">✕ 移出自定义援军：${simEsc(k)}(${simEsc(v.职能)})</button>`).join('')}</div>`
+          : '';
+        el.innerHTML = `
+          <div class="sim-drawer-head">
+            <span class="sim-drawer-title">🤝 临时援军编成（覆盖 DND 五大职能 · 增删不影响当前进度）</span>
+            <div class="sim-drawer-acts">
+              <button type="button" class="sim-mini-btn gold" onclick="recruitFiveRoleSquad()">✨ 一键配齐五职能</button>
+              <button type="button" class="sim-mini-btn red" onclick="clearAllAllies()">🚪 清空援军</button>
+              <button type="button" class="sim-mini-btn" onclick="toggleSimPanel('')">收起</button>
+            </div>
+          </div>
+          <div class="ally-grid">${cards}</div>
+          ${customHtml}
+          <div class="ally-custom-row">
+            <span style="color:#9db0c7;">自定义入队：</span>
+            <input id="customAllyName" class="sim-input" style="width:90px;" placeholder="人名(如:莱昂)">
+            <select id="customAllyRole" class="sim-input">
+              <option value="守护">🛡️ 守护</option>
+              <option value="强攻">⚔️ 强攻</option>
+              <option value="牵制">🌿 牵制</option>
+              <option value="奥术">🔮 奥术</option>
+              <option value="辅助">✨ 辅助</option>
+            </select>
+            <input id="customAllyJob" class="sim-input" style="width:120px;" placeholder="职业/头衔(可选)">
+            <button type="button" class="sim-mini-btn gold" onclick="addCustomAlly()">➕ 加入队伍</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (openSimPanel === 'bag') {
+        const ledger = currentStat['队伍账本'] || { 货币: { 金币: 0, 魔晶: {} }, 物品: {} };
+        const cur = ledger['货币'] || { 金币: 0, 魔晶: {} };
+        const cry = cur['魔晶'] || {};
+        const items = ledger['物品'] || {};
+        const hero = currentStat['主角'] || {};
+        const comps = currentStat['同行伙伴'] || {};
+        const itemChips = Object.entries(items).filter(([, v]) => Number(v) > 0).map(([k, v]) => {
+          const isH = /[\[【]治疗[\]】]/.test(k);
+          const isC = /[\[【]战斗[\]】]/.test(k);
+          return `<span class="bag-chip${isH ? ' heal' : isC ? ' combat' : ''}">${simEsc(k)} ×${v}</span>`;
+        }).join('') || '<span style="color:#78889e;">行囊为空</span>';
+
+        const formatEquipCard = (title, obj) => {
+          const eq = (obj && obj['装备']) || {};
+          const pts = (obj && obj['伙伴']) || {};
+          const w = Object.keys(eq['武器'] || {}).join('、') || '无';
+          const a = Object.keys(eq['护甲'] || {}).join('、') || '无';
+          const t = Object.keys(eq['饰品'] || {}).join('、') || '无';
+          const p = Object.keys(pts).join('、');
+          return `<div class="bag-equip-card"><strong>${simEsc(title)}</strong><br>武器：${simEsc(w)}<br>护甲：${simEsc(a)}<br>饰品：${simEsc(t)}${p ? `<br>伙伴：${simEsc(p)}` : ''}</div>`;
+        };
+
+        el.innerHTML = `
+          <div class="sim-drawer-head">
+            <span class="sim-drawer-title">🎒 队伍行囊 · 武装与沙盒快捷补给（不重置进度）</span>
+            <div class="sim-drawer-acts">
+              <button type="button" class="sim-mini-btn" onclick="toggleSimPanel('')">收起</button>
+            </div>
+          </div>
+          <div class="bag-sec">
+            <div class="bag-sec-label">💰 财库与快捷测试补给</div>
+            <div class="bag-chips" style="align-items:center;">
+              <span class="bag-chip">金币 ${cur['金币'] || 0}</span>
+              <span class="bag-chip">晶砂管 ${cry['晶砂管'] || 0}</span>
+              <span class="bag-chip">魔晶片 ${cry['魔晶片'] || 0}</span>
+              <span class="bag-chip">魔晶珠 ${cry['魔晶珠'] || 0}</span>
+              <span class="bag-chip">原石 ${cry['完整原石'] || 0}</span>
+              <button type="button" class="sim-mini-btn gold" onclick="simBagAdjust('heal', 1)">+1 治疗药水</button>
+              <button type="button" class="sim-mini-btn gold" onclick="simBagAdjust('combat', 1)">+1 光辉圣油</button>
+              <button type="button" class="sim-mini-btn" onclick="simBagAdjust('gold', 50)">+50 金币</button>
+              <button type="button" class="sim-mini-btn" onclick="simBagAdjust('exp', 4)">+4 历练</button>
+              <button type="button" class="sim-mini-btn gold" onclick="simBagAdjust('pt', 1)">+1 升级点</button>
+            </div>
+          </div>
+          <div class="bag-sec">
+            <div class="bag-sec-label">📦 随身行囊物品</div>
+            <div class="bag-chips">${itemChips}</div>
+          </div>
+          <div class="bag-sec">
+            <div class="bag-sec-label">🛡️ 常驻全员武装与伙伴</div>
+            <div class="bag-equip-box">
+              ${formatEquipCard('霍妮特', hero)}
+              ${formatEquipCard('米耶尔', comps['米耶尔'])}
+              ${formatEquipCard('莉娜', comps['莉娜'])}
+              ${formatEquipCard('艾米', comps['艾米'])}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function simBagAdjust(kind, amount) {
+      const ledger = currentStat['队伍账本'] || (currentStat['队伍账本'] = { 货币: { 金币: 0, 魔晶: {} }, 物品: {} });
+      const items = ledger['物品'] || (ledger['物品'] = {});
+      const cur = ledger['货币'] || (ledger['货币'] = { 金币: 0, 魔晶: {} });
+      if (kind === 'heal') {
+        items['治疗药水[治疗]'] = (Number(items['治疗药水[治疗]']) || 0) + amount;
+      } else if (kind === 'combat') {
+        items['光辉圣油[战斗]'] = (Number(items['光辉圣油[战斗]']) || 0) + amount;
+      } else if (kind === 'gold') {
+        cur['金币'] = Math.max(0, (Number(cur['金币']) || 0) + amount);
+      } else if (kind === 'exp') {
+        const res = simApplyExpGain(amount);
+        pushLog({
+          cls: 'tier-sys',
+          title: `✨ 沙盒调试 · 注入历练 +${amount}`,
+          desc: `当前历练 ${res.exp}/${res.threshold}，可用升级点 ${res.pts}${res.gainedPts > 0 ? `（刚刚进位解锁 +${res.gainedPts} 点！）` : ''}。`
+        });
+      } else if (kind === 'pt') {
+        currentStat['主角']['升级点数'] = Math.max(0, (Number(currentStat['主角']['升级点数']) || 0) + amount);
+      }
+      syncAllUI();
+    }
+
+    function toggleAllyTemplate(key) {
+      const allies = currentStat['临时援军'] || (currentStat['临时援军'] = {});
+      const tpl = ALLY_TEMPLATES.find(t => t.key === key);
+      if (!tpl) return;
+      if (allies[key]) {
+        delete allies[key];
+        pushLog({
+          cls: 'tier-sys',
+          title: `🚪 临时援军离队 · ${key}`,
+          story: simFormatText(simPickText('allyLeave'), { ally: key, role: tpl.职能, loc: currentStat.世界.当前位置 }),
+          desc: `${key}（${tpl.职能}）已暂离队伍，其余角色进度不受影响。`
+        });
+      } else {
+        allies[key] = cloneAllyFromTemplate(tpl);
+        pushLog({
+          cls: 'tier-win',
+          title: `🤝 临时援军入队 · ${key}（${tpl.职能}）`,
+          story: simFormatText(simPickText('allyJoin'), { ally: key, job: tpl.职业, role: tpl.职能, loc: currentStat.世界.当前位置 }),
+          desc: `职业：${tpl.职业} ｜ 协战技：${tpl.协战技} ｜ 专属技：${tpl.专属技} ｜ 能力存留：5/5`
+        });
+      }
+      syncAllUI();
+    }
+
+    function dismissAllyByName(name) {
+      const allies = currentStat['临时援军'] || {};
+      if (!allies[name]) return;
+      const role = allies[name]['职能'] || '援军';
+      delete allies[name];
+      pushLog({
+        cls: 'tier-sys',
+        title: `🚪 临时援军离队 · ${name}`,
+        story: simFormatText(simPickText('allyLeave'), { ally: name, role, loc: currentStat.世界.当前位置 })
+      });
+      syncAllUI();
+    }
+
+    function recruitFiveRoleSquad() {
+      const allies = currentStat['临时援军'] || (currentStat['临时援军'] = {});
+      const picks = ['伊莱恩', '伊莎贝拉', '赛拉斯', '艾尔伦', '艾琳'];
+      const added = [];
+      for (const k of picks) {
+        const tpl = ALLY_TEMPLATES.find(t => t.key === k);
+        if (tpl && !allies[k]) {
+          allies[k] = cloneAllyFromTemplate(tpl);
+          added.push(`${k}(${tpl.职能})`);
+        }
+      }
+      if (added.length > 0) {
+        pushLog({
+          cls: 'tier-win',
+          title: '🤝 五大职能临时援军集结完毕',
+          story: '盾枪、重剑、暗箭、奥火与圣光次第汇入阵中，整支队伍的战力脉络瞬间饱满起来。',
+          desc: `新入队：${added.join('、')}（保留全部当前进度）。`
+        });
+      }
+      syncAllUI();
+    }
+
+    function clearAllAllies() {
+      const allies = currentStat['临时援军'] || {};
+      const names = Object.keys(allies);
+      if (names.length === 0) return;
+      currentStat['临时援军'] = {};
+      pushLog({
+        cls: 'tier-sys',
+        title: '🚪 临时援军全员离队',
+        story: `${names.join('、')}在路口向众人抱拳致意，各自踏上归途，营地重归原本的四人编队。`
+      });
+      syncAllUI();
+    }
+
+    function addCustomAlly() {
+      const nameEl = document.getElementById('customAllyName');
+      const roleEl = document.getElementById('customAllyRole');
+      const jobEl = document.getElementById('customAllyJob');
+      const cleanName = simSanitizeAllyKey(nameEl ? nameEl.value : '');
+      if (!cleanName) return;
+      const role = (roleEl && roleEl.value) || '强攻';
+      const meta = ALLY_ROLE_META[role] || ALLY_ROLE_META.强攻;
+      const job = (jobEl && jobEl.value.trim()) || `${role}系自由冒险者`;
+      const allies = currentStat['临时援军'] || (currentStat['临时援军'] = {});
+      allies[cleanName] = {
+        职业: job, 职能: role, 协战技: meta.basic, 专属技: meta.special,
+        生命状态: '完好', 能力存留: 5
+      };
+      if (nameEl) nameEl.value = '';
+      if (jobEl) jobEl.value = '';
+      pushLog({
+        cls: 'tier-win',
+        title: `🤝 自定义援军入队 · ${cleanName}（${role}）`,
+        story: simFormatText(simPickText('allyJoin'), { ally: cleanName, job, role, loc: currentStat.世界.当前位置 }),
+        desc: `职业：${job} ｜ 协战技：${meta.basic} ｜ 专属技：${meta.special} ｜ 能力存留：5/5`
+      });
+      syncAllUI();
+    }
+
     function applyPreset(btn, key) {
       activePresetKey = key || 'normal';
-      document.querySelectorAll('.st-pbtn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.st-pbtn[data-preset]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-preset') === activePresetKey);
+      });
       currentStat = JSON.parse(JSON.stringify(PRESETS[activePresetKey] || PRESETS.normal));
       currentEnemyMeta = null;
       battleRound = 0;
       const sel = document.getElementById('locSelect');
       if (sel) {
-        sel.value = activePresetKey === 'crisis' ? 'deadforest' : activePresetKey === 'cleric' ? 'amber' : 'corridor';
+        sel.value = activePresetKey === 'crisis' ? 'deadforest' : activePresetKey === 'cleric' ? 'amber' : activePresetKey === 'allroles' ? 'obsidian' : 'corridor';
       }
       pushLog({
         cls: 'tier-sys',
-        title: `🔄 已载入队伍预设：${activePresetKey === 'crisis' ? '残血/昏迷/枯竭' : activePresetKey === 'cleric' ? '含临时援军(牧/圣)' : '开局满状态'}`,
-        desc: `当前位于【${currentStat.世界.当前位置}】（${currentStat.世界.地形} / 势力:${currentStat.世界.威胁势力}）。点上方「🎲 生成当地怪」即可开战测试。`
+        title: `🔄 已切换队伍预设：${PRESET_LABELS[activePresetKey] || activePresetKey}`,
+        desc: `当前位于【${currentStat.世界.当前位置}】（${currentStat.世界.危险度}｜${currentStat.世界.地形}｜势力:${currentStat.世界.威胁势力}）。提示：顶部「♻️ 完全重置」会复位进度，下方「🌙 便捷长休」仅作游戏内恢复。`
+      });
+      syncAllUI();
+    }
+
+    function resetToActivePreset() {
+      currentStat = JSON.parse(JSON.stringify(PRESETS[activePresetKey] || PRESETS.normal));
+      currentEnemyMeta = null;
+      battleRound = 0;
+      battleLogs = [];
+      const ta = document.getElementById('send_textarea');
+      if (ta) ta.value = '';
+      const sel = document.getElementById('locSelect');
+      if (sel) {
+        sel.value = activePresetKey === 'crisis' ? 'deadforest' : activePresetKey === 'cleric' ? 'amber' : activePresetKey === 'allroles' ? 'obsidian' : 'corridor';
+      }
+      pushLog({
+        cls: 'tier-sys',
+        title: `♻️ 沙盒已完全重置：${PRESET_LABELS[activePresetKey] || activePresetKey}`,
+        desc: '已将等级、历练计数、升级点数、道具账本、临时援军与战报全部恢复为该预设的开局初始状态。'
+      });
+      syncAllUI();
+    }
+
+    function cycleDangerLevel() {
+      const order = ['安全', '不稳定', '危险'];
+      const cur = getDangerLevel(currentStat.世界);
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      currentStat.世界.危险度 = next;
+      pushLog({
+        cls: 'tier-sys',
+        title: `⚠️ 区域危险度切换：${cur} → ${next}`,
+        desc: next === '安全'
+          ? '安全区：日常探索与休整零突发遇敌，DC19+ 失手仅触发负伤或戒备。'
+          : next === '不稳定'
+            ? '不稳定区：探索暗骰遇敌 1/10（重度警戒 50%），DC19+ 失手突发遇敌 25%。'
+            : '危险区：探索暗骰遇敌 1/5（重度警戒 75%），DC19+ 失手突发遇敌 50%，休整有 1/8 几率遇袭！'
       });
       syncAllUI();
     }
@@ -460,8 +943,9 @@
       Object.assign(currentStat.世界, p);
       pushLog({
         cls: 'tier-sys',
-        title: `🗺️ 切换测试场景：${p.当前位置}`,
-        desc: `地形：${p.地形} ｜ 威胁势力：${p.威胁势力} ｜ 危险度：${p.危险度}`
+        title: `🗺️ 切换场景：${p.当前位置}`,
+        story: `众人循着地标行至【${p.当前位置}】，四周${p.环境状态}。`,
+        desc: `危险度：${p.危险度} ｜ 地形：${p.地形} ｜ 威胁势力：${p.威胁势力}`
       });
       syncAllUI();
     }
@@ -476,7 +960,7 @@
       startEncounterWithPick(pick);
     }
 
-    function startEncounterWithPick(pick) {
+    function startEncounterWithPick(pick, extraHeader) {
       const cr = Math.max(1, Math.round(Number(pick.cr) || 8));
       const res = simEnemyMaxRes(cr);
       const dispName = pick.tag && pick.tag !== '原生' ? `${pick.name}（${pick.tag}）` : pick.name;
@@ -502,15 +986,16 @@
       battleRound = 0;
       const extra = [pick.scaleNote, pick.affixNote].filter(Boolean).join('｜');
       pushLog({
-        cls: 'tier-sys',
-        title: `${pick.mode === '纯随机' ? '🌀 纯随机开怪' : '🎲 当地遭遇开启'} · ${dispName}`,
+        cls: 'tier-crisis',
+        title: extraHeader || `${pick.mode === '纯随机' ? '🌀 纯随机开怪' : '🎲 当地遭遇开启'} · ${dispName}`,
         formula: `锁定 总体CR=${cr} ｜ 初始韧性=${res}/${res} ｜ 来源=${pick.slotLabel || currentStat.世界.地形}`,
-        desc: `${pick.hook || '敌对目标已现身。'}${extra ? '（' + extra + '）' : ''}`
+        story: simFormatText(simPickText('exploreEncounter'), { enemy: dispName, loc: currentStat.世界.当前位置 }) + (pick.hook ? `（${pick.hook}）` : ''),
+        desc: extra ? `特殊词条：${extra}` : ''
       });
       syncAllUI();
     }
 
-    function quickRetreat() {
+    function quickRetreat(playerNote = '') {
       if (isPeacefulStat(currentStat['当前遭遇'])) return;
       const oldName = currentStat['当前遭遇']['当前敌人'];
       currentStat['当前遭遇'] = { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 3, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 };
@@ -518,9 +1003,20 @@
       pushLog({
         cls: 'tier-sys',
         title: `🏃 撤退 / 脱离遭遇（第 ${battleRound} 轮结束）`,
-        desc: `队伍从【${oldName}】的攻势下脱离接触，遭遇三字段清零，进入 3 轮暗骰冷却。`
+        playerNote,
+        story: simFormatText(simPickText('combatRetreat'), { enemy: oldName, loc: currentStat.世界.当前位置 }),
+        desc: `遭遇三字段已清零，进入 3 轮暗骰冷却（冷静探索 3 轮内不会触发区域遇敌）。`
       });
       battleRound = 0;
+      syncAllUI();
+    }
+
+    function quickLongRest() {
+      if (!isPeacefulStat(currentStat['当前遭遇'])) {
+        pushLog({ cls: 'tier-warn', title: '⚠️ 战斗中无法长休', desc: '请先击败当前敌人或点击「🏃 撤退」脱战后再行休整。' });
+        return;
+      }
+      runRestSimulation('长休整备', { safeQuickRest: true });
       syncAllUI();
     }
 
@@ -572,6 +1068,10 @@
           </div>
         `;
       } else {
+        const dLv = getDangerLevel(world);
+        const dCls = dLv === '危险' ? 'd-high' : dLv === '不稳定' ? 'd-unstable' : 'd-safe';
+        const encCd = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
+        const cdTag = encCd > 0 ? `<span class="hud-tag cd" title="战后冷静期，每推进一轮探索或休整减1">🕊️ 冷却 ${encCd}轮</span>` : '';
         const alertLv = Math.max(0, Math.min(2, Math.round(Number(enc['警戒状态'] || 0))));
         const alertTag = alertLv === 1
           ? `<span class="hud-tag" style="background:rgba(146,94,20,0.38);color:#fde68a;border-color:rgba(245,158,11,0.45);">⚠️ 轻度戒备</span>`
@@ -583,8 +1083,10 @@
             <div class="hud-enc-top">
               <div class="hud-enc-name">
                 <span>🧭 ${simEsc(world['当前位置'])}</span>
+                <span class="hud-tag danger-btn ${dCls}" onclick="cycleDangerLevel()" title="点击循环切换区域危险度（安全 / 不稳定 / 危险）">${simEsc(dLv)} ↻</span>
                 <span class="hud-tag bio">地形·${simEsc(world['地形'] || '未定')}</span>
                 <span class="hud-tag fac">势力·${simEsc(world['威胁势力'] || '无')}</span>
+                ${cdTag}
                 ${alertTag}
               </div>
               <span style="font-size:11px;color:#90a4be;">平静探索期</span>
@@ -592,18 +1094,19 @@
             <div class="hud-actions">
               <button type="button" class="hud-btn" onclick="quickSpawnMonster('local')">🎲 生成当地怪开战</button>
               <button type="button" class="hud-btn purple" onclick="quickSpawnMonster('random')">🌀 纯随机盲盒开战</button>
-              <button type="button" class="hud-btn subtle" onclick="applyPreset(null, activePresetKey)">♻️ 重置满状态</button>
+              <button type="button" class="hud-btn rest" onclick="quickLongRest()" title="游戏内安全营地长休：按当前等级回满伤势与所有槽位，完整保留等级、历练、升级点、援军与行囊">🌙 便捷长休</button>
+              <button type="button" class="hud-btn subtle" onclick="runExploreTurn('')" title="推进一轮日常探索：递减暗骰冷却并按当前危险度与警戒状态掷区域遇敌暗骰">🧭 探索推进</button>
             </div>
           </div>
         `;
       }
 
-      const makeCharCard = (name, hp, resStr) => {
+      const makeCharCard = (nameHtml, hp, resStr, extraCls = '') => {
         const idx = simHpToIdx(hp);
         return `
-          <div class="hud-char">
+          <div class="hud-char ${extraCls}">
             <div class="hud-char-top">
-              <span class="hud-char-name">${simEsc(name)}</span>
+              <span class="hud-char-name">${nameHtml}</span>
               <span class="hud-hp hp-${idx}">${simEsc(SIM_HP_TIERS[idx])}</span>
             </div>
             <div class="hud-char-res">${simEsc(resStr)}</div>
@@ -624,16 +1127,23 @@
       heroResParts.push(`历练${hero['历练计数'] || 0}/${heroExpThresh}`);
       heroResParts.push(`升级点${hero['升级点数'] || 0}`);
 
-      const bagSummary = Object.entries(items).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${simStripTag(k)}×${v}`).join(' · ') || '无消耗品';
+      const bagSummary = Object.entries(items).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${simStripTag(k)}×${v}`).slice(0, 3).join(' · ') || '无消耗品';
       const cards = [
-        makeCharCard(`${hero['姓名'] || '霍妮特'} Lv.${hero['等级'] || 11}`, hero['生命状态'], heroResParts.join(' · ')),
-        makeCharCard(`米耶尔 Lv.${mireille['等级'] || 11}`, mireille['生命状态'], `常规${mireille['常规法术位']} · 高环${mireille['高环法术位']} · 传奇${mireille['传奇奥术位']}`),
-        makeCharCard(`莉娜(牵制) Lv.${lina['等级'] || 8}`, lina['生命状态'], `存留 ${lina['能力存留']}/${simGuardReserveMax(lina['等级'])} · ${bagSummary}`),
-        makeCharCard(`艾米(守护) Lv.${amy['等级'] || 8}`, amy['生命状态'], `存留 ${amy['能力存留']}/${simGuardReserveMax(amy['等级'])}`),
+        makeCharCard(simEsc(`${hero['姓名'] || '霍妮特'} Lv.${hero['等级'] || 11}`), hero['生命状态'], heroResParts.join(' · ')),
+        makeCharCard(simEsc(`米耶尔 Lv.${mireille['等级'] || 11}`), mireille['生命状态'], `常规${mireille['常规法术位']} · 高环${mireille['高环法术位']} · 传奇${mireille['传奇奥术位']}`),
+        makeCharCard(simEsc(`莉娜(牵制) Lv.${lina['等级'] || 8}`), lina['生命状态'], `存留 ${lina['能力存留']}/${simGuardReserveMax(lina['等级'])} · ${bagSummary}`),
+        makeCharCard(simEsc(`艾米(守护) Lv.${amy['等级'] || 8}`), amy['生命状态'], `存留 ${amy['能力存留']}/${simGuardReserveMax(amy['等级'])}`),
       ];
       for (const [ak, av] of Object.entries(allies)) {
         if (!av || typeof av !== 'object') continue;
-        cards.push(makeCharCard(`${ak}(${av['职能'] || '援军'})`, av['生命状态'], `存留 ${av['能力存留']}/5 · ${av['协战技'] || '协战'}/${av['专属技'] || '专属'}`));
+        const role = av['职能'] || '强攻';
+        const rMeta = ALLY_ROLE_META[role] || ALLY_ROLE_META.强攻;
+        cards.push(makeCharCard(
+          `${simEsc(ak)} <span class="role-badge role-${simEsc(role)}">${rMeta.icon}${simEsc(role)}</span>`,
+          av['生命状态'],
+          `存留 ${av['能力存留']}/5 · ${av['协战技'] || rMeta.basic}/${av['专属技'] || rMeta.special}`,
+          'ally-card'
+        ));
       }
 
       hud.innerHTML = `${encHtml}<div class="hud-party">${cards.join('')}</div>`;
@@ -645,11 +1155,12 @@
       if (battleLogs.length === 0) {
         stream.innerHTML = `
           <div class="log-card tier-sys">
-            <div class="log-head"><span class="log-title">🛡️ 独立离线战斗 & 检定沙盒就绪</span></div>
+            <div class="log-head"><span class="log-title">🛡️ 《安姆大陆》离线酒馆模拟器已就绪</span></div>
+            <div class="log-story">风廊石阶尚带晨露，随行伙伴整装待发。你既可以直接开怪演练完整 D20 战局，也可以在探索、日常检定、休整与升级间连贯推进。</div>
             <div class="log-desc">
-              1. 点击上方 <strong>🎲 生成当地怪开战</strong>（或 <strong>🌀 纯随机盲盒开战</strong>），也可切顶部下拉框换不同地图生态。<br>
-              2. 开战后，点下方 <strong>⚔️ 战术指令</strong> / <strong>🧭 局势与成长</strong> 选好本轮动作（不选即纯平攻），再点 <strong>⚔️ 结算本轮</strong>，即刻按 <code>910 / 930 / EncounterGuard</code> 真规则结算伤害、韧性、反扑、守护壁垒与资源消耗！<br>
-              3. 非战斗期也可点 <strong>🎲 日常检定</strong> 或 <strong>🧭 休整</strong>，点 <strong>🎲 执行本轮</strong> 直接验证检定与回血。
+              1. <strong>独立可玩循环</strong>：点击 <strong>🧭 探索推进</strong>（或直接在输入框写行动点 <strong>🎲 执行本轮</strong>）触发暗骰遇敌与冷却推进；点击 <strong>🎲 生成当地怪开战</strong> 可按地图生态即时接敌。<br>
+              2. <strong>全功能角色卡测试</strong>：点上方 <strong>🤝 援军编成</strong> 自由搭配五大 DND 职能援军，点 <strong>🎒 行囊档案</strong> 查看全员武装/补给道具，点底部三按钮可测试战术/休整/升级/援军入离队/八项日常检定与打点善后。<br>
+              3. <strong>恢复 vs 重置</strong>：中部 <strong>🌙 便捷长休</strong> 为游戏内恢复（保留历练、等级与行囊）；顶部 <strong>♻️ 完全重置</strong> 才会彻底清空进度回到预设开局。
             </div>
           </div>
         `;
@@ -658,7 +1169,9 @@
       stream.innerHTML = battleLogs.map(item => `
         <div class="log-card ${item.cls || 'tier-sys'}">
           <div class="log-head"><span class="log-title">${simEsc(item.title)}</span>${item.badge ? `<span class="hud-tag">${simEsc(item.badge)}</span>` : ''}</div>
+          ${item.playerNote ? `<div class="log-player">📝 ${simEsc(item.playerNote)}</div>` : ''}
           ${item.formula ? `<div class="log-formula">${simEsc(item.formula)}</div>` : ''}
+          ${item.story ? `<div class="log-story">${simEsc(item.story)}</div>` : ''}
           ${item.desc ? `<div class="log-desc">${simEsc(item.desc)}</div>` : ''}
           ${item.meta ? `<div class="log-meta">${simEsc(item.meta)}</div>` : ''}
           ${item.warn ? `<div class="log-warn">${simEsc(item.warn)}</div>` : ''}
@@ -666,7 +1179,275 @@
       `).join('');
     }
 
-    function runRestSimulation(restItem) {
+    const SIM_TEXT_BANK = {
+      // —— 战斗五阶与特殊机制 ——
+      combatBigWin: [
+        '剑风与奥弧交错成网，{enemy}的攻势瞬间被彻底拆解，露出的破绽遭到毁灭性打击，我方滴血未沾！',
+        '趁{enemy}换气失衡的一瞬，全队默契合围抢占先机，凌厉一击直接洞穿敌阵，压得对方步步溃退。',
+        '银锋掠影伴随炽烈法流齐落，{enemy}仓促招架却连退数步，阵脚大乱而我方毫发无伤！',
+        '这一轮配合宛如演练过千百遍，攻守转换滴水不漏，{enemy}的防线在正面碰撞中被生生撕开大口！',
+        '压倒性的势头席卷战场，{enemy}刚蓄起的反扑姿态便被迎面打散，全队从容收势无一人挂彩。'
+      ],
+      combatWin: [
+        '我方稳扎稳打步步紧逼，{enemy}左支右绌难以招架，被结实削去一截气势。',
+        '精准的佯攻逼出空档，紧随其后的主攻稳稳命中{enemy}要害，战局朝有利方向倾斜。',
+        '冷光与法纹交织推进，{enemy}被迫连连后撤格挡，我方队形严密毫发未损。',
+        '众人借地利交替压制，打乱了{enemy}的进攻节奏，稳稳攥住场上主动权。',
+        '几记干净利落的连击撕开{enemy}外层防御，敌势明显受挫，我方全员保持完好节奏。'
+      ],
+      combatClashHeavy: [
+        '双方寸土不让硬拼一记，高阶底牌硬生生在{enemy}的防线上撕开缺口，气浪散尽后我方无人受伤。',
+        '激烈的对撞令空气震颤，我方凭重手投入强行压过{enemy}半筹，磨掉其一分韧性且全身而退。',
+        '战局一时难分高下，好在关键爆发顶住了正面冲击，反手在{enemy}身上留下深刻创痕。',
+        '刀光法焰轰然相抵，双方各退半步，{enemy}硬吃一记重招后气息微乱，我方仍稳守阵线。'
+      ],
+      combatClashEven: [
+        '你来我往间火星四溅，{enemy}与我方试探招架各有攻守，谁也没能讨到实质便宜。',
+        '攻防在电光火石间连换数招，双方气机相互抵消，战局陷入紧绷的拉锯僵持。',
+        '{enemy}凶猛反扑被及时架住，我方的反击同样被对方险险避开，场面暂时胶着。',
+        '剑鸣与低吼回荡在战场上空，双方都在寻找下一拍致命破绽，这一轮平分秋色。'
+      ],
+      combatClashHurt: [
+        '硬碰硬的惨烈交锋中，{enemy}借蛮力与凶性硬扛着撕开防线一角，战场溅起寒星与血色。',
+        '双方贴身缠斗难解难分，{enemy}不惜以伤换伤强行突进，擦破了我方侧翼防线。',
+        '就在气浪掀飞尘土的刹那，{enemy}从死角挥出的反击擦中我方阵型，留下刺痛的伤痕。',
+        '强敌压境之下格挡略慢半拍，虽未让{enemy}占尽上风，我方阵中仍有人被迫吃下暗亏。'
+      ],
+      combatClashShield: [
+        '惨烈对撞的余波呼啸袭来，{shield}稳立阵前张开守护壁垒，硬生生将所有冲击化于无形！',
+        '{enemy}趁乱挥出的狠招撞上厚重光壁，火花炸裂间被{shield}稳稳兜住，身后同伴安然无恙。',
+        '千钧一发之际，{shield}横身挡在要冲，巍然不动的壁障替全队吞下了全部反震力道。',
+        '狂暴劲风拍打在壁垒之上发出沉闷轰鸣，{shield}寸步未退，保得众人全员免伤！'
+      ],
+      combatLoss: [
+        '{enemy}抓住了我方衔接的微小间隙反客为主，凶悍反扑打散了前排节奏，阵中有人负伤！',
+        '对方攻势陡然变招，我方仓促回防仍慢了一线，被{enemy}连贯压制逼入下风。',
+        '烟尘翻涌间{enemy}猛然突刺，撕裂了原本严密的阵型，众人被迫后撤重整防线。',
+        '原本看准的空档竟是陷阱，{enemy}顺势反咬一口，锋锐劲气扫过令我方阵脚受挫。',
+        '强敌借势猛攻压得众人喘不过气，防线出现裂口，只能咬牙顶住这波反扑。'
+      ],
+      combatLossShield: [
+        '{enemy}的猛烈反扑眼看就要扫中后排，{shield}迎身顶上以守护壁垒死死架住，独自咽下闷痛代承一档伤势！',
+        '危急时刻{shield}沉肩举壁挡住致命锋芒，震裂的虎口渗出鲜血，却牢牢护住身后众人毫发无伤。',
+        '护盾在重击下泛起剧烈涟漪，{shield}咬紧牙关独自硬抗冲击，替全队扛下了本轮受挫！',
+        '{shield}一步未退地迎向{enemy}的狂攻，将大半杀意引向自己，壁垒虽震荡却依旧巍然未碎。'
+      ],
+      combatCrisis: [
+        '战局骤然恶化！{enemy}爆发出骇人杀机，狂风暴雨般的重击席卷全场，防线霎时险象环生！',
+        '预判彻底落空，{enemy}的致命杀招迎面倾泻而下，轰鸣声中我方多人被余波掀飞受创！',
+        '压迫感骤然拉满，{enemy}抓住致命破绽连续强攻，沉重的打击令全队陷入苦战危局！',
+        '一道刺目寒芒撕开战场，我方格挡被震偏，{enemy}趁势连环重创数人，形势万分凶险！',
+        '空气仿佛凝固了一瞬，{enemy}的倾力重击狠狠砸入阵心，众人仓皇招架仍付出惨重代价。'
+      ],
+      combatCrisisShield: [
+        '毁灭性的重击轰然砸落！{shield}拼尽全力顶起壁垒护住身后众人，随着清脆的崩裂声护盾碎散，本人硬生生代承两档重创！',
+        '{enemy}的绝杀一击几乎要吞没全队，{shield}怒喝一声死守阵眼，壁障寸寸龟裂直至轰然粉碎，以一身重创换来全员生机！',
+        '狂暴冲击将地面犁出深痕，{shield}的守护壁垒在极限承压下彻底碎裂，鲜血顺着臂甲滴落，却硬是没让敌人越雷池半步！',
+        '伴随刺耳的碎裂鸣响，{shield}用残破的护盾替全队吃下最凶险的一击，脚步踉跄却保住了阵型不散。'
+      ],
+      combatDesperation: [
+        '负伤的{enemy}彻底激发出困兽凶性，不顾伤势爆发猛烈反扑！',
+        '{enemy}眼中闪过疯狂厉色，压榨残余气力掀起一波悍不畏死的绝地反攻！',
+        '察觉自身防线告急，{enemy}骤然切换凶狠杀招，攻势瞬间暴涨一截！'
+      ],
+      combatBreakerBonus: [
+        '强攻手趁胜追击，沉重斩击硬生生再凿掉敌方一格防线！',
+        '乘对方立足未稳，强攻破阵再下一城，额外撕开敌方韧性！',
+        '霸道猛攻如重锤落石，顺势扩大战果追加削韧！'
+      ],
+      combatBreakerRecoil: [
+        '强攻势头过猛未能收住，反被敌方借力震伤自身。',
+        '破阵突进落空露出空门，强攻手吃下反震闷亏。',
+        '一味猛冲撞上硬茬，强攻手反遭余劲挫伤。'
+      ],
+      combatControl: [
+        '精妙的牵制封死了退路，无论正面胜负都硬生生磨掉敌方一格韧性。',
+        '刁钻的袭扰与控场精准奏效，稳稳削弱了敌方的架势与韧性。',
+        '暗箭与困锁步步紧逼，迫使对手分神应付，必削一韧！'
+      ],
+      combatVictory: [
+        '最后一击精准落定，{enemy}哀嚎一声轰然倒地，弥漫战场的杀意随之散去！',
+        '随着防线彻底崩塌，{enemy}再无反抗之力，众人在微风中缓缓收起兵刃。',
+        '胜负已分！{enemy}在连绵攻势下土崩瓦解，战场重归寂静。',
+        '尘埃落定，{enemy}颓然败退，流光在半空盘旋清鸣，宣告这场硬仗告捷！',
+        '最后一丝韧性应声而碎，{enemy}彻底溃败，大家彼此交换了一个如释重负的眼神。'
+      ],
+      combatRetreat: [
+        '众人默契掷出烟幕与风压掩护，借地形掩体干脆利落地甩开了{enemy}的追击。',
+        '霍妮特低声下令交替断后，一行人沿着小径疾步撤离，很快摆脱了{enemy}的视线。',
+        '米耶尔扬手立起一道短暂障壁拖住脚步，全队趁隙脱离与{enemy}的缠斗。',
+        '见势不对果断收拢阵型后撤，很快将{enemy}的怒吼甩在身后远处。'
+      ],
+      // —— 日常检定：八大技能 × 四阶结果 ——
+      checks: {
+        体能: {
+          crit: ['{actor}发力如游龙惊风，举重若轻地越过险阻，落地时气息丝毫不乱，甚至顺手替同伴探清了落脚点。', '{actor}筋骨绷紧一气呵成，不仅利落完成了高难度动作，还为全队省下大半气力。', '{actor}借势腾跃翻身，动作干脆得无可挑剔，赢得同伴由衷的赞叹。'],
+          solid: ['{actor}稳稳发力撑过阻碍，步履沉稳地达成了目标。', '{actor}呼吸均匀、发力干脆，顺利翻越障碍并站稳了脚跟。', '{actor}凭扎实身手稳妥推进，没有给险恶地形留任何可乘之机。'],
+          partial: ['{actor}咬牙发力总算勉强过关，虽弄得尘土满身、手臂微微发酸，好在目的已经办成。', '{actor}中途脚下微滑，急忙扣住岩棱才险险拉回重心，气喘吁吁地勉强达成目标。', '{actor}费了比预想更多的力气才搬开阻碍，指节磨得发红，总算没有功亏一篑。'],
+          fail: ['{actor}脚下碎石突然松脱，力道用老却没能借上巧劲，整个人狼狈地滑落半步。', '{actor}发力过猛反而被地形卡住重心，行动骤然受阻，惹出不小的动静。', '{actor}试探着攀越却遭遇湿滑暗面，险些踩空，只能被迫停手另寻他法。']
+        },
+        侦察: {
+          crit: ['{actor}目光如鹰隼扫过全场，不仅第一时间锁死了暗处异动，连对方人数、退路与薄弱环节都看得一清二楚。', '{actor}敏锐捕捉到风中一丝反常的尘息与反光，抢先洞悉全局，为队伍赢得宝贵先机。', '{actor}居高临下细察四周，连阴影里微不可察的伏线也无所遁形。'],
+          solid: ['{actor}耐心观察片刻，顺利辨认出前方的可疑痕迹与安全路线。', '{actor}目光沉静地扫过角落，很快发现了关键线索并低声示警。', '{actor}借光影变化分辨出真假动静，稳妥摸清了周边情形。'],
+          partial: ['{actor}隐约察觉到几处不对劲的蛛丝马迹，虽未能看透全貌，但也足以避开明面上的坑。', '{actor}凝神远眺半晌，勉强辨出大致轮廓，只是细节仍有些模糊不清。', '{actor}抓住了关键一瞥，却差点漏掉侧翼盲区，好在及时补救了回来。'],
+          fail: ['{actor}被光线与雾气误导，盯错了方向，反倒忽略了近在咫尺的异常。', '{actor}搜寻半天一无所获，反而因为探身过久暴露了行迹轮廓。', '{actor}眼前晃过的影子搅乱了判断，没能看穿藏在暗处的隐患。']
+        },
+        求生: {
+          crit: ['{actor}俯身捻起一撮泥土便断出了痕迹新旧与去向，不仅寻得绝佳捷径，还顺手避开了隐秘瘴气带。', '{actor}顺着风向、苔藓与兽径推演，像在自家后院般游刃有余地规划出最稳妥的行程。', '{actor}精准辨明野外水源、脚印与天气走向，连潜伏的野兽巢穴都提前绕得干干净净。'],
+          solid: ['{actor}熟练辨认出前人的足迹与地标，稳稳带着队伍走在正确路线上。', '{actor}很快找到背风干燥的落脚点，并理清了周遭的野外线索。', '{actor}凭借丰富的荒野经验化解了路途隐患，行程顺利推进。'],
+          partial: ['{actor}绕了小半段弯路才重新接上正轨，鞋靴沾满泥泞，好在终究没有迷失方向。', '{actor}辨认出的踪迹中途断了一截，费了不少周折才勉强拼出大致去向。', '{actor}勉强避开了最糟糕的泥沼，却也耽误了些许时辰。'],
+          fail: ['{actor}错判了风向与岔路标记，带着队伍一头扎进了棘手的死角。', '{actor}踩碎了本该留作参照的足迹，野外线索就此中断，局面陡生变数。', '{actor}误入了地势低洼的危险地带，脚下湿滑难行，处处透着不妙。']
+        },
+        潜行: {
+          crit: ['{actor}如一缕融进暮色的轻风，踩过落叶与碎石竟未发出一丝声响，完美绕至目标盲区。', '{actor}借着阴影与风声掩护悄然移动，连近在数步外的耳目也毫无察觉，还顺手摸清了巡逻间隙。', '{actor}收敛气息步履无痕，鬼魅般完成了潜入与观察。'],
+          solid: ['{actor}贴着暗影边缘稳步挪移，顺利避开了沿途的视线与暗哨。', '{actor}把握住巡视转身的空档轻巧掠过，行迹保持得滴水不漏。', '{actor}压低身形屏息潜行，安稳抵达了预定位置。'],
+          partial: ['{actor}衣摆差点挂住凸起的枯枝，好在反应极快按住了声响，虚惊一场地勉强潜过。', '{actor}在阴影间挪动时略显仓促，惹得远方哨声微微一顿，幸好很快又恢复了平静。', '{actor}勉强藏住了身形，但不得不放弃最理想的观察角度。'],
+          fail: ['{actor}靴底碾过一块松动碎瓦，清脆的响动瞬间划破寂静！', '{actor}移动时机慢了半拍，身形在晃动的火光下拉出一道扎眼的影子。', '{actor}不慎碰倒了堆在墙角的杂物，闷响立刻引来了警觉的注视。']
+        },
+        巧手: {
+          crit: ['{actor}指尖微旋间机括轻鸣，锁芯与机关在几息之内应声而开，连暗藏的防盗针簧都被顺手卸得干干净净。', '{actor}手法灵巧得令人目不暇接，不仅利落完成了精细操作，还完好保留了机关原貌不留破绽。', '{actor}听声辨位精准拨动卡榫，轻描淡写便攻克了这处棘手装置。'],
+          solid: ['{actor}稳住呼吸逐一拨开卡扣，伴随着清脆一响，机关顺利解开。', '{actor}手腕轻巧灵动，有条不紊地完成了精细处理。', '{actor}找准了受力窍门，稳妥而安静地达成了目的。'],
+          partial: ['{actor}试探了好几次才摸清内部结构，虽把工具别得微微发弯，好在终究将它弄开了。', '{actor}在最后一刻手腕轻抖，险些触发暗栓，有惊无险地勉强办妥。', '{actor}费了一番手脚才解开死结，动作虽不够利落，结果总算过关。'],
+          fail: ['{actor}指尖一滑，探针卡死在缝隙里发出刺耳刮擦，暗藏的反制机括骤然弹动！', '{actor}误判了机关顺序，咔哒一声错响令局面陡然生变。', '{actor}手劲失了准头，非但没能得手，反而触动了不该碰的部位。']
+        },
+        交涉: {
+          crit: ['{actor}一番话进退得体、切中对方要害，不仅让对方爽快松口，还顺带套出了意料之外的隐秘消息。', '{actor}笑意从容气度非凡，寥寥数语便化解了剑拔弩张的气氛，赢得对方由衷敬重。', '{actor}精准拿捏住对方软肋与利益诉求，谈笑间便将局面引向最有利的方向。'],
+          solid: ['{actor}条理清晰、不卑不亢地陈述利害，顺利说服对方点头应允。', '{actor}措辞圆融且分寸得当，交谈很快朝着预期方向推进。', '{actor}凭真诚与筹码打动了对方，稳稳谈妥了此事。'],
+          partial: ['{actor}磨破了嘴皮子才让对方勉强松口，虽答应了核心条件，却也附带了一点小小的刁难。', '{actor}几经周旋总算把话说圆，对方神色虽仍有几分狐疑，但还是放行了。', '{actor}让出少许面子才换来合作意向，事情勉强谈成。'],
+          fail: ['{actor}一句话无意间戳中对方逆鳞，对方脸色骤沉，原本松动的口风瞬间封死。', '{actor}试探的意图太过明显，反而激起了对方的高度戒心与敌意。', '{actor}谈话彻底陷入僵局，对方冷哼一声挥手示意周围人提高戒备。']
+        },
+        奥秘: {
+          crit: ['{actor}指尖轻触魔纹便洞悉了整座法阵的回路核心，不仅安全解析其奥秘，还顺势梳理了一缕精纯魔流。', '{actor}眼中银光微闪，一眼看穿残存施法痕迹的学派与破绽，连隐藏的触发条件也了然于胸。', '{actor}以扎实深厚的奥术造诣精准共鸣，毫不费力便解开了其中的高阶玄机。'],
+          solid: ['{actor}凝神感应魔力脉动，很快辨明了法术性质与稳妥的应对方式。', '{actor}顺着符文走向耐心推演，顺利解开了眼前的奥术谜题。', '{actor}稳健引导魔流试探，准确掌握了这股异常能量的底细。'],
+          partial: ['{actor}费神推演了半晌，总算勉强读懂了法阵的大致功用，只是额角渗出细汗、精神略感疲惫。', '{actor}压制住魔纹一阵轻微躁动，有惊无险地完成了粗略辨识。', '{actor}只摸清了表层回路，虽足够应付当下，深层奥秘仍笼罩在迷雾中。'],
+          fail: ['{actor}探出的感知撞上紊乱的魔力乱流，反震激得符文爆出一蓬刺目火花！', '{actor}错判了核心符文的极性，魔力回路瞬间反噬乱鸣，局面陷入被动。', '{actor}刚触碰法纹便引发剧烈魔压震荡，不得不仓促抽身避险。']
+        },
+        医疗: {
+          crit: ['{actor}手法沉稳精准，清创、止血与镇痛一气呵成，不仅迅速稳住了伤势，还几乎没有浪费多余药材。', '{actor}一眼辨出创口附带的暗伤与毒素，对症施治之下伤者脸色肉眼可见地缓和下来。', '{actor}细腻而果断的救治宛如圣殿医官亲临，令伤痛大为减轻。'],
+          solid: ['{actor}冷静清理伤口并敷药包扎，伤势很快得到妥善控制。', '{actor}有条不紊地完成止血与固本处理，稳住了伤者的气息。', '{actor}熟练配制药膏敷上患处，痛苦随之逐渐平息。'],
+          partial: ['{actor}手忙脚乱地止住了最要紧的出血，包扎略显粗糙，但总算勉强稳住了局势。', '{actor}反复调整药量才令症状稍缓，过程颇为惊险。', '{actor}勉强处理好了外伤，却耗费了比平时更多的心力。'],
+          fail: ['{actor}不慎打翻了药瓶，手忙脚乱间没能压住伤势反复，药材白白损毁一份！', '{actor}误判了伤势里的残留毒理，急救未能奏效反而让情况更加棘手。', '{actor}慌乱中绷带与药粉缠作一团，救治一时受挫。']
+        }
+      },
+      // —— 休整、探索、善后、援军、升级 ——
+      restLong: [
+        '夜色渐深，营火噼啪作响。精灵们盘膝进入四个小时的静谧冥想，同伴们也轮值安眠，天明时全员精气神焕然一新。',
+        '寻得一处避风安稳的营地整夜休整，草药清香混着晨露气息驱散了连日疲惫，所有伤痛与法力皆已平复如初。',
+        '一夜无事安眠，翌晨微风拂过营帐，众人的伤势尽数愈合，战技与法术位重新蓄满巅峰状态。',
+        '月光静静洒在营地边缘，流光栖在枝头放哨，月光安静啃着草料；充分休整后全队重回全盛姿态。'
+      ],
+      restShortPlain: [
+        '众人借片刻空档靠岩喘息、擦拭兵刃、活动筋骨，紧绷的神经与体力迅速回暖。',
+        '短暂驻足饮水调息，霍妮特重新校准弓弦与剑势，近卫们也趁机恢复了些许战备余力。',
+        '十几分钟的安静休整令众人缓过劲来，呼吸重归平稳，随时可以应对下一场变故。'
+      ],
+      restShortNature: [
+        '霍妮特轻吟自然祷词，柔和的翠绿微光伴随草木清息拂过全队，众人身上的创口肉眼可见地收拢愈合。',
+        '一缕温和的圣树灵脉魔力在营地间流转，抚平了血瘀与酸痛，全员伤势明显好转。',
+        '自然魔力化作细碎萤光落在伤口处，清凉舒缓，替众人拔除了大半疲惫与痛楚。'
+      ],
+      restShortPotion: [
+        '众人分饮清冽的治疗药水，暖流瞬间涌向四肢百骸，翻卷的皮肉与暗伤迅速平复一截。',
+        '清创涂药、绑紧绷带，灵验的伤药很快见效，队伍整体的战损压力顿时轻了不少。',
+        '淡红色的炼金药液入喉微苦却效力强劲，疲惫与伤势随之缓和。'
+      ],
+      restShortBoth: [
+        '自然疗愈的翠光与精制伤药相辅相成，双管齐下之下连重创都迅速结痂平复，全员气色大振！',
+        '先以伤药拔除创口淤滞，再以自然法术温养经脉，极高效率的救治让队伍迅速重拾战力。',
+        '药香与灵光交融在短暂的营地间，众人伤口接连愈合两档，重新挺直了脊背。'
+      ],
+      restShortAlly: [
+        '{ally}展开温和耀眼的抚慰圣光，如春风般包裹整支队伍，沉重的伤势瞬间被大步拉回！',
+        '{ally}低声吟诵安抚祝词，清澄光辉洗去血污与痛楚，全员伤势一举恢复两档。',
+        '在{ally}的悉心抚慰下，原本摇摇欲坠的伤员很快稳住呼吸，脸上重新恢复血色。'
+      ],
+      restAmbush: [
+        '营火尚未燃旺，暗处突然传来令人毛骨悚然的异响——敌袭打断了休整，众人只得带伤仓促拔剑迎敌！',
+        '守夜的警哨骤然拉响！休整被迫硬生生中断，还没来得及恢复半点体力，危机已扑面而来！',
+        '阴影中寒光乍现，潜伏已久的猎食者挑准了众人松懈的一刻发动突袭，休整功亏一篑！',
+        '一阵刺耳破风声划破寂静，休整被迫中止，众人只能顶着残余状态立刻迎战！'
+      ],
+      exploreSafe: [
+        '一行人沿着【{loc}】平稳前行，市声与风声交织，沿途风平浪静并无异状。',
+        '众人缓步穿过【{loc}】，路旁商旅往来如常，流光在檐角略作盘旋便落回肩头。',
+        '微风拂面，【{loc}】一带秩序井然，大家趁机稍作观察，顺带记下了几条实用小路。',
+        '这一程走得颇为顺遂，【{loc}】四周安宁祥和，丝毫不见杀机逼近。'
+      ],
+      exploreWild: [
+        '众人保持警戒穿行在【{loc}】，风声掠过草木石隙，暂时未发现直接敌踪。',
+        '霍妮特压低手势示意队伍慢行，仔细绕开几处可疑兽迹后，安然走过了这一段【{loc}】。',
+        '四周气氛虽透着几分压抑，但众人队形严密，一路有惊无险地向前推进了一程。',
+        '远方隐约传来低沉回响，好在并未逼近；大家绷紧神经稳步越过了这片险地。',
+        '莉娜前出探路后打了个安全手势，队伍踩着碎石与枯叶悄悄推进了一段路程。'
+      ],
+      exploreEncounter: [
+        '前方阴影骤然一动，杀气瞬间锁死了队伍去路——{enemy}从【{loc}】的险恶地势中现身扑来！',
+        '空气陡然绷紧，流光发出一声急促尖鸣示警！转瞬之间，{enemy}已横亘在队伍正前方！',
+        '一阵刺骨寒意袭上脊背，还没等脚步停稳，{enemy}便裹挟凶势冲破雾霭袭来！',
+        '暗处潜伏的威胁终于按捺不住，{enemy}骤然发难，战斗一触即发！'
+      ],
+      bribeClear: [
+        '几枚沉甸甸的金币悄然易手，原本紧盯着这边的目光顿时松动下来，四周的戒备气息很快消散无踪。',
+        '一番体面周到的打点与赔礼后，方才惹出的风波被迅速按平，巡哨与眼线纷纷转开了视线。',
+        '亮出足够的诚意与报酬，原本剑拔弩张的僵局立时冰消瓦解，队伍重获行动自由。',
+        '妥善善后后，街巷与营地间的紧绷气氛骤然舒缓，先前的戒备彻底解除。'
+      ],
+      allyJoin: [
+        '「看来你们正缺个帮手。」{ally}（{job}）大步走入阵中，干脆利落地归入{role}席位，与众人并肩而立。',
+        '在【{loc}】会合后，{ally}拍了拍随身武装，爽快表示愿以{role}之职暂随队伍同行助阵。',
+        '随着{ally}加入队列，这支队伍的{role}一环立刻有了可靠支柱，全员士气一振。',
+        '{ally}微微颔首致意，迅速熟悉了众人的战术暗号，随时准备在战场上发挥{role}专长。'
+      ],
+      allyLeave: [
+        '{ally}向众人郑重道别，身影很快消融在【{loc}】的路口远方，留下一句来日再会。',
+        '同行的一程告一段落，{ally}收起行装与大家互道珍重，转身踏上各自的旅途。',
+        '确认四周暂告安全后，{ally}抱拳辞行，队伍重归轻装前行。',
+        '{ally}笑着挥了挥手，将后背重新交还给原本的四人小队，洒脱离去。'
+      ],
+      nonCombatCast: [
+        '柔和的魔力涟漪在指尖荡开，这道非战斗法术/技艺稳稳奏效，悄然替众人铺平了前路。',
+        '在无人惊扰的间隙里，施术者从容调动自身余量完成了预期准备，一切衔接得行云流水。',
+        '伴随低沉而清晰的咒言或起手式，选定的资源稳妥化作实用助力，为接下来的行动留足了后手。',
+        '能量流转平滑而克制，这手战外预备很快见效，周围环境随之泛起细微共鸣。'
+      ],
+      upgradeRanger: [
+        '林风与月华在霍妮特周身悄然共鸣，游侠对自然灵脉的感知骤然拔高一层，连呼吸都与荒野律动合拍。',
+        '历练沉淀化作清澄灵感，霍妮特眸中掠过一抹银绿流光，游侠之道的境界水到渠成地迈出新一步。',
+        '指尖轻抚长弓与风刃，霍妮特察觉自然魔流比往日更加温顺澄明，灵觉与追踪造诣更上层楼。'
+      ],
+      upgradeFighter: [
+        '连番搏杀锤炼出的直觉彻底融会贯通，霍妮特握剑的每一寸肌理都愈发凝练，战技节奏更见大师风范。',
+        '清脆的剑鸣仿佛回应着主人的蜕变，霍妮特在攻防拆招间窥见全新境界，身手愈发凌厉沉稳。',
+        '实战积累的锋芒破茧而出，霍妮特收剑定神，举手投足间尽显久经沙场的武道威仪。'
+      ],
+      upgradeMage: [
+        '橡木长杖顶端绽开细密星纹，米耶尔对奥术架构的推演豁然开朗，更深邃的防护与秘法脉络在脑海中成型。',
+        '魔力银丝法袍无风自动，米耶尔眉心微暖，识海中的奥术星图向外铺展一圈，魔力底蕴愈发浑厚。',
+        '万千符文在米耶尔眼中重新排列归位，历练带来的顿悟令他的施法精度与法力疆域双双跃升。'
+      ],
+      upgradeGuards: [
+        '莉娜与艾米在无数次背靠背的配合中愈发心有灵犀，攻防衔接近乎本能，近卫合击的锋芒更胜从前。',
+        '双刃与月盾轻碰作响，莉娜与艾米彼此一笑，历经磨砺后的底气与默契悄然迈入全新层次。',
+        '从容不迫的站位间透出久经考验的锐气，两位近卫的体力底蕴与协战默契同时迎来蜕变。'
+      ]
+    };
+
+    const simPickFrom = arr => (!Array.isArray(arr) || arr.length === 0) ? '' : arr[Math.floor(Math.random() * arr.length)];
+    const simPickText = key => simPickFrom(SIM_TEXT_BANK[key]);
+    const simPickCheckText = (skill, tierKey) => {
+      const grp = SIM_TEXT_BANK.checks[skill] || SIM_TEXT_BANK.checks['侦察'];
+      return simPickFrom(grp[tierKey] || grp.solid);
+    };
+    const simFormatText = (tpl, vars = {}) => String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ''));
+
+    function tickPeacefulCooldown() {
+      const enc = currentStat['当前遭遇'];
+      if (!enc) return;
+      const cd = Math.max(0, Math.round(Number(enc['暗骰冷却']) || 0));
+      if (cd > 0) enc['暗骰冷却'] = cd - 1;
+    }
+
+    function runRestSimulation(restItem, opts = {}) {
       const hero = currentStat['主角'];
       const comps = currentStat['同行伙伴'];
       const mireille = comps['米耶尔'];
@@ -674,6 +1455,23 @@
       const amy = comps['艾米'];
       const allies = currentStat['临时援军'] || {};
       const items = (currentStat['队伍账本'] && currentStat['队伍账本']['物品']) || {};
+      const enc = currentStat['当前遭遇'] || {};
+      const dangerLevel = getDangerLevel(currentStat['世界']);
+      const encCd = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
+
+      // 主卡规则：通过指令休整且处于「危险」区、暗骰冷却归零时，有 1/8 几率触发休整遇袭（跳过全部恢复）
+      if (!opts.safeQuickRest && dangerLevel === '危险' && encCd <= 0 && Math.random() < (1 / 8)) {
+        pushLog({
+          cls: 'tier-crisis',
+          title: `⚠️ 危险区休整遇袭（1/8 命中）· ${restItem} 中断！`,
+          playerNote: opts.playerNote || '',
+          story: simPickText('restAmbush'),
+          desc: '依 910/930 主卡规则：本轮完全跳过休整回补、扣药与疗伤，保持当前残余状态直接进入突发遭遇！'
+        });
+        quickSpawnMonster('local');
+        return { ambushed: true };
+      }
+
       const healAll = step => {
         const list = [hero, mireille, lina, amy, ...Object.values(allies)];
         for (const u of list) {
@@ -694,6 +1492,9 @@
       const capLina = simGuardReserveMax(lina['等级']);
       const capAmy = simGuardReserveMax(amy['等级']);
 
+      tickPeacefulCooldown();
+      enc['警戒状态'] = 0;
+
       if (/长休/.test(restItem)) {
         hero['战技骰'] = capManeuver; hero['动作如潮'] = 1; hero['自然法术位'] = capNature;
         if (capHighNature > 0 || hero['高环自然位'] !== undefined) hero['高环自然位'] = capHighNature;
@@ -703,9 +1504,16 @@
         amy['能力存留'] = capAmy;
         for (const a of Object.values(allies)) if (a && typeof a === 'object') a['能力存留'] = 5;
         healAll(4);
-        pushLog({ cls: 'tier-win', title: '🌙 长休整备完成', desc: '全员生命状态恢复至完好，所有战技骰、动作如潮、法术位与能力存留按当前等级上限回满。' });
-        return;
+        pushLog({
+          cls: 'tier-win',
+          title: opts.safeQuickRest ? '🌙 便捷长休完成（安全营地恢复）' : '🌙 长休整备完成',
+          playerNote: opts.playerNote || '',
+          story: simPickText('restLong'),
+          desc: '全员生命状态恢复至完好，所有战技骰、动作如潮、法术位与能力存留按当前等级上限回满（保留等级、历练、升级点、援军与行囊）。'
+        });
+        return { ambushed: false };
       }
+
       // 短休基础回补
       hero['战技骰'] = capManeuver;
       hero['动作如潮'] = 1;
@@ -714,6 +1522,7 @@
       lina['能力存留'] = Math.min(capLina, (Number(lina['能力存留']) || 0) + linaRegen);
       amy['能力存留'] = Math.min(capAmy, (Number(amy['能力存留']) || 0) + amyRegen);
       let healSteps = 0;
+      let storyText = simPickText('restShortPlain');
       let note = `战技骰(${capManeuver})/动作如潮回满，近卫存留+${linaRegen}`;
       if (/抚慰/.test(restItem)) {
         const am = restItem.match(/[（(]([^）)]+)[）)]/);
@@ -722,6 +1531,7 @@
         if (u && (Number(u['能力存留']) || 0) >= 2 && simHpToIdx(u['生命状态']) > 0) {
           u['能力存留'] -= 2;
           healSteps = 2;
+          storyText = simFormatText(simPickText('restShortAlly'), { ally: name });
           note += `；${name}消耗2点存留发动抚慰，全员伤势+2档`;
         } else {
           note += '；辅助角色存留不足或昏迷，抚慰未生效';
@@ -733,20 +1543,35 @@
           items[pKey] -= 1;
           if (items[pKey] <= 0) delete items[pKey];
           healSteps = 2;
+          storyText = simPickText('restShortBoth');
           note += `；扣1自然位+1份${simStripTag(pKey)}，全员伤势+2档`;
         } else {
           note += '；自然法术位或治疗药水不足，未触发双疗';
         }
       } else if (/自然/.test(restItem)) {
-        if (hero['自然法术位'] >= 1) { hero['自然法术位'] -= 1; healSteps = 1; note += '；扣1自然位，全员伤势+1档'; }
-        else note += '；自然法术位不足';
+        if (hero['自然法术位'] >= 1) {
+          hero['自然法术位'] -= 1; healSteps = 1;
+          storyText = simPickText('restShortNature');
+          note += '；扣1自然位，全员伤势+1档';
+        } else note += '；自然法术位不足';
       } else if (/伤药/.test(restItem)) {
         const pKey = Object.keys(items).find(k => /\[治疗\]/.test(k) && items[k] > 0);
-        if (pKey) { items[pKey] -= 1; if (items[pKey] <= 0) delete items[pKey]; healSteps = 1; note += `；扣1份${simStripTag(pKey)}，全员伤势+1档`; }
-        else note += '；行囊无治疗消耗品';
+        if (pKey) {
+          items[pKey] -= 1; if (items[pKey] <= 0) delete items[pKey];
+          healSteps = 1;
+          storyText = simPickText('restShortPotion');
+          note += `；扣1份${simStripTag(pKey)}，全员伤势+1档`;
+        } else note += '；行囊无治疗消耗品';
       }
       if (healSteps > 0) healAll(healSteps);
-      pushLog({ cls: 'tier-win', title: `🏕️ ${restItem} 完成`, desc: note });
+      pushLog({
+        cls: 'tier-win',
+        title: `🏕️ ${restItem} 完成`,
+        playerNote: opts.playerNote || '',
+        story: storyText,
+        desc: note
+      });
+      return { ambushed: false };
     }
 
     function runCheckSimulation(cfg, opts = {}) {
@@ -780,8 +1605,7 @@
       }
 
       const enc = currentStat['当前遭遇'] || {};
-      const world = currentStat['世界'] || {};
-      const dangerLevel = /危险/.test(String(world['危险度'] || '')) ? '危险' : /不稳定|不稳/.test(String(world['危险度'] || '')) ? '不稳定' : '安全';
+      const dangerLevel = getDangerLevel(currentStat['世界']);
       const prevAlert = Math.max(0, Math.min(2, Math.round(Number(enc['警戒状态'] || 0))));
       const effAlert = opts.hasBribeClear ? 0 : prevAlert;
       const alertForcedDisadv = (effAlert === 1) || (effAlert === 2 && dangerLevel === '安全');
@@ -798,6 +1622,7 @@
       const isFail = (finalRoll === 1 || diff <= -5);
       const isCrit = !isFail && (finalRoll === 20 || diff >= 5);
       const isSolid = !isFail && diff >= 0;
+      const checkOutcome = isFail ? 'fail' : isCrit ? 'crit' : isSolid ? 'solid' : 'partial';
       const tier = isFail ? '失手 / 节外生枝' : isCrit ? '大成功 / 超额达成' : isSolid ? '顺利达成' : '勉强达成（带小插曲）';
       const cls = isCrit ? 'tier-bigwin' : isSolid ? 'tier-win' : isFail ? 'tier-crisis' : 'tier-clash';
       const parts = [diceExpr];
@@ -807,7 +1632,8 @@
       if (guidanceRoll > 0) parts.push(`神导1d4(${guidanceRoll})`);
       const diffStr = diff >= 0 ? `+${diff}` : String(diff);
 
-      // 先将上轮警戒状态自然衰减（1 经由本次检定消耗，2 持续 1 轮后清零）
+      // 警戒自然衰减与非圆桌遇敌的暗骰冷却递减
+      const encCdBefore = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
       enc['警戒状态'] = 0;
 
       const simSpendSmallRes = () => {
@@ -872,25 +1698,24 @@
       let triggerRtEncounter = false;
       if (isFail) {
         if (cfg.dc < 15) {
-          penNote = ' ｜ 🛡️ DC12 常规失手：零机械惩罚（纯叙事小波折）';
+          penNote = '🛡️ DC12 常规失手：零机械惩罚（纯叙事小波折）';
         } else if (cfg.dc < 19) {
           if (['体能', '求生', '奥秘', '巧手', '侦察'].includes(cfg.skill)) {
             const resTxt = simSpendSmallRes();
-            penNote = ` ｜ 💢 DC15 惩戒：${resTxt || '常规余量见底，转叙事波折'}`;
+            penNote = `💢 DC15 惩戒：${resTxt || '常规余量见底，转叙事波折'}`;
           } else if (cfg.skill === '医疗') {
-            penNote = ` ｜ 💊 DC15 惩戒：${simSpendHealItem()}`;
+            penNote = `💊 DC15 惩戒：${simSpendHealItem()}`;
           } else {
             enc['警戒状态'] = 1;
-            penNote = ' ｜ ⚠️ DC15 惩戒：触发【轻度戒备】（下 1 次日常检定自带劣势）';
+            penNote = '⚠️ DC15 惩戒：触发【轻度戒备】（下 1 次日常检定自带劣势）';
           }
         } else {
-          const encCd = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
-          const encProb = (dangerLevel === '安全' || encCd > 0)
+          const encProb = (dangerLevel === '安全' || encCdBefore > 0 || opts.hasRest)
             ? 0
             : (dangerLevel === '危险' ? (effAlert === 2 ? 0.75 : 0.50) : (effAlert === 2 ? 0.50 : 0.25));
           if (Math.random() < encProb) {
             triggerRtEncounter = true;
-            penNote = ` ｜ ⚔️ DC${cfg.dc} 单次圆桌命中突发遇敌(${Math.round(encProb * 100)}%)，免除叠加掉血/戒备！`;
+            penNote = `⚔️ DC${cfg.dc} 单次圆桌命中突发遇敌(${Math.round(encProb * 100)}%)，免除叠加掉血/戒备！`;
           } else {
             let subOut = 'alert';
             if (['体能', '求生', '奥秘'].includes(cfg.skill)) subOut = 'hp';
@@ -901,36 +1726,49 @@
             else if (cfg.skill === '侦察') subOut = Math.random() < 0.35 ? 'hp' : 'alert';
 
             if (subOut === 'hp') {
-              penNote = ` ｜ 🩸 DC${cfg.dc} 圆桌惩戒：${simLoseHpFloor()}`;
+              penNote = `🩸 DC${cfg.dc} 圆桌惩戒：${simLoseHpFloor()}`;
             } else if (subOut === 'heal') {
-              penNote = ` ｜ 💊 DC${cfg.dc} 圆桌惩戒：${simSpendHealItem()}`;
+              penNote = `💊 DC${cfg.dc} 圆桌惩戒：${simSpendHealItem()}`;
             } else {
               enc['警戒状态'] = 2;
               if (dangerLevel !== '安全') enc['暗骰冷却'] = 0;
               penNote = dangerLevel === '安全'
-                ? ` ｜ 🚨 DC${cfg.dc} 圆桌惩戒：触发【重度警戒】（安全区下轮检定自带劣势）`
-                : ` ｜ 🚨 DC${cfg.dc} 圆桌惩戒：触发【重度警戒】（暗骰冷却清零，下轮遇敌升至 ${dangerLevel === '危险' ? '75%' : '50%'}）`;
+                ? `🚨 DC${cfg.dc} 圆桌惩戒：触发【重度警戒】（安全区下轮检定自带劣势）`
+                : `🚨 DC${cfg.dc} 圆桌惩戒：触发【重度警戒】（暗骰冷却清零，下轮遇敌升至 ${dangerLevel === '危险' ? '75%' : '50%'}）`;
             }
           }
         }
       }
 
-      const checkOutcome = isFail ? 'fail' : isCrit ? 'crit' : isSolid ? 'solid' : 'partial';
+      if (!triggerRtEncounter && Number(enc['警戒状态']) !== 2) {
+        tickPeacefulCooldown();
+      }
+
       const expRes = simApplyExpGain(simCalcFateExp(cfg.dc, checkOutcome));
       const expNote = expRes.gain > 0
-        ? `（✨ 历练 +${expRes.gain} → ${expRes.exp}/${expRes.threshold}${expRes.gainedPts > 0 ? ` · 🎉解锁升级点 +${expRes.gainedPts}` : ''}）`
+        ? `✨ 历练 +${expRes.gain}（${expRes.exp}/${expRes.threshold}${expRes.gainedPts > 0 ? ` · 🎉解锁升级点 +${expRes.gainedPts}` : ''}）`
         : '';
+      const storyText = simFormatText(simPickCheckText(cfg.skill, checkOutcome), {
+        actor: actor.name,
+        skill: cfg.skill,
+        loc: currentStat.世界.当前位置
+      });
+      const descParts = [penNote, expNote].filter(Boolean);
+
       pushLog({
         cls,
         title: `🎲 日常检定 · ${cfg.skill} (DC ${cfg.dc}) → 【${tier}】`,
+        playerNote: opts.playerNote || '',
         formula: `${actor.name} ${parts.join('+')} = ${total} (差值 ${diffStr})${finalRoll === 20 ? ' · 自然20' : finalRoll === 1 ? ' · 自然1' : ''}`,
-        desc: (isCrit ? '干脆利落超额达成，收获额外线索或良机。' : isSolid ? '稳妥推进达成预期目标。' : isFail ? '行动受阻，节外生枝。' : '勉强办成，附带小波折或小代价。') + penNote + expNote,
+        story: storyText,
+        desc: descParts.join(' ｜ '),
         warn: warns.length ? '⚠️ ' + warns.join('；') : ''
       });
       if (triggerRtEncounter) quickSpawnMonster('local');
+      return { triggeredEncounter: triggerRtEncounter };
     }
 
-    function runCombatRound(parsedState) {
+    function runCombatRound(parsedState, playerNote = '') {
       battleRound += 1;
       const hero = currentStat['主角'];
       const comps = currentStat['同行伙伴'];
@@ -1175,50 +2013,87 @@
         for (const [k, v] of alloc.entries()) addInj(k, v, false);
       };
 
-      let hpLoss = 0, tierName = '', tierCls = 'tier-clash', desc = '';
+      const enemyName = enc['当前敌人'];
+      let hpLoss = 0, tierName = '', tierCls = 'tier-clash';
+      let storyParts = [];
+      let descParts = [];
       let shieldTankedHeavy = false;
+
+      if (desperationBonus > 0) {
+        storyParts.push(simFormatText(simPickText('combatDesperation'), { enemy: enemyName }));
+      }
+
       if (diff >= 7) {
         tierName = '大胜 / 破局'; tierCls = 'tier-bigwin';
         hpLoss = (allyRoll === 20 ? 3 : 2) + (validCounts.传奇奥术 > 0 ? 1 : 0);
-        desc = '我方完全压制对手、撕开防线，全员无伤！';
+        storyParts.push(simFormatText(simPickText('combatBigWin'), { enemy: enemyName }));
+        descParts.push(`削韧 -${hpLoss}${allyRoll === 20 ? '（自然20暴击）' : ''}${validCounts.传奇奥术 > 0 ? '（传奇奥术+1）' : ''}，全员无伤。`);
       } else if (diff >= 2) {
         tierName = '小胜 / 占优'; tierCls = 'tier-win';
         hpLoss = allyRoll === 20 ? 2 : 1;
-        desc = '我方攻势奏效稳步占优，全员无伤。';
+        storyParts.push(simFormatText(simPickText('combatWin'), { enemy: enemyName }));
+        descParts.push(`削韧 -${hpLoss}${allyRoll === 20 ? '（自然20暴击）' : ''}，全员无伤。`);
       } else if (diff >= -2) {
         tierName = '胶着 / 势均力敌'; tierCls = 'tier-clash';
         const heavy = validCounts.高环奥术 > 0 || validCounts.高环自然 > 0 || validCounts.传奇奥术 > 0 || validCounts.动作如潮 > 0 || allyRoll === 20;
         hpLoss = heavy ? 1 : 0;
         if (enemyRoll === 20 || effectiveCR >= heroLv + 2) {
-          if (hasGuardShield) desc = `双方硬碰硬惨烈交锋，${guardShieldName}张开守护壁垒化解冲击，全员免伤！`;
-          else { allocRand(1, 2, guardianBasicUnits, 1); desc = '双方惨烈硬拼，敌方反扑撕开防线一角（分配 1 档战损）。'; }
+          if (hasGuardShield) {
+            storyParts.push(simFormatText(simPickText('combatClashShield'), { enemy: enemyName, shield: guardShieldName }));
+            descParts.push(`${guardShieldName}守护壁垒免伤${heavy ? '，高耗重招磨韧 -1' : ''}。`);
+          } else {
+            allocRand(1, 2, guardianBasicUnits, 1);
+            storyParts.push(simFormatText(simPickText('combatClashHurt'), { enemy: enemyName }));
+            descParts.push(`硬拼分配 1 档战损${heavy ? '，高耗重招磨韧 -1' : ''}。`);
+          }
         } else {
-          desc = heavy ? '双方势均力敌，我方高耗大招强行磨掉敌方 1 格韧性，我方无人挂彩。' : '双方势均力敌胶着僵持，各自吃下冲击，无人挂彩。';
+          storyParts.push(simFormatText(simPickText(heavy ? 'combatClashHeavy' : 'combatClashEven'), { enemy: enemyName }));
+          descParts.push(heavy ? '高耗重招强行磨韧 -1，我方无人挂彩。' : '势均力敌，双方均无实质创伤。');
         }
       } else if (diff >= -6) {
         tierName = '受挫 / 陷入劣势'; tierCls = 'tier-loss';
         hpLoss = 0;
-        if (hasGuardShield) { isGuardTanked = true; addInj(guardShieldName, 1, false); desc = `敌方反扑势大，${guardShieldName}以守护壁垒替全队硬抗，本人代承 1 档伤势。`; }
-        else { allocRand(2, 2, guardianBasicUnits, 1); desc = '敌方反击撕开防线，我方被迫收缩防御（分配 2 档战损）。'; }
+        if (hasGuardShield) {
+          isGuardTanked = true;
+          addInj(guardShieldName, 1, false);
+          storyParts.push(simFormatText(simPickText('combatLossShield'), { enemy: enemyName, shield: guardShieldName }));
+          descParts.push(`${guardShieldName}以守护壁垒代承 1 档伤势（护盾续存）。`);
+        } else {
+          allocRand(2, 2, guardianBasicUnits, 1);
+          storyParts.push(simFormatText(simPickText('combatLoss'), { enemy: enemyName }));
+          descParts.push('受挫分配 2 档战损。');
+        }
       } else {
         tierName = '危局 / 重大失利'; tierCls = 'tier-crisis';
         hpLoss = 0;
-        if (hasGuardShield) { isGuardTanked = true; shieldTankedHeavy = true; addInj(guardShieldName, 2, false); desc = `敌方打出致命重击！${guardShieldName}拼死以壁障硬吃 2 档重创护住全队（护盾随之碎裂）。`; }
-        else { allocRand(4, 2, guardianBasicUnits, 2); desc = '战局急转直下，敌方凶狠重击造成多处受创（分配 4 档战损）。'; }
+        if (hasGuardShield) {
+          isGuardTanked = true;
+          shieldTankedHeavy = true;
+          addInj(guardShieldName, 2, false);
+          storyParts.push(simFormatText(simPickText('combatCrisisShield'), { enemy: enemyName, shield: guardShieldName }));
+          descParts.push(`${guardShieldName}代承 2 档重创护住全队（壁垒随之碎裂）。`);
+        } else {
+          allocRand(4, 2, guardianBasicUnits, 2);
+          storyParts.push(simFormatText(simPickText('combatCrisis'), { enemy: enemyName }));
+          descParts.push('危局分配 4 档战损（单人随机上限 2 档）。');
+        }
       }
 
       if (diff >= 2 && breakerSpecialUnits.length > 0) {
         const ex = Math.min(2, breakerSpecialUnits.length);
         hpLoss += ex;
-        desc += ` 💥强攻专长追加削韧 +${ex}。`;
+        storyParts.push(simPickText('combatBreakerBonus'));
+        descParts.push(`💥强攻专长追加削韧 +${ex}`);
       }
       if (controlSpecialUnits.length > 0) {
         hpLoss += 1;
-        desc += ` 🕸️牵制专长必削韧 +1。`;
+        storyParts.push(simPickText('combatControl'));
+        descParts.push('🕸️牵制专长必削韧 +1');
       }
       if (diff < -2 && breakerSpecialUnits.length > 0) {
         for (const bn of breakerSpecialUnits) addInj(bn, 1, true);
-        desc += ` ⚠️${breakerSpecialUnits.join('、')}强攻失利反噬 -1 档。`;
+        storyParts.push(simPickText('combatBreakerRecoil'));
+        descParts.push(`⚠️${breakerSpecialUnits.join('、')}强攻失利反噬 -1 档`);
       }
 
       // Commit injuries to currentStat
@@ -1236,15 +2111,15 @@
       }
 
       const nextRes = Math.max(0, curRes - hpLoss);
-      const enemyName = enc['当前敌人'];
       if (nextRes <= 0) {
         currentStat['当前遭遇'] = { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 3, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 };
         currentEnemyMeta = null;
-        const expRes = simApplyExpGain(simCalcCombatExp(cr, heroLv));
+        const expRes = simApplyExpGain(simCalcCombatExp(effectiveCR, heroLv));
         const expTxt = expRes.gain > 0
-          ? ` ✨ 历练 +${expRes.gain}（${expRes.exp}/${expRes.threshold}${expRes.gainedPts > 0 ? ` · 🎉解锁升级点 +${expRes.gainedPts}` : ''}）`
-          : '（低危碾压，历练 +0）';
-        desc += ` 🏆 敌方韧性归零，【${enemyName}】防线彻底崩溃，战斗胜利！${expTxt}`;
+          ? `✨ 历练 +${expRes.gain}（${expRes.exp}/${expRes.threshold}${expRes.gainedPts > 0 ? ` · 🎉解锁升级点 +${expRes.gainedPts}` : ''}）`
+          : '低危碾压（历练 +0）';
+        storyParts.push(simFormatText(simPickText('combatVictory'), { enemy: enemyName }));
+        descParts.push(`🏆 击败【${enemyName}】｜${expTxt}｜进入 3 轮暗骰冷却`);
       } else {
         enc['敌方韧性'] = nextRes;
         enc['反扑水位'] = Math.min(prevWm, curRes);
@@ -1272,15 +2147,17 @@
         cls: nextRes <= 0 ? 'tier-bigwin' : tierCls,
         title: `第 ${battleRound} 轮 · 【${tierName}】${nextRes <= 0 ? ' · 🏆 胜利终结' : ''}`,
         badge: `韧性 ${curRes}→${nextRes}/${maxRes}`,
+        playerNote,
         formula: `我方 ${allyDiceExpr}+Lv.${heroLv}+投入(${bonusStr})=${allyTotal} vs 敌方 ${enemyExpr.join('+')}=${enemyTotal} ｜ 差值 ${diffStr}`,
-        desc,
+        story: storyParts.join(' '),
+        desc: descParts.join(' ｜ '),
         meta: `有效指令：${validItems.length ? validItems.join('、') : '纯平攻(+0)'} ｜ 我方战损：${injSummary.length ? injSummary.join('、') : '无伤'}`,
         warn: warns.length ? '⚠️ ' + warns.join('；') : ''
       });
       if (nextRes <= 0) battleRound = 0;
     }
 
-    function runUpgradeSimulation(sysItems) {
+    function runUpgradeSimulation(sysItems, playerNote = '') {
       const normUpg = { ranger: false, fighter: false, mage: false, guards: false };
       const dmUpg = { ranger: false, fighter: false, mage: false, guards: false };
       for (const sp of (sysItems || [])) {
@@ -1334,6 +2211,7 @@
           pushLog({
             cls: 'tier-crisis',
             title: '⛔ 常规升级被拦截',
+            playerNote,
             desc: blocked.join('；'),
           });
         }
@@ -1346,6 +2224,7 @@
       const lina = comps['莉娜'];
       const amy = comps['艾米'];
       const lines = [];
+      const stories = [];
 
       if (upgRanger || upgFighter) {
         const oldLv = Math.max(1, Math.round(Number(hero['等级']) || 11));
@@ -1367,6 +2246,7 @@
           if (highGain > 0) extras.push(`高环自然位+${highGain}（上限${newHigh}${newR === 13 ? ' · ✨解锁4环' : newR === 17 ? ' · ✨解锁5环' : ''}）`);
           if (extras.length === 0) extras.push(`法术位上限保持 ${newNat}${newHigh > 0 ? '/' + newHigh : ''}`);
           lines.push(`🏹 霍妮特·游侠轨：Lv.${oldLv}→Lv.${oldLv + 1}（游侠${oldR}→${newR}）｜${extras.join('；')}`);
+          stories.push(simPickText('upgradeRanger'));
         } else {
           const oldF = tracks.fighterLv;
           const newF = oldF + 1;
@@ -1377,6 +2257,7 @@
           const manGain = newMan - oldMan;
           if (manGain > 0) hero['战技骰'] = (Number(hero['战技骰']) || 0) + manGain;
           lines.push(`⚔️ 霍妮特·战士轨：Lv.${oldLv}→Lv.${oldLv + 1}（战士${oldF}→${newF}）｜${manGain > 0 ? `战技骰+${manGain}（上限${newMan}）` : `战技骰上限保持 ${newMan}`}`);
+          stories.push(simPickText('upgradeFighter'));
         }
       }
 
@@ -1402,6 +2283,7 @@
         }
         if (extras.length === 0) extras.push(`法术位上限保持 ${simMageRegularMax(newLv)}/${simMageHighMax(newLv)}${simMageLegendMax(newLv) > 0 ? '/' + simMageLegendMax(newLv) : ''}`);
         lines.push(`🔮 米耶尔：Lv.${oldLv}→Lv.${newLv}｜${extras.join('；')}`);
+        stories.push(simPickText('upgradeMage'));
       }
 
       if (upgGuards) {
@@ -1418,11 +2300,14 @@
           else if (newLv === 14) ms = ' · ✨合击晋升优势+3破限';
           lines.push(`🛡️ ${gName}：Lv.${oldLv}→Lv.${newLv}｜${gain > 0 ? `能力存留+${gain}（上限${newCap}）` : `存留上限保持 ${newCap}`}${ms}`);
         }
+        stories.push(simPickText('upgradeGuards'));
       }
 
       pushLog({
-        cls: 'tier-sys',
-        title: '⬆️ 角色升级结算完成（已注入古典蜕变叙事导向）',
+        cls: 'tier-bigwin',
+        title: '⬆️ 角色升级蜕变完成',
+        playerNote,
+        story: stories.join(' '),
         desc: lines.join(' ｜ '),
         meta: `剩余升级点：${hero['升级点数']}`,
         warn: blocked.length ? '⚠️ ' + blocked.join('；') : '',
@@ -1430,35 +2315,224 @@
       return true;
     }
 
+    function runAllyCommand(sysItems, playerBody = '') {
+      const allies = currentStat['临时援军'] || (currentStat['临时援军'] = {});
+      let acted = false;
+      for (const sp of (sysItems || [])) {
+        if (/^援军入队/.test(sp)) {
+          acted = true;
+          // 优先匹配玩家正文里点名的模板或职能，其次补齐当前队中缺失的职能
+          const existingRoles = new Set(Object.values(allies).map(a => a && a['职能']));
+          let pick = ALLY_TEMPLATES.find(t => playerBody.includes(t.key) && !allies[t.key]);
+          if (!pick) {
+            const roleWord = ['守护', '强攻', '牵制', '奥术', '辅助'].find(r => playerBody.includes(r));
+            if (roleWord) pick = ALLY_TEMPLATES.find(t => t.职能 === roleWord && !allies[t.key]);
+          }
+          if (!pick) pick = ALLY_TEMPLATES.find(t => !allies[t.key] && !existingRoles.has(t.职能));
+          if (!pick) pick = ALLY_TEMPLATES.find(t => !allies[t.key]);
+          if (pick) {
+            allies[pick.key] = cloneAllyFromTemplate(pick);
+            pushLog({
+              cls: 'tier-win',
+              title: `🤝 援军入队指令 · ${pick.key}（${pick.职能}）`,
+              playerNote: playerBody,
+              story: simFormatText(simPickText('allyJoin'), { ally: pick.key, job: pick.职业, role: pick.职能, loc: currentStat.世界.当前位置 }),
+              desc: `已建档写入 /临时援军/${pick.key}：${pick.职业} ｜ 协战「${pick.协战技}」｜ 专属「${pick.专属技}」｜ 能力存留 5/5`
+            });
+          } else {
+            pushLog({
+              cls: 'tier-sys',
+              title: '🤝 援军入队提示',
+              desc: '全部 10 位预设援军均已在队中，可点顶部「🤝 援军编成」自定义新援军或先移出部分成员。'
+            });
+          }
+        } else if (/^援军离队/.test(sp)) {
+          acted = true;
+          const lm = sp.match(/^援军离队\s*[（(]([^）)]+)[）)]/);
+          const target = lm ? lm[1].trim() : '全员';
+          if (/^(全员|全部|所有)$/.test(target)) {
+            const names = Object.keys(allies);
+            currentStat['临时援军'] = {};
+            pushLog({
+              cls: 'tier-sys',
+              title: '🚪 援军离队（全员）',
+              playerNote: playerBody,
+              story: names.length
+                ? `${names.join('、')}向众人抱拳道别，各自踏上归途，/临时援军 已彻底清零。`
+                : '当前队中本就无临时援军，无需清退。'
+            });
+          } else if (allies[target]) {
+            const role = allies[target]['职能'] || '援军';
+            delete allies[target];
+            pushLog({
+              cls: 'tier-sys',
+              title: `🚪 援军离队 · ${target}`,
+              playerNote: playerBody,
+              story: simFormatText(simPickText('allyLeave'), { ally: target, role, loc: currentStat.世界.当前位置 }),
+              desc: `已移除 /临时援军/${target}。`
+            });
+          } else {
+            pushLog({ cls: 'tier-sys', title: `🚪 援军离队 · ${target}`, desc: `当前队中未找到「${target}」。` });
+          }
+        }
+      }
+      return acted;
+    }
+
+    function runNonCombatTactical(tacEntries, playerNote = '') {
+      const hero = currentStat['主角'];
+      const comps = currentStat['同行伙伴'];
+      const mireille = comps['米耶尔'];
+      const allies = currentStat['临时援军'] || {};
+      const spent = [];
+      const warns = [];
+      for (const entry of (tacEntries || [])) {
+        const k = entry.key;
+        const cnt = Math.max(1, Number(entry.count) || 1);
+        const take = (obj, field, label, maxC = cnt) => {
+          const ok = Math.min(maxC, Math.max(0, Number(obj[field]) || 0));
+          if (ok > 0) { obj[field] -= ok; spent.push(`${label}${ok > 1 ? '×' + ok : ''}`); }
+          else warns.push(`${label}余量不足`);
+        };
+        if (k === '动作如潮') take(hero, '动作如潮', '动作如潮', 1);
+        else if (k === '战技骰') take(hero, '战技骰', '战技骰');
+        else if (k === '自然法术') take(hero, '自然法术位', '自然法术');
+        else if (k === '高环自然') take(hero, '高环自然位', '高环自然');
+        else if (k === '常规奥术') take(mireille, '常规法术位', '常规奥术');
+        else if (k === '高环奥术') take(mireille, '高环法术位', '高环奥术');
+        else if (k === '传奇奥术') take(mireille, '传奇奥术位', '传奇奥术', 1);
+        else if (k === '装备威能') spent.push('装备威能(零消耗)');
+        else {
+          const sm = k.match(/^(?:近卫|援军)(协战|专长)\s*[（(]([^）)]+)[）)]$/);
+          if (sm) {
+            const uName = sm[2].trim();
+            const u = comps[uName] || allies[uName];
+            const cost = sm[1] === '专长' ? 2 : 1;
+            if (u && (Number(u['能力存留']) || 0) >= cost) {
+              u['能力存留'] -= cost;
+              spent.push(`${uName}·${sm[1]}(-${cost}存留)`);
+            } else warns.push(`${uName}存留不足`);
+          }
+        }
+      }
+      if (spent.length === 0 && warns.length === 0) return false;
+      pushLog({
+        cls: 'tier-sys',
+        title: '✨ 非战斗施法 / 战术准备（免掷战斗骰）',
+        playerNote,
+        story: simPickText('nonCombatCast'),
+        desc: spent.length ? `已结算消耗：${spent.join('、')}` : '未消耗资源',
+        warn: warns.length ? '⚠️ ' + warns.join('；') : ''
+      });
+      return true;
+    }
+
+    function runExploreTurn(playerNote = '') {
+      if (!isPeacefulStat(currentStat['当前遭遇'])) {
+        executeSandboxTurn();
+        return;
+      }
+      const world = currentStat['世界'] || {};
+      const enc = currentStat['当前遭遇'] || {};
+      const dangerLevel = getDangerLevel(world);
+      const encCdBefore = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
+      const prevAlert = Math.max(0, Math.min(2, Math.round(Number(enc['警戒状态'] || 0))));
+
+      let hitEncounter = false;
+      let probTag = '';
+      if (dangerLevel !== '安全' && encCdBefore <= 0) {
+        const zoneProb = prevAlert === 2
+          ? (dangerLevel === '危险' ? 0.75 : 0.50)
+          : (dangerLevel === '危险' ? 0.20 : 0.10);
+        probTag = prevAlert === 2
+          ? `${dangerLevel}区·重度警戒 ${Math.round(zoneProb * 100)}%`
+          : `${dangerLevel}区暗骰 ${dangerLevel === '危险' ? '1/5' : '1/10'}`;
+        if (Math.random() < zoneProb) hitEncounter = true;
+      }
+
+      if (hitEncounter) {
+        enc['警戒状态'] = 0;
+        pushLog({
+          cls: 'tier-crisis',
+          title: `🎲 区域遇敌暗骰命中（${probTag}）`,
+          playerNote,
+          desc: `探索途中触发突发敌袭，即将按【${world['地形'] || '当地'} / ${world['威胁势力'] || '无'}】生态生成遭遇！`
+        });
+        quickSpawnMonster('local');
+        return;
+      }
+
+      // 平安推进：暗骰冷却 -1，重度警戒持续 1 轮后消散
+      tickPeacefulCooldown();
+      if (prevAlert === 2) enc['警戒状态'] = 0;
+      const cdAfter = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
+      const storyTpl = dangerLevel === '安全' ? simPickText('exploreSafe') : simPickText('exploreWild');
+      const noteParts = [];
+      if (encCdBefore > 0) noteParts.push(`暗骰冷却 ${encCdBefore}→${cdAfter} 轮`);
+      else if (dangerLevel === '安全') noteParts.push('安全区无遇敌暗骰');
+      else noteParts.push(`${probTag} 未遇敌`);
+      if (prevAlert === 2) noteParts.push('重度警戒已随行程消散');
+
+      pushLog({
+        cls: 'tier-sys',
+        title: `🧭 探索推进 · ${world['当前位置']}`,
+        playerNote,
+        story: simFormatText(storyTpl, { loc: world['当前位置'] }),
+        desc: noteParts.join(' ｜ ')
+      });
+      syncAllUI();
+    }
+
     function executeSandboxTurn() {
       const api = window.__anmuQuickMenu__;
       const ta = document.getElementById('send_textarea');
       if (!api || !ta) return;
       const parsed = api.splitHeadersAndBody(ta.value);
+      const playerBody = String(parsed.body || '').trim();
       const sysItems = parsed.sysItems || [];
       const encCmd = sysItems.find(it => /^开启遭遇/.test(it));
       const retreatCmd = sysItems.find(it => /脱离遭遇|撤退|结束遭遇/.test(it));
       const hasBribeClear = sysItems.some(it => /打点善后|破财消灾|消灾|贿赂/.test(it));
       const hasUpgrade = sysItems.some(it => /升级/.test(it));
+      const hasAllyCmd = sysItems.some(it => /^援军(入队|离队)/.test(it));
       const hasCheck = Boolean(parsed.checkItem);
       const hasRest = Boolean(parsed.restItem);
+      const hasNonCombatTac = Array.isArray(parsed.tacEntries) && parsed.tacEntries.length > 0;
       const inCombat = !isPeacefulStat(currentStat['当前遭遇']);
+      let playerNoteUsed = false;
+      const takePlayerNote = () => {
+        if (playerNoteUsed || !playerBody) return '';
+        playerNoteUsed = true;
+        return playerBody;
+      };
 
       if (hasUpgrade) {
-        runUpgradeSimulation(sysItems);
+        runUpgradeSimulation(sysItems, takePlayerNote());
+      }
+
+      if (hasAllyCmd) {
+        runAllyCommand(sysItems, takePlayerNote());
       }
 
       if (hasBribeClear && currentStat['当前遭遇']) {
         currentStat['当前遭遇']['警戒状态'] = 0;
+        const cur = currentStat['队伍账本'] && currentStat['队伍账本']['货币'];
+        const gm = playerBody.match(/(\d+)\s*金/);
+        const costGold = gm ? Math.min(Number(cur && cur['金币']) || 0, Math.max(0, parseInt(gm[1], 10) || 0)) : (cur && cur['金币'] >= 15 ? 15 : 0);
+        if (cur && costGold > 0) cur['金币'] -= costGold;
         pushLog({
-          cls: 'tier-sys',
+          cls: 'tier-win',
           title: '🪙 打点善后 · 戒备已解除',
-          desc: '当前戒备/高危遇敌态势已消除（正式对话中 AI 将按正文声明扣除金币、魔晶或物件）。'
+          playerNote: takePlayerNote(),
+          story: simPickText('bribeClear'),
+          desc: costGold > 0
+            ? `已支取 ${costGold} 金币善后（剩余 ${cur['金币']} 金币），当前轻/重度戒备即刻消除。`
+            : '当前戒备与高危遇敌态势已消除。'
         });
       }
 
       if (retreatCmd) {
-        quickRetreat();
+        quickRetreat(takePlayerNote());
       } else if (encCmd) {
         if (encCmd === '开启遭遇') {
           quickSpawnMonster('local');
@@ -1479,29 +2553,44 @@
           }
         }
       } else if (inCombat) {
-        runCombatRound(parsed);
-      } else if (hasCheck || hasRest || hasUpgrade || hasBribeClear) {
+        runCombatRound(parsed, takePlayerNote());
+      } else if (hasCheck || hasRest || hasNonCombatTac || hasUpgrade || hasBribeClear || hasAllyCmd) {
+        let checkTriggeredEnc = false;
         if (hasCheck) {
           const cfg = api.parseCheckString(parsed.checkItem);
-          if (cfg) runCheckSimulation(cfg, { hasBribeClear });
-        } else if (currentStat['当前遭遇'] && Number(currentStat['当前遭遇']['警戒状态']) === 2) {
+          if (cfg) {
+            const res = runCheckSimulation(cfg, { hasBribeClear, hasRest, playerNote: takePlayerNote() });
+            checkTriggeredEnc = Boolean(res && res.triggeredEncounter);
+          }
+        } else if (currentStat['当前遭遇'] && Number(currentStat['当前遭遇']['警戒状态']) === 2 && !hasRest) {
           currentStat['当前遭遇']['警戒状态'] = 0;
         }
-        if (hasRest) runRestSimulation(parsed.restItem);
+        if (hasNonCombatTac && !checkTriggeredEnc) {
+          runNonCombatTactical(parsed.tacEntries, takePlayerNote());
+        }
+        if (hasRest && !checkTriggeredEnc) {
+          runRestSimulation(parsed.restItem, { playerNote: takePlayerNote() });
+        }
       } else {
-        pushLog({
-          cls: 'tier-sys',
-          title: '💡 当前暂无敌人或待执行指令',
-          desc: '请先点上方「🎲 生成当地怪开战」或「🌀 纯随机盲盒开战」，或通过下方「🎲 日常检定」/「🧭 局势与成长」配置指令后再点执行。'
-        });
+        // 无指令头时作为一轮常规探索推进（支持自由输入行动正文）
+        runExploreTurn(takePlayerNote());
       }
 
-      // 清空已执行的顶部指令头，保留玩家手写正文
-      ta.value = parsed.body || '';
+      // 执行后清空输入框（还原真实酒馆发送体验）
+      ta.value = '';
       syncAllUI();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const ta = document.getElementById('send_textarea');
+      if (ta) {
+        ta.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            executeSandboxTurn();
+          }
+        });
+      }
       syncAllUI();
     });
   </script>
