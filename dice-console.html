@@ -359,28 +359,28 @@
     };
 
     const ALLY_ROLE_META = {
-      守护: { icon: '🛡️', basic: '协同护卫', special: '坚守壁垒', desc: '协战+1(优先承伤)｜专属耗2·2轮护盾' },
-      强攻: { icon: '⚔️', basic: '协同突击', special: '破阵强袭', desc: '协战+1｜专属耗3·+2且大小胜追削1韧(失利反噬)' },
-      牵制: { icon: '🌿', basic: '协同扰敌', special: '扼制困敌', desc: '协战+1｜专属耗3·无论胜负必额外削1韧' },
-      奥术: { icon: '🔮', basic: '协同施法', special: '高阶秘术', desc: '协战+1｜专属耗2·+2并计入1项破限源(14/15)' },
-      辅助: { icon: '✨', basic: '激励', special: '抚慰', desc: '协战激励+2｜解锁神导1d4｜短休抚慰耗2全员+2档' },
+      守护: { icon: '🛡️', zero: '阵前护卫', basic: '盾击掩护', special: '坚守壁垒', desc: '常规:承伤｜协战+1(承伤·反击破绽)｜专属+1(-2·全队减伤)' },
+      强攻: { icon: '⚔️', zero: '压制架势', basic: '协同突击', special: '破阵强袭', desc: '常规:反扑-1｜协战+1(反扑-1)｜专属+2(-3·破韧1·反噬)' },
+      牵制: { icon: '🌿', zero: '潜影寻隙', basic: '双刃扰袭', special: '扼制困敌', desc: '常规:潜行·战机+1｜协战+1(战机+1)｜专属破韧1(-3)' },
+      奥术: { icon: '🔮', zero: '破妄解析', basic: '协同施法', special: '高阶秘术', desc: '常规:探明信息·战机+2｜协战+1｜专属+2(-2·破限)' },
+      辅助: { icon: '✨', zero: '祈福', basic: '战歌激励', special: '抚慰', desc: '常规:+1｜协战+2｜解锁神导1d4｜短休抚慰(-2·全员伤恢复2档)' },
     };
 
     const ALLY_TEMPLATES = [
-      { key: '伊莱恩', 职业: '王庭卫队支队长·战略战士', 职能: '守护', 协战技: '枪盾联防', 专属技: '银翼战阵', 生命状态: '完好', 能力存留: 5 },
-      { key: '巴尔达', 职业: '铜轮符文大师·奇械师', 职能: '守护', 协战技: '雷纹护盾', 专属技: '符文壁垒', 生命状态: '完好', 能力存留: 5 },
-      { key: '伊莎贝拉', 职业: '北境野玫瑰·霜流骑士', 职能: '强攻', 协战技: '霜流斩击', 专属技: '破冰重斩', 生命状态: '完好', 能力存留: 5 },
-      { key: '霜牙', 职业: '雪狼部族·图腾野蛮人', 职能: '强攻', 协战技: '霜嚎扑击', 专属技: '狂狼裂甲', 生命状态: '完好', 能力存留: 5 },
-      { key: '赛拉斯', 职业: '夜枭之冠·幽域游侠', 职能: '牵制', 协战技: '影箭袭扰', 专属技: '无声钉锁', 生命状态: '完好', 能力存留: 5 },
-      { key: '维罗妮卡', 职业: '黑帆女提督·浪客游荡者', 职能: '牵制', 协战技: '潮汐扰袭', 专属技: '渊鳞缚浪', 生命状态: '完好', 能力存留: 5 },
-      { key: '艾尔伦', 职业: '白塔首席贤者·传奇法师', 职能: '奥术', 协战技: '秘法飞弹', 专属技: '星界裂解', 生命状态: '完好', 能力存留: 5 },
-      { key: '卡米拉', 职业: '咒剑魔契·邪术师', 职能: '奥术', 协战技: '蚀骨魔焰', 专属技: '暗影裂隙', 生命状态: '完好', 能力存留: 5 },
-      { key: '艾琳', 职业: '双生圣殿·光明牧师', 职能: '辅助', 协战技: '圣光激励', 专属技: '月华抚慰', 生命状态: '完好', 能力存留: 5 },
-      { key: '卡利斯托', 职业: '星弦乐师·魅惑诗人', 职能: '辅助', 协战技: '星弦赞歌', 专属技: '宁神琴韵', 生命状态: '完好', 能力存留: 5 },
+      { key: '伊莱恩', 职业: '王庭卫队支队长·战略战士', 职能: '守护', 常规技: '盾墙列阵', 协战技: '枪盾联防', 专属技: '银翼战阵', 生命状态: '完好', 能力存留: 5 },
+      { key: '巴尔达', 职业: '铜轮符文大师·奇械师', 职能: '守护', 常规技: '符盾护持', 协战技: '雷纹护盾', 专属技: '符文壁垒', 生命状态: '完好', 能力存留: 5 },
+      { key: '伊莎贝拉', 职业: '北境野玫瑰·霜流骑士', 职能: '强攻', 常规技: '寒锋压制', 协战技: '霜流斩击', 专属技: '破冰重斩', 生命状态: '完好', 能力存留: 5 },
+      { key: '霜牙', 职业: '雪狼部族·图腾野蛮人', 职能: '强攻', 常规技: '怒吼逼退', 协战技: '霜嚎扑击', 专属技: '狂狼裂甲', 生命状态: '完好', 能力存留: 5 },
+      { key: '赛拉斯', 职业: '夜枭之冠·幽域游侠', 职能: '牵制', 常规技: '林影潜踪', 协战技: '影箭袭扰', 专属技: '无声钉锁', 生命状态: '完好', 能力存留: 5 },
+      { key: '维罗妮卡', 职业: '黑帆女提督·浪客游荡者', 职能: '牵制', 常规技: '浪影游走', 协战技: '潮汐扰袭', 专属技: '渊鳞缚浪', 生命状态: '完好', 能力存留: 5 },
+      { key: '艾尔伦', 职业: '白塔首席贤者·传奇法师', 职能: '奥术', 常规技: '真理洞察', 协战技: '秘法飞弹', 专属技: '星界裂解', 生命状态: '完好', 能力存留: 5 },
+      { key: '卡米拉', 职业: '咒剑魔契·邪术师', 职能: '奥术', 常规技: '魔瞳窥破', 协战技: '蚀骨魔焰', 专属技: '暗影裂隙', 生命状态: '完好', 能力存留: 5 },
+      { key: '艾琳', 职业: '双生圣殿·光明牧师', 职能: '辅助', 常规技: '晨曦祈福', 协战技: '圣光激励', 专属技: '月华抚慰', 生命状态: '完好', 能力存留: 5 },
+      { key: '卡利斯托', 职业: '星弦乐师·魅惑诗人', 职能: '辅助', 常规技: '微光吟唱', 协战技: '星弦赞歌', 专属技: '宁神琴韵', 生命状态: '完好', 能力存留: 5 },
     ];
 
     const cloneAllyFromTemplate = tpl => ({
-      职业: tpl.职业, 职能: tpl.职能, 协战技: tpl.协战技, 专属技: tpl.专属技,
+      职业: tpl.职业, 职能: tpl.职能, 常规技: tpl.常规技, 协战技: tpl.协战技, 专属技: tpl.专属技,
       生命状态: tpl.生命状态 || '完好', 能力存留: tpl.能力存留 ?? 5
     });
 
@@ -392,23 +392,29 @@
           职业: { 游侠: { 子职: '妖精漫游者', 等级: 7 }, 战士: { 子职: '战斗大师', 等级: 4 } },
           等级: 11, 当前状态: '精力充沛，随车队踏上归途', 生命状态: '完好',
           战技骰: 4, 动作如潮: 1, 自然法术位: 7, 高环自然位: 0,
+          妖精打击: 1, 回气: 1, 大型战宠体力: 3,
           历练计数: 0, 升级点数: 0,
           装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.hero)),
-          伙伴: { 流光: '骄傲锐利的银化灵雀鹰，通人性。', 月光: '纯白精灵骏马，只允许霍妮特和米耶尔骑乘的高大母马。' }
+          伙伴: {
+            流光: '骄傲锐利的银化灵雀鹰，通人性。',
+            月光: '纯白精灵骏马，只允许霍妮特和米耶尔骑乘的高大母马。',
+            霜岚: '银白角鹰兽战宠，羽翼凝霜，性子高傲只认霍妮特与米耶尔的指令，可俯冲掠袭。'
+          }
         },
         同行伙伴: {
           米耶尔: {
             职业: { 法师: { 子职: '防护学派', 等级: 11 } }, 等级: 11, 生命状态: '完好',
             常规法术位: 10, 高环法术位: 6, 传奇奥术位: 0,
+            奥术回想: 1, 守御充能: 1,
             装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.mireille)), 伙伴: {}
           },
           莉娜: {
-            职业: '游荡者', 等级: 8, 职能: '牵制', 协战技: '双刃掩护', 专属技: '潜行/手弩偷袭',
+            职业: '游荡者', 等级: 8, 职能: '牵制', 常规技: '潜影寻隙', 协战技: '双刃掩护', 专属技: '暗影袭击',
             生命状态: '完好', 能力存留: 4,
             装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.lina)), 伙伴: {}
           },
           艾米: {
-            职业: '战士', 等级: 8, 职能: '守护', 协战技: '护卫援手', 专属技: '月盾庇护',
+            职业: '战士', 等级: 8, 职能: '守护', 常规技: '阵前护卫', 协战技: '护卫援手', 专属技: '月盾庇护',
             生命状态: '完好', 能力存留: 4,
             装备: JSON.parse(JSON.stringify(DEFAULT_EQUIP.amy)), 伙伴: {}
           }
@@ -425,7 +431,11 @@
             黑炉堡封印碎片: 1
           }
         },
-        当前遭遇: { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 }
+        当前遭遇: {
+          当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0,
+          守护壁垒: 0, 守护者: '', 警戒状态: 0,
+          战机储量: 0, 信息未明: 0, 袭扰冷却: 0
+        }
       };
       if (overrides.hero) Object.assign(base.主角, overrides.hero);
       if (overrides.mireille) Object.assign(base.同行伙伴.米耶尔, overrides.mireille);
@@ -578,6 +588,133 @@
     const simStripTag = s => String(s || '').replace(/\s*[\[【](?:治疗|战斗)[\]】]\s*/g, '').trim() || String(s || '');
     const simSanitizeAllyKey = s => String(s ?? '').replace(/[()（）/\\|｜\s]+/g, '').trim();
 
+    // ── 2.0 战术生态：战机充能 / 信息未明 / 战宠 / 投射守御 常量与适配层 ──
+    const SIM_MOMENTUM_MAX = 6;
+    const SIM_MOMENTUM_START = 2;
+    const SIM_MOMENTUM_ADV_COST = 3;
+    const SIM_WEIRD_FACTION_RE = /晶蚀|黑暗|死灵|古遗迹/;
+    const SIM_WEIRD_ENEMY_RE = /沉沦|深渊|眼魔|夺心魔|巫妖|魔像|隐形|变形|幽灵|怨灵|影魔/;
+    const SIM_HEAL_TAG_RE = /[\[【]治疗[\]】]/;
+    const simClampInt = (raw, min, max, fallback) => {
+      const n = Number(raw);
+      return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n))) : fallback;
+    };
+    const simCurrentEnc = () => (currentStat && currentStat['当前遭遇']) || {};
+    const simMomentum = () => simClampInt(simCurrentEnc()['战机储量'], 0, SIM_MOMENTUM_MAX, 0);
+    const simInfoUnknown = () => simClampInt(simCurrentEnc()['信息未明'], 0, 1, 0);
+    const simHarassCool = () => simClampInt(simCurrentEnc()['袭扰冷却'] ?? simCurrentEnc()['流光冷却'], 0, 1, 0);
+    const simLargePetStamina = () => simClampInt(currentStat && currentStat['主角'] && (currentStat['主角']['大型战宠体力'] ?? currentStat['主角']['霜岚体力']), 0, 3, 3);
+    const simMireilleWard = () => simClampInt(
+      currentStat && currentStat['同行伙伴'] && currentStat['同行伙伴']['米耶尔'] && currentStat['同行伙伴']['米耶尔']['守御充能'],
+      0, 1, 1
+    );
+
+    // 旧存档缺失新增字段时按卡片默认值兜底，并静默忽略已废弃的「造优冷却」与迁移旧战宠字段
+    function simEnsureEncounterFields() {
+      if (!currentStat || typeof currentStat !== 'object') return;
+      const hero = currentStat['主角'] = (currentStat['主角'] && typeof currentStat['主角'] === 'object') ? currentStat['主角'] : {};
+      const comps = currentStat['同行伙伴'] = (currentStat['同行伙伴'] && typeof currentStat['同行伙伴'] === 'object') ? currentStat['同行伙伴'] : {};
+      const mage = comps['米耶尔'] = (comps['米耶尔'] && typeof comps['米耶尔'] === 'object') ? comps['米耶尔'] : {};
+      const enc = currentStat['当前遭遇'] = (currentStat['当前遭遇'] && typeof currentStat['当前遭遇'] === 'object') ? currentStat['当前遭遇'] : {};
+      if (enc['袭扰冷却'] === undefined && enc['流光冷却'] !== undefined) enc['袭扰冷却'] = enc['流光冷却'];
+      if (enc['流光冷却'] !== undefined) delete enc['流光冷却'];
+      if (hero['大型战宠体力'] === undefined && hero['霜岚体力'] !== undefined) hero['大型战宠体力'] = hero['霜岚体力'];
+      if (hero['霜岚体力'] !== undefined) delete hero['霜岚体力'];
+      const encDefaults = {
+        当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 0, 反扑水位: 0,
+        守护壁垒: 0, 守护者: '', 警戒状态: 0,
+        战机储量: 0, 信息未明: 0, 袭扰冷却: 0
+      };
+      for (const [k, v] of Object.entries(encDefaults)) {
+        if (enc[k] === undefined || enc[k] === null || enc[k] === '') enc[k] = v;
+      }
+      enc['总体CR'] = Math.max(0, Math.round(Number(enc['总体CR']) || 0));
+      enc['敌方韧性'] = Math.max(0, Math.round(Number(enc['敌方韧性']) || 0));
+      enc['反扑水位'] = Math.max(0, Math.round(Number(enc['反扑水位']) || 0));
+      enc['战机储量'] = simClampInt(enc['战机储量'], 0, SIM_MOMENTUM_MAX, 0);
+      enc['信息未明'] = simClampInt(enc['信息未明'], 0, 1, 0);
+      enc['袭扰冷却'] = simClampInt(enc['袭扰冷却'], 0, 1, 0);
+      enc['暗骰冷却'] = Math.max(0, Math.round(Number(enc['暗骰冷却']) || 0));
+      enc['警戒状态'] = simClampInt(enc['警戒状态'], 0, 2, 0);
+      if (enc['造优冷却'] !== undefined) delete enc['造优冷却'];
+      if (hero['妖精打击'] === undefined) hero['妖精打击'] = 1;
+      if (hero['回气'] === undefined) hero['回气'] = 1;
+      if (hero['大型战宠体力'] === undefined) hero['大型战宠体力'] = 3;
+      hero['妖精打击'] = simClampInt(hero['妖精打击'], 0, 1, 1);
+      hero['回气'] = simClampInt(hero['回气'], 0, 1, 1);
+      hero['大型战宠体力'] = simClampInt(hero['大型战宠体力'], 0, 3, 3);
+      if (mage['奥术回想'] === undefined) mage['奥术回想'] = 1;
+      if (mage['守御充能'] === undefined) mage['守御充能'] = 1;
+      mage['奥术回想'] = simClampInt(mage['奥术回想'], 0, 1, 1);
+      mage['守御充能'] = simClampInt(mage['守御充能'], 0, 1, 1);
+    }
+
+    const simStripPetTag = s => String(s ?? '').replace(/[\[【]\s*(?:袭扰战宠|袭扰|坐骑战宠|坐骑|大型战宠|大型|战宠)\s*[\]】]/g, '').trim();
+
+    // 扫描主角与同行伙伴中的战宠并按三分类归档（harass / mount / large）
+    function simCollectPartyPets() {
+      const out = [];
+      const seen = new Set();
+      if (!currentStat || typeof currentStat !== 'object') return out;
+      const comps = currentStat['同行伙伴'] || {};
+      const sources = [
+        { owner: '主角', dict: currentStat['主角'] && currentStat['主角']['伙伴'] },
+        ...['米耶尔', '莉娜', '艾米'].map(n => ({ owner: n, dict: comps[n] && comps[n]['伙伴'] })),
+      ];
+      for (const src of sources) {
+        if (!src.dict || typeof src.dict !== 'object' || Array.isArray(src.dict)) continue;
+        for (const [rawKey, rawVal] of Object.entries(src.dict)) {
+          const rk = String(rawKey ?? '').trim();
+          const rv = String(rawVal ?? '').trim();
+          if (!rk || /^\$meta|\$__META_EXTENSIBLE__\$$/i.test(rk) || !rv) continue;
+          const name = simSanitizeAllyKey(simStripPetTag(rk));
+          if (!name || seen.has(name)) continue;
+          const combined = `${rk} ${rv}`;
+          let kind = '';
+          if (/[\[【]\s*(?:大型战宠|大型|战宠)\s*[\]】]/.test(combined)) kind = 'large';
+          else if (/[\[【]\s*(?:袭扰战宠|袭扰)\s*[\]】]/.test(combined)) kind = 'harass';
+          else if (/[\[【]\s*(?:坐骑战宠|坐骑)\s*[\]】]/.test(combined)) kind = 'mount';
+          else if (/霜岚|角鹰兽|狮鹫|战狼|冬狼|座狼|双足飞龙|亚龙|战熊|巨鹰|枭熊|大型战宠|魔兽战宠/.test(combined)) kind = 'large';
+          else if (/流光|灵雀鹰|雀鹰|猎鹰|隼|渡鸦|猫头鹰|游隼|侦察鸟|灵宠|袭扰/.test(combined)) kind = 'harass';
+          else if (/月光|骏马|战马|精灵马|骆驼|座骑|坐骑/.test(combined)) kind = 'mount';
+          if (!kind) continue;
+          seen.add(name);
+          out.push({ rawKey: rk, name, desc: rv, kind, owner: src.owner });
+        }
+      }
+      return out;
+    }
+
+    // 开战瞬间按 910 概率掷定「信息未明」（高魔诡异 70% / 强敌 60% / 常规暗骰 25%）
+    function simRollInfoUnknown(isAuto) {
+      const enc = simCurrentEnc();
+      const world = (currentStat && currentStat['世界']) || {};
+      const hero = (currentStat && currentStat['主角']) || {};
+      const faction = String(world['威胁势力'] || '');
+      const enemy = String(enc['当前敌人'] || '');
+      const cr = Math.round(Number(enc['总体CR']) || 0);
+      const heroLv = Math.max(1, Math.round(Number(hero['等级']) || 11));
+      let p = 0;
+      if (SIM_WEIRD_FACTION_RE.test(faction) || SIM_WEIRD_ENEMY_RE.test(enemy)) p = 0.7;
+      else if (cr >= heroLv + 2) p = 0.6;
+      else if (isAuto) p = 0.25;
+      return Math.random() < p ? 1 : 0;
+    }
+
+    function simResolveHealItem() {
+      const items = (currentStat['队伍账本'] && currentStat['队伍账本']['物品']) || {};
+      for (const [k, v] of Object.entries(items)) {
+        if (SIM_HEAL_TAG_RE.test(k) && Math.max(0, Math.round(Number(v) || 0)) > 0) {
+          return { key: k, qty: Math.max(0, Math.round(Number(v) || 0)), name: simStripTag(k) };
+        }
+      }
+      return null;
+    }
+
+    function simDescribeWard() {
+      return simMireilleWard() >= 1 ? '🛡️守御就绪' : '🛡️守御已耗';
+    }
+
     let activePresetKey = 'normal';
     let currentStat = JSON.parse(JSON.stringify(PRESETS.normal));
     let currentEnemyMeta = null;
@@ -603,6 +740,7 @@
     }
 
     function syncAllUI() {
+      simEnsureEncounterFields();
       if (window.__anmuQuickMenu__) window.__anmuQuickMenu__.setStatCache(currentStat);
       renderSimDrawer();
       renderBattleHud();
@@ -663,7 +801,7 @@
                 <span class="role-badge role-${simEsc(t.职能)}">${roleMeta.icon} ${simEsc(t.职能)}</span>
               </div>
               <div class="ally-tpl-sub">${simEsc(t.职业)}</div>
-              <div class="ally-tpl-sub">协战：${simEsc(t.协战技)} ｜ 专属：${simEsc(t.专属技)}</div>
+              <div class="ally-tpl-sub">常规：${simEsc(t.常规技)} ｜ 协战：${simEsc(t.协战技)} ｜ 专属：${simEsc(t.专属技)}</div>
             </button>
           `;
         }).join('');
@@ -867,7 +1005,7 @@
       const job = (jobEl && jobEl.value.trim()) || `${role}系自由冒险者`;
       const allies = currentStat['临时援军'] || (currentStat['临时援军'] = {});
       allies[cleanName] = {
-        职业: job, 职能: role, 协战技: meta.basic, 专属技: meta.special,
+        职业: job, 职能: role, 常规技: meta.zero, 协战技: meta.basic, 专属技: meta.special,
         生命状态: '完好', 能力存留: 5
       };
       if (nameEl) nameEl.value = '';
@@ -876,7 +1014,7 @@
         cls: 'tier-win',
         title: `🤝 自定义援军入队 · ${cleanName}（${role}）`,
         story: simFormatText(simPickText('allyJoin'), { ally: cleanName, job, role, loc: currentStat.世界.当前位置 }),
-        desc: `职业：${job} ｜ 协战技：${meta.basic} ｜ 专属技：${meta.special} ｜ 能力存留：5/5`
+        desc: `职业：${job} ｜ 常规技：${meta.zero} ｜ 协战技：${meta.basic} ｜ 专属技：${meta.special} ｜ 能力存留：5/5`
       });
       syncAllUI();
     }
@@ -957,10 +1095,10 @@
       const pick = mode === 'random'
         ? api.rollPureRandomMonster(currentStat, prevName)
         : api.rollLocalMonster(currentStat, prevName);
-      startEncounterWithPick(pick);
+      startEncounterWithPick(pick, '', { auto: true });
     }
 
-    function startEncounterWithPick(pick, extraHeader) {
+    function startEncounterWithPick(pick, extraHeader, opts = {}) {
       const cr = Math.max(1, Math.round(Number(pick.cr) || 8));
       const res = simEnemyMaxRes(cr);
       const dispName = pick.tag && pick.tag !== '原生' ? `${pick.name}（${pick.tag}）` : pick.name;
@@ -972,9 +1110,13 @@
         反扑水位: res,
         守护壁垒: 0,
         守护者: '',
-        造优冷却: 0,
-        警戒状态: 0
+        警戒状态: 0,
+        战机储量: SIM_MOMENTUM_START,
+        信息未明: 0,
+        袭扰冷却: 0
       };
+      // 910：开战瞬间掷定敌情是否未明（守御充能按设定跨战保留，不自动回满）
+      currentStat['当前遭遇']['信息未明'] = simRollInfoUnknown(Boolean(opts.auto)) ? 1 : 0;
       currentEnemyMeta = {
         hook: pick.hook || '',
         tag: pick.tag || '原生',
@@ -985,12 +1127,16 @@
       };
       battleRound = 0;
       const extra = [pick.scaleNote, pick.affixNote].filter(Boolean).join('｜');
+      const hidden = simInfoUnknown() === 1;
       pushLog({
         cls: 'tier-crisis',
         title: extraHeader || `${pick.mode === '纯随机' ? '🌀 纯随机开怪' : '🎲 当地遭遇开启'} · ${dispName}`,
-        formula: `锁定 总体CR=${cr} ｜ 初始韧性=${res}/${res} ｜ 来源=${pick.slotLabel || currentStat.世界.地形}`,
+        formula: hidden
+          ? `敌情未明 ｜ CR ??? ｜ 韧性 ??? ｜ 战机 ${SIM_MOMENTUM_START}/6 ｜ 来源=${pick.slotLabel || currentStat.世界.地形}`
+          : `锁定 总体CR=${cr} ｜ 初始韧性=${res}/${res} ｜ 战机 ${SIM_MOMENTUM_START}/6 ｜ 来源=${pick.slotLabel || currentStat.世界.地形}`,
         story: simFormatText(simPickText('exploreEncounter'), { enemy: dispName, loc: currentStat.世界.当前位置 }) + (pick.hook ? `（${pick.hook}）` : ''),
-        desc: extra ? `特殊词条：${extra}` : ''
+        desc: (hidden ? '🔮 敌方底细未明：本轮 CR/韧性与预计反扑全部隐藏，米耶尔「奥术解析」或奥术援军「破妄解析」可看破；战斗第 1 轮结束后自动明牌。' : '')
+          + (extra ? `${hidden ? ' ｜ ' : ''}特殊词条：${extra}` : '')
       });
       syncAllUI();
     }
@@ -998,14 +1144,18 @@
     function quickRetreat(playerNote = '') {
       if (isPeacefulStat(currentStat['当前遭遇'])) return;
       const oldName = currentStat['当前遭遇']['当前敌人'];
-      currentStat['当前遭遇'] = { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 3, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 };
+      currentStat['当前遭遇'] = {
+        当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 3, 反扑水位: 0,
+        守护壁垒: 0, 守护者: '', 警戒状态: 0,
+        战机储量: 0, 信息未明: 0, 袭扰冷却: 0
+      };
       currentEnemyMeta = null;
       pushLog({
         cls: 'tier-sys',
         title: `🏃 撤退 / 脱离遭遇（第 ${battleRound} 轮结束）`,
         playerNote,
         story: simFormatText(simPickText('combatRetreat'), { enemy: oldName, loc: currentStat.世界.当前位置 }),
-        desc: `遭遇三字段已清零，进入 3 轮暗骰冷却（冷静探索 3 轮内不会触发区域遇敌）。`
+        desc: `遭遇三字段与战机储量、信息未明、袭扰冷却已清零，进入 3 轮暗骰冷却（冷静探索 3 轮内不会触发区域遇敌）。`
       });
       battleRound = 0;
       syncAllUI();
@@ -1036,27 +1186,36 @@
 
       let encHtml = '';
       if (inC) {
+        const infoHidden = simInfoUnknown() === 1;
         const cr = Number(enc['总体CR']) || 1;
         const maxRes = simEnemyMaxRes(cr);
         const curRes = Math.max(0, Math.min(maxRes, Number(enc['敌方韧性']) || 0));
-        const pips = Array.from({ length: maxRes }, (_, i) => `<span class="hud-pip${i < curRes ? ' on' : ''}"></span>`).join('');
+        const momentum = simMomentum();
+        const pips = infoHidden
+          ? Array.from({ length: 4 }, () => '<span class="hud-pip"></span>').join('')
+          : Array.from({ length: maxRes }, (_, i) => `<span class="hud-pip${i < curRes ? ' on' : ''}"></span>`).join('');
         const shieldHtml = (enc['守护壁垒'] > 0 && enc['守护者'])
           ? `<span class="hud-tag shield">🛡️ ${simEsc(enc['守护者'])}续盾(${enc['守护壁垒']}轮)</span>` : '';
-        const envCdHtml = (enc['造优冷却'] > 0)
-          ? `<span class="hud-tag">🧭造优冷却</span>` : '';
+        const fogHtml = infoHidden
+          ? `<span class="hud-tag" style="background:rgba(91,33,182,0.42);border-color:rgba(167,139,250,0.62);color:#e9d5ff;">🔮 底细未明</span>` : '';
+        const momentumHtml = `<span class="hud-tag" style="background:rgba(37,99,235,0.3);border-color:rgba(96,165,250,0.55);color:#bfdbfe;" title="战机储量：每轮开始时 ≥3 可发动顺势造优（先耗后充，上限6）">⚡ 战机 ${momentum}/6${momentum >= SIM_MOMENTUM_ADV_COST ? ' · 满3造优' : ''}</span>`;
+        const harassCdHtml = simHarassCool() > 0
+          ? `<span class="hud-tag cd" title="袭扰战宠隔轮可用">🦅 袭扰冷却</span>` : '';
         const hookText = currentEnemyMeta && currentEnemyMeta.hook
-          ? `<div class="hud-enc-hook">${simEsc(currentEnemyMeta.hook)}${currentEnemyMeta.affixNote ? '｜' + simEsc(currentEnemyMeta.affixNote) : ''}</div>` : '';
+          ? `<div class="hud-enc-hook">${simEsc(currentEnemyMeta.hook)}${currentEnemyMeta.affixNote ? '｜' + simEsc(currentEnemyMeta.affixNote) : ''}${infoHidden ? '｜本轮敌方底细未明，正文仅写未知压迫感' : ''}</div>` : '';
         encHtml = `
           <div class="hud-enc-box in-combat">
             <div class="hud-enc-top">
               <div class="hud-enc-name">
                 <span>⚔️ ${simEsc(enc['当前敌人'])}</span>
-                <span class="hud-tag cr">CR ${cr}</span>
+                <span class="hud-tag cr">${infoHidden ? 'CR ???' : `CR ${cr}`}</span>
                 <span class="hud-tag">第 ${battleRound} 轮</span>
+                ${momentumHtml}
+                ${fogHtml}
                 ${shieldHtml}
-                ${envCdHtml}
+                ${harassCdHtml}
               </div>
-              <div class="hud-res-bar" title="敌方韧性">${pips}<span style="font-size:11px;color:#fca5a5;margin-left:3px;font-weight:700;">${curRes}/${maxRes}</span></div>
+              <div class="hud-res-bar" title="敌方韧性">${pips}<span style="font-size:11px;color:#fca5a5;margin-left:3px;font-weight:700;">${infoHidden ? '韧性 ???' : `${curRes}/${maxRes}`}</span></div>
             </div>
             ${hookText}
             <div class="hud-actions">
@@ -1124,13 +1283,15 @@
         `自然${hero['自然法术位']}`,
       ];
       if (showHighNat) heroResParts.push(`高环${hero['高环自然位'] || 0}`);
+      heroResParts.push(`🦋${simClampInt(hero['妖精打击'], 0, 1, 1)} 💨${simClampInt(hero['回气'], 0, 1, 1)}`);
+      if (simCollectPartyPets().some(p => p.kind === 'large')) heroResParts.push(`🦁战宠${simLargePetStamina()}/3`);
       heroResParts.push(`历练${hero['历练计数'] || 0}/${heroExpThresh}`);
       heroResParts.push(`升级点${hero['升级点数'] || 0}`);
 
       const bagSummary = Object.entries(items).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${simStripTag(k)}×${v}`).slice(0, 3).join(' · ') || '无消耗品';
       const cards = [
         makeCharCard(simEsc(`${hero['姓名'] || '霍妮特'} Lv.${hero['等级'] || 11}`), hero['生命状态'], heroResParts.join(' · ')),
-        makeCharCard(simEsc(`米耶尔 Lv.${mireille['等级'] || 11}`), mireille['生命状态'], `常规${mireille['常规法术位']} · 高环${mireille['高环法术位']} · 传奇${mireille['传奇奥术位']}`),
+        makeCharCard(simEsc(`米耶尔 Lv.${mireille['等级'] || 11}`), mireille['生命状态'], `常规${mireille['常规法术位']} · 高环${mireille['高环法术位']} · 传奇${mireille['传奇奥术位']} · ${simDescribeWard()}`),
         makeCharCard(simEsc(`莉娜(牵制) Lv.${lina['等级'] || 8}`), lina['生命状态'], `存留 ${lina['能力存留']}/${simGuardReserveMax(lina['等级'])} · ${bagSummary}`),
         makeCharCard(simEsc(`艾米(守护) Lv.${amy['等级'] || 8}`), amy['生命状态'], `存留 ${amy['能力存留']}/${simGuardReserveMax(amy['等级'])}`),
       ];
@@ -1141,7 +1302,7 @@
         cards.push(makeCharCard(
           `${simEsc(ak)} <span class="role-badge role-${simEsc(role)}">${rMeta.icon}${simEsc(role)}</span>`,
           av['生命状态'],
-          `存留 ${av['能力存留']}/5 · ${av['协战技'] || rMeta.basic}/${av['专属技'] || rMeta.special}`,
+          `存留 ${av['能力存留']}/5 · ${av['常规技'] || rMeta.zero}/${av['协战技'] || rMeta.basic}/${av['专属技'] || rMeta.special}`,
           'ally-card'
         ));
       }
@@ -1160,7 +1321,8 @@
             <div class="log-desc">
               1. <strong>独立可玩循环</strong>：点击 <strong>🧭 探索推进</strong>（或直接在输入框写行动点 <strong>🎲 执行本轮</strong>）触发暗骰遇敌与冷却推进；点击 <strong>🎲 生成当地怪开战</strong> 可按地图生态即时接敌。<br>
               2. <strong>全功能角色卡测试</strong>：点上方 <strong>🤝 援军编成</strong> 自由搭配五大 DND 职能援军，点 <strong>🎒 行囊档案</strong> 查看全员武装/补给道具，点底部三按钮可测试战术/休整/升级/援军入离队/八项日常检定与打点善后。<br>
-              3. <strong>恢复 vs 重置</strong>：中部 <strong>🌙 便捷长休</strong> 为游戏内恢复（保留历练、等级与行囊）；顶部 <strong>♻️ 完全重置</strong> 才会彻底清空进度回到预设开局。
+              3. <strong>恢复 vs 重置</strong>：中部 <strong>🌙 便捷长休</strong> 为游戏内恢复（保留历练、等级与行囊）；顶部 <strong>♻️ 完全重置</strong> 才会彻底清空进度回到预设开局。<br>
+              4. <strong>2.0 战术生态</strong>：开战自动垫 <strong>⚡战机 2/6</strong>，攒满 3 点可发 <strong>🧭顺势造优</strong>（先耗后充）；<strong>信息未明</strong>时 CR/韧性显示 <strong>???</strong>，可点 <strong>🔍奥术解析</strong> 或奥术援军 <strong>破妄解析</strong> 看破；<strong>妖精打击 / 回气 / 战宠 / 治疗 / 投射守御 / 奥术回想</strong> 均已接入主卡结算顺序。
             </div>
           </div>
         `;
@@ -1458,12 +1620,18 @@
       const enc = currentStat['当前遭遇'] || {};
       const dangerLevel = getDangerLevel(currentStat['世界']);
       const encCd = Math.max(0, Math.round(Number(enc['暗骰冷却'] || 0)));
+      // 休整指令支持「短休·xx｜奥术回想」组合；单独的「奥术回想」为独立长休按钮，不占短休
+      const restParts = String(restItem || '').split(/[|｜]/).map(s => s.trim()).filter(Boolean);
+      const wantsRecall = restParts.includes('奥术回想');
+      const restLabel = restParts.find(p => p !== '奥术回想') || '';
+      const isLongRest = /长休/.test(restLabel);
+      const isShortRest = /短休/.test(restLabel);
 
       // 主卡规则：通过指令休整且处于「危险」区、暗骰冷却归零时，有 1/8 几率触发休整遇袭（跳过全部恢复）
-      if (!opts.safeQuickRest && dangerLevel === '危险' && encCd <= 0 && Math.random() < (1 / 8)) {
+      if (!opts.safeQuickRest && restLabel && dangerLevel === '危险' && encCd <= 0 && Math.random() < (1 / 8)) {
         pushLog({
           cls: 'tier-crisis',
-          title: `⚠️ 危险区休整遇袭（1/8 命中）· ${restItem} 中断！`,
+          title: `⚠️ 危险区休整遇袭（1/8 命中）· ${restLabel} 中断！`,
           playerNote: opts.playerNote || '',
           story: simPickText('restAmbush'),
           desc: '依 910/930 主卡规则：本轮完全跳过休整回补、扣药与疗伤，保持当前残余状态直接进入突发遭遇！'
@@ -1495,7 +1663,32 @@
       tickPeacefulCooldown();
       enc['警戒状态'] = 0;
 
-      if (/长休/.test(restItem)) {
+      // 奥术回想（米耶尔，长休 1 次）：独立于短休，回 2 常规 +1 高环，长休已回满时免消耗
+      const applyArcaneRecall = () => {
+        const recall = simClampInt(mireille['奥术回想'], 0, 1, 0);
+        if (simHpToIdx(mireille['生命状态']) === 0) return '米耶尔昏迷，奥术回想未生效';
+        if (recall < 1) return '奥术回想已耗尽（仅长休回满）';
+        if (isLongRest) return '长休已回满法术位，奥术回想无需发动（未消耗）';
+        mireille['奥术回想'] = recall - 1;
+        const bReg = Math.max(0, Math.round(Number(mireille['常规法术位']) || 0));
+        const bHigh = Math.max(0, Math.round(Number(mireille['高环法术位']) || 0));
+        mireille['常规法术位'] = Math.min(capRegArc, bReg + 2);
+        mireille['高环法术位'] = Math.min(capHighArc, bHigh + 1);
+        return `奥术回想：常规法术位 ${bReg}→${mireille['常规法术位']}、高环 ${bHigh}→${mireille['高环法术位']}（剩余回想 ${mireille['奥术回想']}/1）`;
+      };
+      if (!restLabel) {
+        if (!wantsRecall) return { ambushed: false };
+        pushLog({
+          cls: 'tier-win',
+          title: '📖 奥术回想（独立休整 · 不占短休）',
+          playerNote: opts.playerNote || '',
+          story: '米耶尔合上法术笔记，闭目调匀呼吸，识海中的奥术星图重新亮起几处黯淡的节点。',
+          desc: applyArcaneRecall()
+        });
+        return { ambushed: false };
+      }
+
+      if (isLongRest) {
         hero['战技骰'] = capManeuver; hero['动作如潮'] = 1; hero['自然法术位'] = capNature;
         if (capHighNature > 0 || hero['高环自然位'] !== undefined) hero['高环自然位'] = capHighNature;
         mireille['常规法术位'] = capRegArc; mireille['高环法术位'] = capHighArc;
@@ -1503,13 +1696,16 @@
         lina['能力存留'] = capLina;
         amy['能力存留'] = capAmy;
         for (const a of Object.values(allies)) if (a && typeof a === 'object') a['能力存留'] = 5;
+        hero['妖精打击'] = 1; hero['回气'] = 1; hero['大型战宠体力'] = 3;
+        mireille['奥术回想'] = 1; mireille['守御充能'] = 1;
         healAll(4);
         pushLog({
           cls: 'tier-win',
           title: opts.safeQuickRest ? '🌙 便捷长休完成（安全营地恢复）' : '🌙 长休整备完成',
           playerNote: opts.playerNote || '',
           story: simPickText('restLong'),
-          desc: '全员生命状态恢复至完好，所有战技骰、动作如潮、法术位与能力存留按当前等级上限回满（保留等级、历练、升级点、援军与行囊）。'
+          desc: '全员生命状态恢复至完好，所有战技骰、动作如潮、法术位、能力存留、妖精打击/回气、大型战宠体力与奥术回想、守御充能均按当前等级上限回满（保留等级、历练、升级点、援军与行囊）。'
+            + (wantsRecall ? ' ｜ 长休已回满法术位，奥术回想未消耗。' : '')
         });
         return { ambushed: false };
       }
@@ -1517,15 +1713,19 @@
       // 短休基础回补
       hero['战技骰'] = capManeuver;
       hero['动作如潮'] = 1;
+      hero['妖精打击'] = 1;
+      hero['回气'] = 1;
+      hero['大型战宠体力'] = 3;
+      mireille['守御充能'] = 1;
       const linaRegen = simGuardShortRegen(lina['等级']);
       const amyRegen = simGuardShortRegen(amy['等级']);
       lina['能力存留'] = Math.min(capLina, (Number(lina['能力存留']) || 0) + linaRegen);
       amy['能力存留'] = Math.min(capAmy, (Number(amy['能力存留']) || 0) + amyRegen);
       let healSteps = 0;
       let storyText = simPickText('restShortPlain');
-      let note = `战技骰(${capManeuver})/动作如潮回满，近卫存留+${linaRegen}`;
-      if (/抚慰/.test(restItem)) {
-        const am = restItem.match(/[（(]([^）)]+)[）)]/);
+      let note = `战技骰(${capManeuver})/动作如潮/妖精打击/回气回满，大型战宠体力回满3，米耶尔守御充能回1，近卫存留+${linaRegen}`;
+      if (/抚慰/.test(restLabel)) {
+        const am = restLabel.match(/[（(]([^）)]+)[）)]/);
         const name = am ? am[1].trim() : '';
         const u = allies[name] || comps[name];
         if (u && (Number(u['能力存留']) || 0) >= 2 && simHpToIdx(u['生命状态']) > 0) {
@@ -1536,7 +1736,7 @@
         } else {
           note += '；辅助角色存留不足或昏迷，抚慰未生效';
         }
-      } else if (/法药/.test(restItem)) {
+      } else if (/法药|精心救治/.test(restLabel)) {
         const pKey = Object.keys(items).find(k => /\[治疗\]/.test(k) && items[k] > 0);
         if (hero['自然法术位'] >= 1 && pKey) {
           hero['自然法术位'] -= 1;
@@ -1548,13 +1748,13 @@
         } else {
           note += '；自然法术位或治疗药水不足，未触发双疗';
         }
-      } else if (/自然/.test(restItem)) {
+      } else if (/自然/.test(restLabel)) {
         if (hero['自然法术位'] >= 1) {
           hero['自然法术位'] -= 1; healSteps = 1;
           storyText = simPickText('restShortNature');
           note += '；扣1自然位，全员伤势+1档';
         } else note += '；自然法术位不足';
-      } else if (/伤药/.test(restItem)) {
+      } else if (/伤药/.test(restLabel)) {
         const pKey = Object.keys(items).find(k => /\[治疗\]/.test(k) && items[k] > 0);
         if (pKey) {
           items[pKey] -= 1; if (items[pKey] <= 0) delete items[pKey];
@@ -1564,9 +1764,10 @@
         } else note += '；行囊无治疗消耗品';
       }
       if (healSteps > 0) healAll(healSteps);
+      if (wantsRecall) note += '；' + applyArcaneRecall();
       pushLog({
         cls: 'tier-win',
-        title: `🏕️ ${restItem} 完成`,
+        title: `🏕️ ${restLabel} 完成`,
         playerNote: opts.playerNote || '',
         story: storyText,
         desc: note
@@ -1604,6 +1805,23 @@
         } else warns.push(`伙伴协力·${cfg.partner}失效`);
       }
 
+      // 2.0 日常检定：战宠助力（三分类通用，单次限 1 位，独立叠加 +2）
+      let petBonus = 0, petTag = '';
+      if (cfg.pet) {
+        const petName = simSanitizeAllyKey(simStripPetTag(cfg.pet));
+        const petObj = simCollectPartyPets().find(p => p.name === petName);
+        if (!petObj) {
+          warns.push(`战宠助力·${petName}不在伙伴之中（+0）`);
+        } else if (petObj.kind === 'harass' && !['侦察', '求生', '潜行'].includes(cfg.skill)) {
+          warns.push(`${petObj.name}（袭扰型）仅可助力 侦察/求生/潜行（本轮${cfg.skill} +0）`);
+        } else if (petObj.kind !== 'harass' && !['体能', '交涉'].includes(cfg.skill)) {
+          warns.push(`${petObj.name}（${petObj.kind === 'large' ? '大型战宠' : '坐骑'}）仅可助力 体能/交涉（本轮${cfg.skill} +0）`);
+        } else {
+          petBonus = 2;
+          petTag = `战宠助力·${petObj.name}(+2)`;
+        }
+      }
+
       const enc = currentStat['当前遭遇'] || {};
       const dangerLevel = getDangerLevel(currentStat['世界']);
       const prevAlert = Math.max(0, Math.min(2, Math.round(Number(enc['警戒状态'] || 0))));
@@ -1617,7 +1835,7 @@
       if (hasAdv && !hasDis) { finalRoll = Math.max(r1, r2); diceExpr = `2d20取高(${r1},${r2}→${finalRoll})`; }
       else if (!hasAdv && hasDis) { finalRoll = Math.min(r1, r2); diceExpr = `2d20取低(${r1},${r2}→${finalRoll})`; }
       else if (hasAdv && hasDis) { finalRoll = r1; diceExpr = `1d20[优劣抵消](${r1})`; }
-      const total = finalRoll + prof + assistBonus + partnerBonus + guidanceRoll;
+      const total = finalRoll + prof + assistBonus + partnerBonus + guidanceRoll + petBonus;
       const diff = total - cfg.dc;
       const isFail = (finalRoll === 1 || diff <= -5);
       const isCrit = !isFail && (finalRoll === 20 || diff >= 5);
@@ -1629,6 +1847,7 @@
       if (prof > 0) parts.push(`${profLbl}(+${prof})`);
       if (assistTag) parts.push(assistTag);
       if (partnerTag) parts.push(partnerTag);
+      if (petTag) parts.push(petTag);
       if (guidanceRoll > 0) parts.push(`神导1d4(${guidanceRoll})`);
       const diffStr = diff >= 0 ? `+${diff}` : String(diff);
 
@@ -1782,6 +2001,11 @@
       const heroLv = Math.max(1, Math.round(Number(hero['等级']) || 11));
       const heroComa = simHpToIdx(hero['生命状态']) === 0;
       const mireilleComa = simHpToIdx(mireille['生命状态']) === 0;
+      const mageLv = simParseMageLv(mireille['职业'], mireille['等级'] || 11);
+      const prevMomentum = simMomentum();
+      const prevHarassCool = simHarassCool();
+      const prevLargeStamina = simLargePetStamina();
+      const prevWard = simMireilleWard();
 
       // Enemy control mods
       let enemySituMod = 0, enemySituShort = '';
@@ -1791,30 +2015,67 @@
         else if (/敌方爆发|转阶段|强援压境/.test(sp)) { enemySituMod = 5; enemySituShort = '爆发'; }
       }
 
-      // Parse tactical actions
-      const req = { 动作如潮: 0, 战技骰: 0, 自然法术: 0, 高环自然: 0, 常规奥术: 0, 高环奥术: 0, 传奇奥术: 0, 装备威能: 0, 近卫合击: 0, 环境造优: 0 };
+      // Parse tactical actions（兼容 2.0 三档与旧 1.0 指令）
+      const req = {
+        动作如潮: 0, 战技骰: 0, 自然法术: 0, 高环自然: 0, 常规奥术: 0, 高环奥术: 0, 传奇奥术: 0,
+        装备威能: 0, 近卫合击: 0, 顺势造优: 0, 妖精打击: 0, 回气: 0, 奥术解析: 0,
+        战宠流光: 0, 战宠掠袭: 0, 战宠合击: 0
+      };
       const reqCombatItems = [];
+      const reqHealItems = [];
+      const reqPetActs = [];
       const reqGuards = new Map();
       const reqAllies = new Map();
       const warns = [];
 
       for (const entry of (parsedState.tacEntries || [])) {
-        const k = entry.key;
+        const k = String(entry.key || '');
         const cnt = Math.max(1, Number(entry.count) || 1);
-        const gm = k.match(/^近卫(协战|专长)\s*[（(]([^）)]+)[）)]$/);
-        if (gm) { reqGuards.set(gm[2].trim(), { name: gm[2].trim(), mode: gm[1] === '专长' ? 'special' : 'basic' }); continue; }
-        const am = k.match(/^援军(协战|专长)\s*[（(]([^）)]+)[）)]$/);
-        if (am) { reqAllies.set(am[2].trim(), { name: am[2].trim(), mode: am[1] === '专长' ? 'special' : 'basic' }); continue; }
+        const gm = k.match(/^近卫(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+        if (gm) {
+          const n = simSanitizeAllyKey(gm[2]);
+          reqGuards.set(n, { name: n, mode: gm[1] === '专长' ? 'special' : gm[1] === '协战' ? 'basic' : 'zero' });
+          continue;
+        }
+        const am = k.match(/^援军(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+        if (am) {
+          const n = simSanitizeAllyKey(am[2]);
+          reqAllies.set(n, { name: n, mode: am[1] === '专长' ? 'special' : am[1] === '协战' ? 'basic' : 'zero' });
+          continue;
+        }
         const cm = k.match(/^消耗品\s*[（(]([^）)]+)[）)]$/);
         if (cm) { reqCombatItems.push({ name: cm[1].trim(), count: cnt }); continue; }
-        if (Object.prototype.hasOwnProperty.call(req, k)) req[k] += cnt;
+        const hm = k.match(/^治疗\s*[（(]([^）)]+)[）)]$/);
+        if (hm) {
+          const segs = hm[1].split(/→|->|=>/).map(s => s.trim()).filter(Boolean);
+          if (segs[0]) reqHealItems.push({ name: segs[0], target: segs[1] ? simSanitizeAllyKey(segs[1]) : '' });
+          continue;
+        }
+        const petM = k.match(/^战宠(?:袭扰)?\s*[（(]([^）)]+)[）)]$/);
+        if (petM) {
+          const pn = simSanitizeAllyKey(simStripPetTag(petM[1]));
+          if (pn) reqPetActs.push({ type: 'harass', name: pn });
+          continue;
+        }
+        const petActM = k.match(/^战宠(掠袭|合击)\s*[（(]([^）)]+)[）)]$/);
+        if (petActM) {
+          const pn = simSanitizeAllyKey(simStripPetTag(petActM[2]));
+          if (pn) reqPetActs.push({ type: petActM[1] === '掠袭' ? 'raid' : 'combo', name: pn });
+          continue;
+        }
+        const label = k.replace(/[⚡⚔️🌿🌳🔮💠✨☄️🛡️🗡️🧭🦋💨🦅🦁🐾📖🔍🧪💊\s]/g, '');
+        if (/环境造优|顺势造优/.test(label)) req.顺势造优 += cnt;
+        else if (Object.prototype.hasOwnProperty.call(req, label)) req[label] += cnt;
       }
 
       let rawBonus = 0;
       const validItems = [];
       const advSources = [];
-      const envAdvCd = Math.max(0, Number(enc['造优冷却']) || 0);
-      const validCounts = { 动作如潮: 0, 战技骰: 0, 自然法术: 0, 高环自然: 0, 常规奥术: 0, 高环奥术: 0, 传奇奥术: 0, 装备威能: 0, 近卫合击: 0, 环境造优: 0 };
+      const validCounts = {
+        动作如潮: 0, 战技骰: 0, 自然法术: 0, 高环自然: 0, 常规奥术: 0, 高环奥术: 0, 传奇奥术: 0,
+        装备威能: 0, 近卫合击: 0, 顺势造优: 0, 妖精打击: 0, 回气: 0, 奥术解析: 0,
+        战宠流光: 0, 战宠掠袭: 0, 战宠合击: 0
+      };
 
       const consumeSlot = (reqCnt, avail, coma, who, label, bonusEach, maxPerTurn, setter) => {
         if (reqCnt <= 0) return;
@@ -1838,19 +2099,22 @@
       consumeSlot(req.传奇奥术, mireille['传奇奥术位'], mireilleComa, '米耶尔', '传奇奥术', 6, 1, ok => { validCounts.传奇奥术 = ok; mireille['传奇奥术位'] -= ok; });
 
       if (req.装备威能 > 0) { validCounts.装备威能 = 1; rawBonus += 2; validItems.push('装备威能(+2)'); }
-      if (req.环境造优 > 0) {
-        if (envAdvCd > 0) {
-          warns.push('环境造优冷却中（须间隔1轮再次使用）');
+      if (req.顺势造优 > 0) {
+        if (prevMomentum < SIM_MOMENTUM_ADV_COST) {
+          warns.push(`🧭顺势造优失效（本轮开始前战机 ${prevMomentum}/6，不足3点，禁扣）`);
         } else {
-          validCounts.环境造优 = 1;
-          advSources.push('环境造优');
-          validItems.push('环境造优(优势)');
+          validCounts.顺势造优 = 1;
+          advSources.push('顺势造优');
+          validItems.push(`顺势造优(优势·耗${SIM_MOMENTUM_ADV_COST}战机·先耗后充)`);
         }
       }
 
       const comboSpec = simGuardComboSpec(Math.min(Number(lina['等级']) || 8, Number(amy['等级']) || 8));
       let comboRaisesCap = false;
       if (req.近卫合击 > 0) {
+        if (reqGuards.has('莉娜') || reqGuards.has('艾米')) {
+          warns.push('⚠️已选近卫合击，同轮忽略莉娜/艾米个人动作');
+        }
         reqGuards.delete('莉娜'); reqGuards.delete('艾米');
         const ready = simHpToIdx(lina['生命状态']) > 0 && simHpToIdx(amy['生命状态']) > 0 && lina['能力存留'] >= comboSpec.cost && amy['能力存留'] >= comboSpec.cost;
         if (ready) {
@@ -1884,8 +2148,73 @@
         } else warns.push(`消耗品·${simStripTag(ci.name)}库存不足`);
       }
 
-      // Secondary units
-      const guardianBasicUnits = [], guardianSpecialUnits = [], breakerSpecialUnits = [], controlSpecialUnits = [], arcaneSpecialUnits = [];
+      // 2.0 主控新动作：妖精打击 / 回气 / 奥术解析
+      const fairyStock = simClampInt(hero['妖精打击'], 0, 1, 1);
+      const regenStock = simClampInt(hero['回气'], 0, 1, 1);
+      if (req.妖精打击 > 0) {
+        if (heroComa) warns.push('🦋妖精打击失效（霍妮特昏迷，禁扣）');
+        else if (fairyStock < 1) warns.push('🦋妖精打击已用尽（短休/长休恢复，禁扣）');
+        else {
+          validCounts.妖精打击 = 1;
+          rawBonus += 1;
+          hero['妖精打击'] = fairyStock - 1;
+          validItems.push('妖精打击(+1·1d4)');
+        }
+      }
+      if (req.回气 > 0) {
+        if (heroComa) warns.push('💨回气失效（霍妮特昏迷，禁扣）');
+        else if (regenStock < 1) warns.push('💨回气已用尽（短休/长休恢复，禁扣）');
+        else if (simHpToIdx(hero['生命状态']) >= 4) warns.push('💨回气未生效（生命状态完好，禁扣）');
+        else {
+          validCounts.回气 = 1;
+          hero['回气'] = regenStock - 1;
+          validItems.push('回气(+1档·先于战损)');
+        }
+      }
+      // 奥术解析为 0 耗，仅当本轮开始前「信息未明=1」且米耶尔未昏迷时可点
+      const infoUnknownBefore = simInfoUnknown() === 1;
+      if (req.奥术解析 > 0) {
+        if (mireilleComa) warns.push('🔍奥术解析失效（米耶尔昏迷，禁扣）');
+        else if (!infoUnknownBefore) warns.push('🔍奥术解析未生效（本轮敌情已明，禁扣）');
+        else { validCounts.奥术解析 = 1; validItems.push('奥术解析(0耗)'); }
+      }
+
+      // 战宠：全队每轮限 1 只，按三分类匹配名称与技能
+      const partyPets = simCollectPartyPets();
+      let frostCombo = false;
+      let actedLargePetName = '';
+      let harassUsed = false;
+      let largeCost = 0;
+      if (reqPetActs.length > 1) warns.push('🐾全队每轮限 1 只战宠出战（多余禁扣体力/冷却）');
+      if (reqPetActs.length > 0) {
+        const petReq = reqPetActs[0];
+        const petObj = partyPets.find(p => p.name === petReq.name);
+        if (petReq.type === 'harass') {
+          if (!petObj || petObj.kind !== 'harass') warns.push(`🦅${petReq.name}不在袭扰战宠之列（本轮未生效）`);
+          else if (prevHarassCool > 0) warns.push(`🦅${petObj.name}本轮冷却中（隔轮可用，禁扣）`);
+          else { validCounts.战宠流光 = 1; harassUsed = true; validItems.push(`${petObj.name}袭扰(+1战机)`); }
+        } else if (petReq.type === 'raid') {
+          if (!petObj || petObj.kind !== 'large') warns.push(`🦁${petReq.name}不在大型战宠之列（本轮未生效）`);
+          else if (prevLargeStamina < 1) warns.push(`🦁${petObj.name}体力不足（${prevLargeStamina}/3，需1点，禁扣）`);
+          else { validCounts.战宠掠袭 = 1; rawBonus += 1; largeCost = 1; validItems.push(`${petObj.name}掠袭(+1·耗1体力)`); }
+        } else {
+          if (!petObj || petObj.kind !== 'large') warns.push(`🦁${petReq.name}不在大型战宠之列（本轮未生效）`);
+          else if (prevLargeStamina < 2) warns.push(`🦁${petObj.name}体力不足（${prevLargeStamina}/3，需2点，禁扣）`);
+          else {
+            validCounts.战宠合击 = 1;
+            rawBonus += 2;
+            largeCost = 2;
+            frostCombo = true;
+            actedLargePetName = petObj.name;
+            validItems.push(`${petObj.name}合击(+2·破1韧·耗2体力)`);
+          }
+        }
+      }
+
+      // Secondary units：0耗 / 1耗 / 专属 三档，每人每轮限 1 项
+      const guardianBasicUnits = [], guardianBasicPaidUnits = [], guardianSpecialUnits = [];
+      const breakerSpecialUnits = [], controlSpecialUnits = [], arcaneSpecialUnits = [];
+      const suppressUnits = [], stealthUnits = [], controlMomentumUnits = [], breakIllusionUnits = [];
       const actedBasicSet = new Set();
       const specCostMap = { 守护: 2, 强攻: 3, 牵制: 3, 奥术: 2, 辅助: 2 };
       const secReqs = [
@@ -1894,24 +2223,76 @@
       ];
       for (const sr of secReqs) {
         const u = sr.unit;
-        if (!u) { warns.push(`${sr.src}·${sr.name}不在队中`); continue; }
-        if (simHpToIdx(u['生命状态']) === 0) { warns.push(`${sr.name}已昏迷`); continue; }
+        if (!u) { warns.push(`${sr.src}·${sr.name}不在队中（加值+0，禁扣）`); continue; }
+        if (simHpToIdx(u['生命状态']) === 0) { warns.push(`⚠️${sr.name}已昏迷（无法行动，加值+0，禁扣）`); continue; }
         const role = u['职能'] || (sr.name === '艾米' ? '守护' : sr.name === '莉娜' ? '牵制' : '强攻');
-        if (sr.mode === 'special' && role === '辅助') { warns.push(`${sr.name}抚慰为非战短休`); continue; }
-        const cost = sr.mode === 'special' ? (specCostMap[role] || 2) : 1;
-        if ((Number(u['能力存留']) || 0) < cost) { warns.push(`${sr.name}存留不足`); continue; }
-        u['能力存留'] -= cost;
-        if (sr.mode === 'basic') {
+        if (sr.mode === 'special' && role === '辅助') {
+          warns.push(`💖${sr.name}「抚慰」为非战斗高级短休，请于休整栏使用（禁扣）`);
+          continue;
+        }
+        if (sr.mode === 'zero' && role === '奥术' && !infoUnknownBefore) {
+          warns.push(`🔮${sr.name}「破妄解析」仅在本轮敌情未明时生效（本轮未生效，禁扣）`);
+          continue;
+        }
+        const cost = sr.mode === 'special' ? (specCostMap[role] || 2) : (sr.mode === 'zero' ? 0 : 1);
+        const stockNow = Math.max(0, Math.round(Number(u['能力存留']) || 0));
+        if (stockNow < cost) { warns.push(`⚠️${sr.name}能力存留不足（库存${stockNow}，需${cost}点，加值+0，禁扣）`); continue; }
+        u['能力存留'] = stockNow - cost;
+        if (sr.mode === 'zero') {
+          actedBasicSet.add(sr.name);
+          const zeroMeta = ALLY_ROLE_META[role] || ALLY_ROLE_META.强攻;
+          const zeroSkillName = String(u['常规技'] ?? '').trim() || zeroMeta.zero;
+          if (role === '守护') {
+            guardianBasicUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${zeroSkillName}](+0·优先承伤)`);
+          } else if (role === '强攻') {
+            suppressUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${zeroSkillName}](+0·反扑-1)`);
+          } else if (role === '牵制') {
+            stealthUnits.push(sr.name);
+            controlMomentumUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${zeroSkillName}](+0·战机+1)`);
+          } else if (role === '奥术') {
+            breakIllusionUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${zeroSkillName}](0耗·必中)`);
+          } else {
+            rawBonus += 1;
+            validItems.push(`${sr.src}·${sr.name}[${zeroSkillName}](+1)`);
+          }
+        } else if (sr.mode === 'basic') {
           actedBasicSet.add(sr.name);
           const b = role === '辅助' ? 2 : 1;
           rawBonus += b;
-          if (role === '守护') guardianBasicUnits.push(sr.name);
-          validItems.push(`${sr.name}·协战(+${b}${role === '守护' ? '·优先承伤' : ''})`);
+          if (role === '守护') {
+            guardianBasicUnits.push(sr.name);
+            guardianBasicPaidUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${u['协战技'] || '盾击掩护'}](+${b}·优先承伤)`);
+          } else if (role === '强攻') {
+            suppressUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${u['协战技'] || '协同突击'}](+${b}·反扑-1)`);
+          } else if (role === '牵制') {
+            controlMomentumUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${u['协战技'] || '双刃扰袭'}](+${b}·战机+1)`);
+          } else {
+            validItems.push(`${sr.src}·${sr.name}[${u['协战技'] || (role === '辅助' ? '战歌激励' : '协同施法')}](+${b})`);
+          }
         } else {
-          if (role === '守护') { guardianSpecialUnits.push(sr.name); validItems.push(`${sr.name}·守护壁垒(+0·2轮盾)`); }
-          else if (role === '强攻') { rawBonus += 2; breakerSpecialUnits.push(sr.name); validItems.push(`${sr.name}·强攻(+2·破阵)`); }
-          else if (role === '牵制') { controlSpecialUnits.push(sr.name); validItems.push(`${sr.name}·牵制(+0·必削1韧)`); }
-          else if (role === '奥术') { rawBonus += 2; arcaneSpecialUnits.push(sr.name); validItems.push(`${sr.name}·奥术(+2·破限)`); }
+          if (role === '守护') {
+            guardianSpecialUnits.push(sr.name);
+            rawBonus += 1;
+            validItems.push(`${sr.src}·${sr.name}[${u['专属技'] || '坚守壁垒'}](+1·2轮护盾)`);
+          } else if (role === '强攻') {
+            rawBonus += 2;
+            breakerSpecialUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${u['专属技'] || '破阵强袭'}](+2·破阵)`);
+          } else if (role === '牵制') {
+            controlSpecialUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${u['专属技'] || '扼制困敌'}](+0·必削1韧)`);
+          } else if (role === '奥术') {
+            rawBonus += 2;
+            arcaneSpecialUnits.push(sr.name);
+            validItems.push(`${sr.src}·${sr.name}[${u['专属技'] || '高阶秘术'}](+2·破限)`);
+          }
         }
       }
 
@@ -1944,12 +2325,41 @@
       const curRes = Math.max(1, Math.min(maxRes, Number(enc['敌方韧性']) || maxRes));
       const prevWm = Number(enc['反扑水位']) > 0 ? Math.min(maxRes, Number(enc['反扑水位'])) : curRes;
 
+      // 信息未明：奥术解析 / 破妄解析判定（后台仍按真实 CR 结算，仅前端遮蔽）
+      const infoHidden = infoUnknownBefore;
+      let infoRevealed = false;
+      let infoRewardMomentum = 0;
+      const infoNotes = [];
+      if (infoHidden && (validCounts.奥术解析 > 0 || breakIllusionUnits.length > 0)) {
+        const chance = Math.min(0.9, Math.max(0.25, 0.65 + (mageLv - effectiveCR) * 0.05));
+        const infoRoll = Math.floor(Math.random() * 100) + 1;
+        const infoSuccess = breakIllusionUnits.length > 0 || infoRoll <= Math.round(chance * 100);
+        if (infoSuccess) {
+          infoRevealed = true;
+          infoRewardMomentum = 2;
+          infoNotes.push(breakIllusionUnits.length > 0
+            ? `🔍弱点解明：${breakIllusionUnits.join('、')}的「破妄解析」必定成功，公布真实 CR ${effectiveCR} 与韧性 ${curRes}/${maxRes}，全队 +2 战机（每场仅此 1 次）。`
+            : `🔍弱点解明：米耶尔解析 ${infoRoll}/100 成功（成功率 ${Math.round(chance * 100)}%），公布真实 CR ${effectiveCR} 与韧性 ${curRes}/${maxRes}，全队 +2 战机（每场仅此 1 次）。`);
+        } else {
+          infoNotes.push(`🔍弱点解明失败：米耶尔解析 ${infoRoll}/100（成功率 ${Math.round(chance * 100)}%），未能看透魔力屏障（本轮无战机奖励，仍按盲打结算）。`);
+        }
+      }
+
       let desperationBonus = 0;
       if (curRes > 0 && curRes < maxRes && enemySituMod >= 0 && prevWm > curRes) {
         if (effectiveCR >= 18) { if (curRes <= 3 && prevWm > 3) desperationBonus = 4; else if (curRes <= 6 && prevWm > 6) desperationBonus = 2; }
         else if (effectiveCR >= 15) { if (curRes <= 2 && prevWm > 2) desperationBonus = 3; else if (curRes <= 4 && prevWm > 4) desperationBonus = 2; }
         else if (effectiveCR >= 9) { if (curRes <= 2 && prevWm > 2) desperationBonus = 2; }
         else if (effectiveCR >= 5) { if (curRes <= 1 && prevWm > 1) desperationBonus = 2; }
+      }
+
+      // 强攻 0耗/1耗「压制」：全队累计最多将本轮反扑加值压低 2，最低为 0
+      const suppressGain = Math.min(2, suppressUnits.length);
+      let suppressNote = '';
+      if (suppressGain > 0) {
+        const beforeSuppress = desperationBonus;
+        desperationBonus = Math.max(0, desperationBonus - suppressGain);
+        suppressNote = `⚔️反扑压制：${suppressUnits.join('、')}的压制架势生效（敌方反扑加值 ${beforeSuppress}→${desperationBonus}，全队累计最多 -2）。`;
       }
 
       const hasCombatAdv = advSources.length > 0;
@@ -1972,8 +2382,48 @@
         ...Object.entries(allies).filter(([, v]) => v && typeof v === 'object').map(([k, v]) => ({ name: k, obj: v, idx: simHpToIdx(v['生命状态']) }))
       ];
       const rosterMap = new Map(roster.map(r => [r.name, r]));
+
+      // 2.0 战中治疗与回气：必须先于受挫/危局战损结算
+      const healApplied = [];
+      const applyHeal = (name, amt) => {
+        const m = rosterMap.get(name);
+        if (!m || m.idx >= 4 || amt <= 0) return;
+        const before = m.idx;
+        m.idx = Math.min(4, m.idx + amt);
+        healApplied.push(`${name} +${m.idx - before}档（${SIM_HP_TIERS[before]}→${SIM_HP_TIERS[m.idx]}）`);
+      };
+      if (validCounts.回气 > 0) applyHeal(hero['姓名'] || '霍妮特', 1);
+      if (reqHealItems.length > 0) {
+        if (reqHealItems.length > 1) warns.push('💊治疗道具全队每轮限用1瓶（多余禁扣）');
+        const healReq = reqHealItems[0];
+        let healKey = '';
+        for (const [k, v] of Object.entries(items)) {
+          if (!SIM_HEAL_TAG_RE.test(k) || Math.max(0, Math.round(Number(v) || 0)) <= 0) continue;
+          if (k === healReq.name || simStripTag(k) === simStripTag(healReq.name)) { healKey = k; break; }
+        }
+        if (!healKey) {
+          warns.push(`💊治疗道具·${simStripTag(healReq.name)}不足或不是治疗道具（未生效，禁扣）`);
+        } else {
+          let target = healReq.target && rosterMap.has(healReq.target) ? healReq.target : '';
+          if (!target) {
+            const wounded = roster.filter(m => m.idx < 4);
+            wounded.sort((a, b) => (a.idx - b.idx) || (roster.indexOf(a) - roster.indexOf(b)));
+            target = wounded.length > 0 ? wounded[0].name : '';
+          }
+          if (!target || rosterMap.get(target).idx >= 4) {
+            warns.push('💊治疗未生效（全体生命状态完好）');
+          } else {
+            applyHeal(target, 2);
+            validItems.push(`治疗·${simStripTag(healKey)}→${target}(+2档)`);
+            items[healKey] -= 1;
+            if (items[healKey] <= 0) delete items[healKey];
+          }
+        }
+      }
+
       const ledger = new Map();
       let isGuardTanked = false;
+      let shieldWardMomentum = 0;
       const addInj = (name, amt, isRecoil = false) => {
         const m = rosterMap.get(name);
         if (!m || amt <= 0) return 0;
@@ -1985,27 +2435,25 @@
         if (!isRecoil && isGuardTanked && name === guardShieldName) rec.tanked = true;
         return actual;
       };
-      const allocRand = (total, maxPer, prioNames, prioCap) => {
+      const allocRand = (total, maxPer, prioNames, prioCap, avoidNames = []) => {
         const alloc = new Map();
         const pSet = new Set(prioNames);
+        const avoidSet = new Set(avoidNames);
         const pCap = Math.min(maxPer, prioCap);
+        const eligible = (m, perCap, ignoreAvoid) => {
+          if (!ignoreAvoid && avoidSet.has(m.name)) return false;
+          const rec = ledger.get(m.name);
+          const used = (rec ? rec.main + rec.recoil : 0) + (alloc.get(m.name) || 0);
+          return (m.idx - used) > 0 && (alloc.get(m.name) || 0) < perCap;
+        };
         for (let i = 0; i < total; i++) {
           let cands = [];
           if (pSet.size > 0 && pCap > 0) {
-            cands = roster.filter(m => {
-              if (!pSet.has(m.name)) return false;
-              const rec = ledger.get(m.name);
-              const used = (rec ? rec.main + rec.recoil : 0) + (alloc.get(m.name) || 0);
-              return (m.idx - used) > 0 && (alloc.get(m.name) || 0) < pCap;
-            });
+            cands = roster.filter(m => pSet.has(m.name) && eligible(m, pCap, false));
           }
-          if (cands.length === 0) {
-            cands = roster.filter(m => {
-              const rec = ledger.get(m.name);
-              const used = (rec ? rec.main + rec.recoil : 0) + (alloc.get(m.name) || 0);
-              return (m.idx - used) > 0 && (alloc.get(m.name) || 0) < maxPer;
-            });
-          }
+          if (cands.length === 0) cands = roster.filter(m => eligible(m, maxPer, false));
+          // 牵制「潜影寻隙」规避常规随机点名：仅当无其他可选目标时兜底
+          if (cands.length === 0 && avoidSet.size > 0) cands = roster.filter(m => eligible(m, maxPer, true));
           if (cands.length === 0) break;
           const pick = cands[Math.floor(Math.random() * cands.length)];
           alloc.set(pick.name, (alloc.get(pick.name) || 0) + 1);
@@ -2018,6 +2466,16 @@
       let storyParts = [];
       let descParts = [];
       let shieldTankedHeavy = false;
+
+      // 战中治疗 / 回气 / 解析结果统一写入说明
+      for (const h of healApplied) descParts.push(`💊战中治疗：${h}（先回血再结算战损）`);
+      for (const n of infoNotes) descParts.push(n);
+      if (suppressNote) descParts.push(suppressNote);
+      let fairyD4 = 0;
+      if (validCounts.妖精打击 > 0) {
+        fairyD4 = Math.floor(Math.random() * 4) + 1;
+        descParts.push(`🦋妖精打击 1d4=${fairyD4}${fairyD4 >= 3 ? '（妖精之力灼入敌躯，下轮额外 +1 战机）' : '（未能彻底点燃，无额外战机）'}`);
+      }
 
       if (desperationBonus > 0) {
         storyParts.push(simFormatText(simPickText('combatDesperation'), { enemy: enemyName }));
@@ -2039,10 +2497,11 @@
         hpLoss = heavy ? 1 : 0;
         if (enemyRoll === 20 || effectiveCR >= heroLv + 2) {
           if (hasGuardShield) {
+            shieldWardMomentum = 1;
             storyParts.push(simFormatText(simPickText('combatClashShield'), { enemy: enemyName, shield: guardShieldName }));
-            descParts.push(`${guardShieldName}守护壁垒免伤${heavy ? '，高耗重招磨韧 -1' : ''}。`);
+            descParts.push(`${guardShieldName}守护壁垒免伤${heavy ? '，高耗重招磨韧 -1' : ''}（挡伤反哺战机 +1）。`);
           } else {
-            allocRand(1, 2, guardianBasicUnits, 1);
+            allocRand(1, 2, guardianBasicUnits, 1, stealthUnits);
             storyParts.push(simFormatText(simPickText('combatClashHurt'), { enemy: enemyName }));
             descParts.push(`硬拼分配 1 档战损${heavy ? '，高耗重招磨韧 -1' : ''}。`);
           }
@@ -2055,11 +2514,12 @@
         hpLoss = 0;
         if (hasGuardShield) {
           isGuardTanked = true;
+          shieldWardMomentum = 1;
           addInj(guardShieldName, 1, false);
           storyParts.push(simFormatText(simPickText('combatLossShield'), { enemy: enemyName, shield: guardShieldName }));
-          descParts.push(`${guardShieldName}以守护壁垒代承 1 档伤势（护盾续存）。`);
+          descParts.push(`${guardShieldName}以守护壁垒代承 1 档伤势（护盾续存，挡伤反哺战机 +1）。`);
         } else {
-          allocRand(2, 2, guardianBasicUnits, 1);
+          allocRand(2, 2, guardianBasicUnits, 1, stealthUnits);
           storyParts.push(simFormatText(simPickText('combatLoss'), { enemy: enemyName }));
           descParts.push('受挫分配 2 档战损。');
         }
@@ -2069,21 +2529,23 @@
         if (hasGuardShield) {
           isGuardTanked = true;
           shieldTankedHeavy = true;
+          shieldWardMomentum = 2;
           addInj(guardShieldName, 2, false);
           storyParts.push(simFormatText(simPickText('combatCrisisShield'), { enemy: enemyName, shield: guardShieldName }));
-          descParts.push(`${guardShieldName}代承 2 档重创护住全队（壁垒随之碎裂）。`);
+          descParts.push(`${guardShieldName}代承 2 档重创护住全队（壁垒随之碎裂，挡伤反哺战机 +2）。`);
         } else {
-          allocRand(4, 2, guardianBasicUnits, 2);
+          allocRand(4, 2, guardianBasicUnits, 2, stealthUnits);
           storyParts.push(simFormatText(simPickText('combatCrisis'), { enemy: enemyName }));
           descParts.push('危局分配 4 档战损（单人随机上限 2 档）。');
         }
       }
 
-      if (diff >= 2 && breakerSpecialUnits.length > 0) {
-        const ex = Math.min(2, breakerSpecialUnits.length);
+      if (diff >= 2 && (breakerSpecialUnits.length > 0 || (frostCombo && actedLargePetName))) {
+        const breakerSources = [...breakerSpecialUnits, ...((frostCombo && actedLargePetName) ? [actedLargePetName] : [])];
+        const ex = Math.min(2, breakerSources.length);
         hpLoss += ex;
         storyParts.push(simPickText('combatBreakerBonus'));
-        descParts.push(`💥强攻专长追加削韧 +${ex}`);
+        descParts.push(`💥破阵/合击追加削韧 +${ex}（${breakerSources.join('、')}，强攻与大型战宠合击共享全队上限 2）`);
       }
       if (controlSpecialUnits.length > 0) {
         hpLoss += 1;
@@ -2096,34 +2558,82 @@
         descParts.push(`⚠️${breakerSpecialUnits.join('、')}强攻失利反噬 -1 档`);
       }
 
-      // Commit injuries to currentStat
-      const injSummary = [];
+      // 合并「回气/治疗 → 受挫/危局战损 → 投射守御」后输出唯一最终生命状态
+      const guardBasicTankGain = guardianBasicPaidUnits.some(n => {
+        const rec = ledger.get(n);
+        return rec && (rec.main + rec.recoil) > 0;
+      }) ? 1 : 0;
+
+      const results = [];
       for (const m of roster) {
         const rec = ledger.get(m.name);
-        if (!rec) continue;
-        const loss = rec.main + rec.recoil;
-        if (loss <= 0) continue;
-        const nextIdx = Math.max(0, m.idx - loss);
-        const oldHp = SIM_HP_TIERS[m.idx];
-        const nextHp = SIM_HP_TIERS[nextIdx];
-        m.obj['生命状态'] = nextHp;
-        injSummary.push(`${m.name}${rec.tanked ? '(代承)' : ''} ${oldHp}→${nextHp}`);
+        const loss = rec ? (rec.main + rec.recoil) : 0;
+        results.push({ m, rec, loss, nextIdx: Math.max(0, m.idx - loss), wardGuard: false });
+      }
+      // 投射守御：米耶尔未昏迷且守御充能就绪时，救回首位即将跌入昏迷者到「濒危」
+      let wardUsed = false;
+      const mireilleNow = rosterMap.get('米耶尔');
+      const mireilleAwake = mireilleNow && mireilleNow.idx > 0;
+      if (mireilleAwake && prevWard >= 1) {
+        const dying = results.filter(r => r.loss > 0 && r.nextIdx === 0);
+        if (dying.length > 0) {
+          dying[0].nextIdx = 1;
+          dying[0].wardGuard = true;
+          wardUsed = true;
+          descParts.push(`🛡️投射守御触发：米耶尔以防护法阵替 ${dying[0].m.name} 挡下致命一击，使其保底停留【濒危】（守御充能 → 0）。`);
+        }
+      }
+      const injSummary = [];
+      for (const r of results) {
+        const m = r.m;
+        const nextHp = SIM_HP_TIERS[r.nextIdx];
+        if (m.obj['生命状态'] !== nextHp) {
+          const oldHp = m.obj['生命状态'];
+          m.obj['生命状态'] = nextHp;
+          if (r.loss > 0) {
+            const tags = `${r.rec && r.rec.tanked ? '(代承)' : ''}${r.rec && r.rec.recoil > 0 ? '(反噬)' : ''}${r.wardGuard ? '(守御拦截)' : ''}`;
+            injSummary.push(`${m.name}${tags} ${oldHp}→${nextHp}`);
+          }
+        }
+      }
+
+      // 回合结束：先耗后充更新战机储量，并同步袭扰冷却 / 大型战宠体力 / 信息未明 / 守御充能
+      const staticMomentum = controlMomentumUnits.length + (validCounts.战宠流光 > 0 ? 1 : 0) + (validCounts.战宠掠袭 > 0 ? 1 : 0);
+      const dynamicMomentum = (validCounts.妖精打击 > 0 && fairyD4 >= 3 ? 1 : 0) + infoRewardMomentum + shieldWardMomentum + guardBasicTankGain;
+      const usedMomentumAdv = validCounts.顺势造优 > 0;
+      const nextMomentum = Math.min(SIM_MOMENTUM_MAX, Math.max(0,
+        prevMomentum - (usedMomentumAdv ? SIM_MOMENTUM_ADV_COST : 0) + staticMomentum + dynamicMomentum));
+      hero['大型战宠体力'] = Math.max(0, prevLargeStamina - largeCost);
+      const usedArcaneTier = validCounts.高环奥术 > 0 || validCounts.传奇奥术 > 0;
+      mireille['守御充能'] = wardUsed ? 0 : (usedArcaneTier ? 1 : prevWard);
+      const momentumChanged = usedMomentumAdv || staticMomentum + dynamicMomentum > 0;
+      if (momentumChanged) {
+        descParts.push(`⚡战机 ${prevMomentum}→${nextMomentum}/6（${usedMomentumAdv ? '耗3 ' : ''}${staticMomentum + dynamicMomentum > 0 ? `充能+${staticMomentum + dynamicMomentum} ` : ''}先耗后充，下轮生效）`);
+      }
+      if (infoHidden && !infoRevealed) {
+        descParts.push('🔮 敌情未明：本轮正文仅写未知压迫感，严禁点破具体实力阶位与准确韧性；第 1 轮结束后自动明牌。');
       }
 
       const nextRes = Math.max(0, curRes - hpLoss);
       if (nextRes <= 0) {
-        currentStat['当前遭遇'] = { 当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 3, 反扑水位: 0, 守护壁垒: 0, 守护者: '', 造优冷却: 0, 警戒状态: 0 };
+        currentStat['当前遭遇'] = {
+          当前敌人: '无', 总体CR: 0, 敌方韧性: 0, 暗骰冷却: 3, 反扑水位: 0,
+          守护壁垒: 0, 守护者: '', 警戒状态: 0,
+          战机储量: 0, 信息未明: 0, 袭扰冷却: 0
+        };
         currentEnemyMeta = null;
         const expRes = simApplyExpGain(simCalcCombatExp(effectiveCR, heroLv));
         const expTxt = expRes.gain > 0
           ? `✨ 历练 +${expRes.gain}（${expRes.exp}/${expRes.threshold}${expRes.gainedPts > 0 ? ` · 🎉解锁升级点 +${expRes.gainedPts}` : ''}）`
           : '低危碾压（历练 +0）';
         storyParts.push(simFormatText(simPickText('combatVictory'), { enemy: enemyName }));
-        descParts.push(`🏆 击败【${enemyName}】｜${expTxt}｜进入 3 轮暗骰冷却`);
+        descParts.push(`🏆 击败【${enemyName}】｜${expTxt}｜进入 3 轮暗骰冷却（战机/信息未明/袭扰冷却清零）`);
       } else {
         enc['敌方韧性'] = nextRes;
         enc['反扑水位'] = Math.min(prevWm, curRes);
-        enc['造优冷却'] = (envAdvCd <= 0 && validCounts.环境造优 > 0) ? 1 : 0;
+        enc['战机储量'] = nextMomentum;
+        enc['信息未明'] = 0;
+        enc['袭扰冷却'] = harassUsed ? 1 : 0;
         if (shieldActivatedThisTurn && !shieldTankedHeavy) {
           const ownerNow = rosterMap.get(guardShieldName);
           if (ownerNow && simHpToIdx(ownerNow.obj['生命状态']) > 0) {
@@ -2137,21 +2647,24 @@
         }
       }
 
-      const enemyExpr = [`1d20(${enemyRoll})`, `CR${effectiveCR}`, `暗骰(+${silentDie})`];
+      const crLabel = (infoHidden && !infoRevealed) ? 'CR???' : `CR${effectiveCR}`;
+      const enemyExpr = [`1d20(${enemyRoll})`, crLabel, `暗骰(+${silentDie})`];
       if (desperationBonus > 0) enemyExpr.push(`反扑(+${desperationBonus})`);
       if (enemySituMod !== 0) enemyExpr.push(`${enemySituShort}(${enemySituMod > 0 ? '+' : ''}${enemySituMod})`);
       const bonusStr = rawBonus > BONUS_CAP ? `+${effBonus}(原+${rawBonus}封顶)` : `+${effBonus}`;
       const diffStr = diff >= 0 ? `+${diff}` : String(diff);
+      const resBadge = (infoHidden && !infoRevealed) ? '韧性 ???' : `韧性 ${curRes}→${nextRes}/${maxRes}`;
 
       pushLog({
         cls: nextRes <= 0 ? 'tier-bigwin' : tierCls,
         title: `第 ${battleRound} 轮 · 【${tierName}】${nextRes <= 0 ? ' · 🏆 胜利终结' : ''}`,
-        badge: `韧性 ${curRes}→${nextRes}/${maxRes}`,
+        badge: resBadge,
         playerNote,
         formula: `我方 ${allyDiceExpr}+Lv.${heroLv}+投入(${bonusStr})=${allyTotal} vs 敌方 ${enemyExpr.join('+')}=${enemyTotal} ｜ 差值 ${diffStr}`,
         story: storyParts.join(' '),
         desc: descParts.join(' ｜ '),
-        meta: `有效指令：${validItems.length ? validItems.join('、') : '纯平攻(+0)'} ｜ 我方战损：${injSummary.length ? injSummary.join('、') : '无伤'}`,
+        meta: `有效指令：${validItems.length ? validItems.join('、') : '纯平攻(+0)'} ｜ 我方战损：${injSummary.length ? injSummary.join('、') : '无伤'}`
+          + ` ｜ 战机 ${prevMomentum}→(下轮)${nextMomentum}${partyPets.some(p => p.kind === 'large') ? ` ｜ 大型战宠体力 ${prevLargeStamina}→${hero['大型战宠体力']}` : ''} ｜ 守御 ${mireille['守御充能'] ? '就绪' : '已耗'}`,
         warn: warns.length ? '⚠️ ' + warns.join('；') : ''
       });
       if (nextRes <= 0) battleRound = 0;
@@ -2402,16 +2915,21 @@
         else if (k === '高环奥术') take(mireille, '高环法术位', '高环奥术');
         else if (k === '传奇奥术') take(mireille, '传奇奥术位', '传奇奥术', 1);
         else if (k === '装备威能') spent.push('装备威能(零消耗)');
-        else {
-          const sm = k.match(/^(?:近卫|援军)(协战|专长)\s*[（(]([^）)]+)[）)]$/);
+        else if (k === '顺势造优' || k === '环境造优') warns.push('🧭顺势造优仅限战斗回合使用（本轮未生效，禁扣战机）');
+        else if (k === '妖精打击' || k === '回气' || k === '奥术解析' || /^战宠/.test(k) || /^治疗/.test(k)) {
+          warns.push(`${simStripTag(k.replace(/[（(].*$/, ''))} 仅限战斗回合使用（本轮未生效，未消耗资源）`);
+        } else {
+          const sm = k.match(/^(?:近卫|援军)(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
           if (sm) {
-            const uName = sm[2].trim();
+            const uName = simSanitizeAllyKey(sm[2]);
             const u = comps[uName] || allies[uName];
-            const cost = sm[1] === '专长' ? 2 : 1;
-            if (u && (Number(u['能力存留']) || 0) >= cost) {
+            const cost = sm[1] === '专长' ? 2 : sm[1] === '协战' ? 1 : 0;
+            if (!u) warns.push(`${uName}不在队中`);
+            else if ((Number(u['能力存留']) || 0) < cost) warns.push(`${uName}存留不足`);
+            else {
               u['能力存留'] -= cost;
-              spent.push(`${uName}·${sm[1]}(-${cost}存留)`);
-            } else warns.push(`${uName}存留不足`);
+              spent.push(`${uName}·${sm[1]}(${cost > 0 ? `-${cost}存留` : '零消耗'})`);
+            }
           }
         }
       }
@@ -2487,6 +3005,7 @@
       const api = window.__anmuQuickMenu__;
       const ta = document.getElementById('send_textarea');
       if (!api || !ta) return;
+      simEnsureEncounterFields();
       const parsed = api.splitHeadersAndBody(ta.value);
       const playerBody = String(parsed.body || '').trim();
       const sysItems = parsed.sysItems || [];
@@ -2764,15 +3283,42 @@
 
     const ALLY_ROLE_WORDS = ['守护', '强攻', '牵制', '奥术', '辅助'];
     const ALLY_ROLE_META = {
-        守护: { basic: '协同护卫', special: '坚守壁垒', iconBasic: '🛡️', iconSpec: '⚜️', specCost: 2, specSub: '+0 · 2轮护盾 · 耗2点' },
-        强攻: { basic: '协同突击', special: '破阵强袭', iconBasic: '⚔️', iconSpec: '💥', specCost: 3, specSub: '+2 · 胜+1韧/败自伤 · 耗3点' },
-        牵制: { basic: '协同扰敌', special: '扼制困敌', iconBasic: '🌿', iconSpec: '🕸️', specCost: 3, specSub: '+0 · 必削1韧 · 耗3点' },
-        奥术: { basic: '协同施法', special: '高阶秘术', iconBasic: '🔮', iconSpec: '☄️', specCost: 2, specSub: '+2 · 上限+2 · 耗2点' },
-        辅助: { basic: '激励', special: '抚慰', iconBasic: '✨', iconSpec: '💖', specCost: 2, specSub: '高级短休·抚慰 · 全员+2档 · 耗2点' },
+        守护: {
+            zero: '阵前护卫', zeroSub: '承伤',
+            basic: '盾击掩护', basicSub: '+1 · 承伤 · 反击破绽',
+            special: '坚守壁垒', iconBasic: '🛡️', iconSpec: '⚜️', specCost: 2, specSub: '+1 · 全队减伤', specHover: '+1 · 2轮护盾 · 挡伤反哺战机',
+        },
+        强攻: {
+            zero: '压制架势', zeroSub: '反扑-1',
+            basic: '协同突击', basicSub: '+1 · 反扑-1',
+            special: '破阵强袭', iconBasic: '⚔️', iconSpec: '💥', specCost: 3, specSub: '+2 · 破韧1 · 反噬', specHover: '+2 · 胜破韧1 · 败自伤',
+        },
+        牵制: {
+            zero: '潜影寻隙', zeroSub: '潜行 · 战机+1',
+            basic: '双刃扰袭', basicSub: '+1 · 战机+1',
+            special: '扼制困敌', iconBasic: '🌿', iconSpec: '🕸️', specCost: 3, specSub: '破韧1', specHover: '必破韧1',
+        },
+        奥术: {
+            zero: '破妄解析', zeroSub: '探明信息 · 战机+2',
+            basic: '协同施法', basicSub: '+1',
+            special: '高阶秘术', iconBasic: '🔮', iconSpec: '☄️', specCost: 2, specSub: '+2 · 破限', specHover: '+2 · 投入上限+2',
+        },
+        辅助: {
+            zero: '祈福', zeroSub: '+1',
+            basic: '战歌激励', basicSub: '+2',
+            special: '抚慰', iconBasic: '✨', iconSpec: '💖', specCost: 2, specSub: '高级短休 · 全员伤恢复2档', specHover: '高级短休 · 全员伤恢复2档',
+        },
     };
+    const REST_RECALL_KEY = '奥术回想';
+    const PET_CHECK_SKILLS_BY_KIND = {
+        harass: ['侦察', '求生', '潜行'],
+        mount: ['体能', '交涉'],
+        large: ['体能', '交涉'],
+    };
+    const HP_SEVERITY = { 昏迷: 4, 濒危: 3, 重伤: 2, 轻伤: 1, 完好: 0 };
     const GUARD_PRESETS = {
-        莉娜: { role: '牵制', basic: '双刃掩护', special: '潜行/手弩偷袭', defCls: '游荡者' },
-        艾米: { role: '守护', basic: '护卫援手', special: '月盾庇护', defCls: '战士' },
+        莉娜: { role: '牵制', zero: '潜影寻隙', basic: '双刃掩护', special: '暗影袭击', defCls: '游荡者' },
+        艾米: { role: '守护', zero: '阵前护卫', basic: '护卫援手', special: '月盾庇护', defCls: '战士' },
     };
 
     function guardReserveMax(lv) {
@@ -2841,12 +3387,20 @@
                 cap,
                 title,
                 role,
+                basic0Name: String(v['常规技'] ?? '').trim() || (preset ? preset.zero : meta.zero),
+                basic0Sub: meta.zeroSub,
+                basic1Sub: meta.basicSub,
                 basicName: String(v['协战技'] ?? '').trim() || (preset ? preset.basic : meta.basic),
-                specialName: String(v['专属技'] ?? '').trim() || (preset ? preset.special : meta.special),
+                specialName: (() => {
+                    const s = String(v['专属技'] ?? '').trim();
+                    if (s === '潜行/手弩偷袭' && name === '莉娜') return '暗影袭击';
+                    return s || (preset ? preset.special : meta.special);
+                })(),
                 iconBasic: meta.iconBasic,
                 iconSpec: meta.iconSpec,
                 specCost: meta.specCost,
                 specSub: meta.specSub,
+                specHover: meta.specHover || meta.specSub,
                 hp,
                 coma: /昏迷/.test(hp),
                 critical: /濒危|濒死|垂死|危殆/.test(hp),
@@ -2873,12 +3427,16 @@
                 name,
                 title,
                 role,
+                basic0Name: String(v['常规技'] ?? '').trim() || meta.zero,
+                basic0Sub: meta.zeroSub,
+                basic1Sub: meta.basicSub,
                 basicName: String(v['协战技'] ?? '').trim() || meta.basic,
                 specialName: String(v['专属技'] ?? '').trim() || meta.special,
                 iconBasic: meta.iconBasic,
                 iconSpec: meta.iconSpec,
                 specCost: meta.specCost,
                 specSub: meta.specSub,
+                specHover: meta.specHover || meta.specSub,
                 hp,
                 coma: /昏迷/.test(hp),
                 critical: /濒危|濒死|垂死|危殆/.test(hp),
@@ -2887,6 +3445,95 @@
             });
         }
         return list;
+    }
+
+    function clampInt(raw, min, max, fallback) {
+        const n = Number(raw);
+        return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n))) : fallback;
+    }
+
+    function stripPetTag(s) {
+        return String(s ?? '').replace(/[\[【]\s*(?:袭扰战宠|袭扰|坐骑战宠|坐骑|大型战宠|大型|战宠)\s*[\]】]/g, '').trim();
+    }
+
+    function collectPartyPets(stat) {
+        const out = [];
+        const seen = new Set();
+        if (!stat || typeof stat !== 'object') return out;
+        const comps = stat['同行伙伴'] || {};
+        const sources = [
+            { owner: '主角', dict: stat['主角'] && stat['主角']['伙伴'] },
+            ...['米耶尔', '莉娜', '艾米'].map(n => ({ owner: n, dict: comps[n] && comps[n]['伙伴'] })),
+        ];
+        for (const src of sources) {
+            if (!src.dict || typeof src.dict !== 'object' || Array.isArray(src.dict)) continue;
+            for (const [rawKey, rawVal] of Object.entries(src.dict)) {
+                const rk = String(rawKey ?? '').trim();
+                const rv = String(rawVal ?? '').trim();
+                if (!rk || /^\$meta|\$__META_EXTENSIBLE__\$$/i.test(rk) || !rv) continue;
+                const name = sanitizeAllyKey(stripPetTag(rk));
+                if (!name || seen.has(name)) continue;
+                const combined = `${rk} ${rv}`;
+                let kind = '';
+                if (/[\[【]\s*(?:大型战宠|大型|战宠)\s*[\]】]/.test(combined)) kind = 'large';
+                else if (/[\[【]\s*(?:袭扰战宠|袭扰)\s*[\]】]/.test(combined)) kind = 'harass';
+                else if (/[\[【]\s*(?:坐骑战宠|坐骑)\s*[\]】]/.test(combined)) kind = 'mount';
+                else if (/霜岚|角鹰兽|狮鹫|战狼|冬狼|座狼|双足飞龙|亚龙|战熊|巨鹰|枭熊|大型战宠|魔兽战宠/.test(combined)) kind = 'large';
+                else if (/流光|灵雀鹰|雀鹰|猎鹰|隼|渡鸦|猫头鹰|游隼|侦察鸟|灵宠|袭扰/.test(combined)) kind = 'harass';
+                else if (/月光|骏马|战马|精灵马|骆驼|座骑|坐骑/.test(combined)) kind = 'mount';
+                if (!kind) continue;
+                seen.add(name);
+                out.push({
+                    rawKey: rk,
+                    name,
+                    desc: rv,
+                    kind,
+                    icon: kind === 'large' ? '🦁' : kind === 'harass' ? '🦅' : '🐎',
+                    skills: PET_CHECK_SKILLS_BY_KIND[kind] || [],
+                    owner: src.owner,
+                });
+            }
+        }
+        return out;
+    }
+
+    function hpSeverity(hp) {
+        const s = String(hp ?? '');
+        for (const [word, rank] of Object.entries(HP_SEVERITY)) {
+            if (s.includes(word)) return rank;
+        }
+        return 0;
+    }
+
+    function extractWoundedMembers(stat) {
+        const hero = (stat && stat['主角']) || {};
+        const mireille = (stat && stat['同行伙伴'] && stat['同行伙伴']['米耶尔']) || {};
+        const list = [];
+        const heroName = sanitizeAllyKey(hero['姓名'] || '霍妮特') || '霍妮特';
+        list.push({ name: heroName, hp: String(hero['生命状态'] ?? '完好').trim() || '完好', tier: 0, order: 0 });
+        list.push({ name: '米耶尔', hp: String(mireille['生命状态'] ?? '完好').trim() || '完好', tier: 1, order: 1 });
+        let seq = 2;
+        for (const g of extractGuards(stat)) list.push({ name: g.name, hp: g.hp, tier: 2, order: seq++ });
+        for (const a of extractAllies(stat)) list.push({ name: a.name, hp: a.hp, tier: 3, order: seq++ });
+        return list
+            .map(m => ({ ...m, severity: hpSeverity(m.hp) }))
+            .filter(m => m.severity > 0)
+            .sort((a, b) => (b.severity - a.severity) || (a.order - b.order));
+    }
+
+    function splitRestItem(raw) {
+        const parts = String(raw || '').split(/[|｜]+/).map(s => s.trim()).filter(Boolean);
+        return {
+            short: parts.find(p => p !== REST_RECALL_KEY) || '',
+            recall: parts.includes(REST_RECALL_KEY),
+        };
+    }
+
+    function composeRestItem(short, recall) {
+        const parts = [];
+        if (short) parts.push(short);
+        if (recall) parts.push(REST_RECALL_KEY);
+        return parts.join('｜');
     }
 
     function buildCheckContext(stat) {
@@ -2978,6 +3625,8 @@
         const dangerLevel = /危险/.test(rawDanger) ? '危险' : /不稳定|不稳/.test(rawDanger) ? '不稳定' : '安全';
         const alertState = Math.max(0, Math.min(2, Math.round(Number(enc['警戒状态'] ?? 0) || 0)));
 
+        const pets = collectPartyPets(stat);
+
         return {
             heroName,
             heroComa,
@@ -2988,6 +3637,7 @@
             capRegArcane,
             actors,
             partners,
+            pets,
             guidanceUnlocked: guidanceSources.length > 0,
             guidanceSources,
             dangerLevel,
@@ -3007,6 +3657,7 @@
         const fighterLv = tracks.fighterLv;
         const mageLv = parseMageLv(mireilleCls, mireille['等级']);
         const heroComa = /昏迷/.test(String(hero['生命状态'] ?? ''));
+        const heroHp = String(hero['生命状态'] ?? '完好').trim() || '完好';
         const mireilleComa = /昏迷/.test(String(mireille['生命状态'] ?? ''));
 
         const readCur = (raw, cap) => {
@@ -3031,6 +3682,8 @@
         const curRegArcane = readCur(mireille['常规法术位'], capRegArcane);
         const curHighArcane = readCur(mireille['高环法术位'], capHighArcane);
         const curLegendArcane = readCur(mireille['传奇奥术位'], capLegendArcane);
+        const curFairy = readCur(hero['妖精打击'], 1);
+        const curRecover = readCur(hero['回气'], 1);
 
         const hasSelectedHighNat = Boolean(state && state.tacEntries && state.tacEntries.some(e => e.key === '高环自然'));
         const hasSelectedLegend = Boolean(state && state.tacEntries && state.tacEntries.some(e => e.key === '传奇奥术'));
@@ -3047,22 +3700,23 @@
                 key: '动作如潮',
                 icon: '⚡',
                 label: '动作如潮',
+                cost: 1,
                 stackable: false,
-                sub: heroComa ? `昏迷 · 余${curSurge}/${capSurge}` : `+4 · 限1 · 余${curSurge}/${capSurge}`,
+                sub: heroComa ? `昏迷 · ${curSurge}/${capSurge}` : `+4 · ${curSurge}/${capSurge}`,
             },
             {
                 key: '战技骰',
                 icon: '⚔️',
                 label: '战技骰',
                 stackable: true,
-                sub: heroComa ? `昏迷 · 余${curManeuver}/${capManeuver}` : `+2/次 · 余${curManeuver}/${capManeuver}`,
+                sub: heroComa ? `昏迷 · ${curManeuver}/${capManeuver}` : `+2/次 · ${curManeuver}/${capManeuver}`,
             },
             {
                 key: '自然法术',
                 icon: '🌿',
                 label: '自然法术',
                 stackable: true,
-                sub: heroComa ? `昏迷 · 余${curNature}/${capNature}` : `+2/次 · ${natureRange} · 余${curNature}/${capNature}`,
+                sub: heroComa ? `昏迷 · ${curNature}/${capNature}` : `+2/次 · ${natureRange} · ${curNature}/${capNature}`,
             },
         ];
         if (showHighNature) {
@@ -3071,7 +3725,7 @@
                 icon: '🌳',
                 label: '高环自然',
                 stackable: true,
-                sub: heroComa ? `昏迷 · 余${curHighNature}/${capHighNature}` : `+4/次 · ${highNatRange} · 余${curHighNature}/${capHighNature}`,
+                sub: heroComa ? `昏迷 · ${curHighNature}/${capHighNature}` : `+4/次 · ${highNatRange} · ${curHighNature}/${capHighNature}`,
             });
         }
 
@@ -3081,14 +3735,14 @@
                 icon: '🔮',
                 label: '常规奥术',
                 stackable: true,
-                sub: mireilleComa ? `昏迷 · 余${curRegArcane}/${capRegArcane}` : `+2/次 · 1~3环 · 余${curRegArcane}/${capRegArcane}`,
+                sub: mireilleComa ? `昏迷 · ${curRegArcane}/${capRegArcane}` : `+2/次 · 1~3环 · ${curRegArcane}/${capRegArcane}`,
             },
             {
                 key: '高环奥术',
                 icon: '✨',
                 label: '高环奥术',
                 stackable: true,
-                sub: mireilleComa ? `昏迷 · 余${curHighArcane}/${capHighArcane}` : `+4/次 · ${highArcRange} · 余${curHighArcane}/${capHighArcane}`,
+                sub: mireilleComa ? `昏迷 · ${curHighArcane}/${capHighArcane}` : `+4/次 · ${highArcRange} · ${curHighArcane}/${capHighArcane}`,
             },
         ];
         if (showLegendArcane) {
@@ -3096,20 +3750,61 @@
                 key: '传奇奥术',
                 icon: '☄️',
                 label: '传奇奥术',
+                cost: 1,
                 stackable: false,
-                sub: mireilleComa ? `昏迷 · 余${curLegendArcane}/${capLegendArcane}` : `+6 · ${legArcRange} · 余${curLegendArcane}/${capLegendArcane}`,
+                sub: mireilleComa ? `昏迷 · ${curLegendArcane}/${capLegendArcane}` : `+6 · ${legArcRange} · ${curLegendArcane}/${capLegendArcane}`,
             });
         }
 
-        return { heroComa, mireilleComa, heroActions, mageActions };
+        const heroMiniActions = [
+            {
+                key: '妖精打击',
+                icon: '🦋',
+                label: '妖精打击',
+                cost: 1,
+                stackable: false,
+                disabled: heroComa || curFairy < 1,
+                sub: heroComa
+                    ? '昏迷'
+                    : curFairy < 1
+                        ? '已耗尽 0/1'
+                        : '+1 · 50%战机+1',
+            },
+            {
+                key: '回气',
+                icon: '💨',
+                label: '回气',
+                cost: 1,
+                stackable: false,
+                disabled: heroComa || /完好/.test(heroHp) || curRecover < 1,
+                sub: heroComa
+                    ? '昏迷'
+                    : /完好/.test(heroHp)
+                        ? '生命完好'
+                        : curRecover < 1
+                            ? '已耗尽 0/1'
+                            : '伤恢复1档',
+            },
+        ];
+
+        return {
+            heroComa,
+            mireilleComa,
+            heroHp,
+            heroActions,
+            heroMiniActions,
+            mageActions,
+            heroFairy: curFairy,
+            heroRecover: curRecover,
+        };
     }
 
     const REST_ACTIONS = [
-        { key: '短休·纯喘息', icon: '🏕️', label: '短休·纯喘息', sub: '回战技/如潮 · 近卫+1 · 不回伤' },
-        { key: '短休·自然疗伤', icon: '🌿', label: '短休·自然疗伤', sub: '基础回补+1法术 · 伤+1档' },
-        { key: '短休·伤药救治', icon: '🧪', label: '短休·伤药救治', sub: '基础回补+1伤药 · 伤+1档' },
-        { key: '短休·法药双疗', icon: '✨', label: '短休·法药双疗', sub: '基础回补+法药 · 伤+2档' },
-        { key: '长休过夜', icon: '🌙', label: '长休过夜', sub: '安全过夜 · 全员伤势与所有槽位回满', wide: true },
+        { key: '短休·勉强休整', icon: '🏕️', label: '短休·勉强休整', sub: '基础回补 · 不回伤', costBadge: '' },
+        { key: '短休·自然疗伤', icon: '🌿', label: '短休·自然疗伤', sub: '基础回补 · 自然位-1 · 伤恢复1档', costBadge: '-1' },
+        { key: '短休·伤药救治', icon: '🧪', label: '短休·伤药救治', sub: '基础回补 · 伤药-1 · 伤恢复1档', costBadge: '-1' },
+        { key: '短休·精心救治', icon: '✨', label: '短休·精心救治', sub: '基础回补 · 法术/伤药各-1 · 伤恢复2档', costBadge: '各-1' },
+        { key: '长休过夜', icon: '🌙', label: '长休过夜', sub: '安全过夜 · 全员伤势与所有槽位回满', wide: true, costBadge: '' },
     ];
 
     const ENCOUNTER_ACTIONS = [
@@ -3693,6 +4388,19 @@
         };
     }
 
+    function getFogDicePalette() {
+        return {
+            tier: 'fog',
+            topLight: '#e2e8f0', topRight: '#c4b5fd', midFrontA: '#64748b', midFrontB: '#3b2f4a',
+            sideLeft: '#4b5563', sideRight: '#3f3350', lowerSideL: '#334155', lowerSideR: '#241c2f', bottomMid: '#3a2f47',
+            glow: 'radial-gradient(circle, rgba(167, 139, 250, 0.42) 0%, rgba(71, 85, 105, 0.18) 58%, transparent 74%)',
+            stageBg: 'radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.16), rgba(20, 20, 28, 0.92) 68%), linear-gradient(120deg, rgba(148, 163, 184, 0.08), transparent 60%)',
+            stageBorder: 'rgba(196, 181, 253, 0.42)',
+            sheen: '#f1f5f9',
+            stroke: 'rgba(203, 213, 225, 0.72)',
+        };
+    }
+
     function getBonusNumColor(effectiveBonus, bonusCap, isDaily = false) {
         const b = Math.max(0, Number(effectiveBonus) || 0);
         if (b <= 0) return { fill: '#e2e8f0', glow: 'rgba(148, 163, 184, 0.42)' };
@@ -3732,27 +4440,45 @@
         const curRegArcane = readCur(mireille['常规法术位'], mageRegularMax(mageLv));
         const curHighArcane = readCur(mireille['高环法术位'], mageHighMax(mageLv));
         const curLegendArcane = readCur(mireille['传奇奥术位'], mageLegendMax(mageLv));
+        const curFairy = readCur(hero['妖精打击'], 1);
+        const curStamina = clampInt(hero['大型战宠体力'] ?? hero['霜岚体力'], 0, 3, 3);
 
         const enc = (stat && stat['当前遭遇']) || {};
         const enemyStr = String(enc['当前敌人'] ?? '无').trim();
         const crVal = Math.max(0, Math.round(Number(enc['总体CR'] ?? 0) || 0));
-        const envAdvCd = Math.max(0, Math.round(Number(enc['造优冷却'] ?? 0) || 0));
         const isPeaceful = !enemyStr || /^(无|暂无|none|安全|平静|-)$/i.test(enemyStr);
+        const momentum = clampInt(enc['战机储量'], 0, 6, 0);
+        const infoHidden = !isPeaceful && Number(enc['信息未明'] ?? 0) === 1;
 
-        const req = { 动作如潮: 0, 战技骰: 0, 自然法术: 0, 高环自然: 0, 常规奥术: 0, 高环奥术: 0, 传奇奥术: 0, 装备威能: 0, 近卫合击: 0, 环境造优: 0 };
+        const req = { 动作如潮: 0, 战技骰: 0, 自然法术: 0, 高环自然: 0, 常规奥术: 0, 高环奥术: 0, 传奇奥术: 0, 装备威能: 0, 近卫合击: 0, 顺势造优: 0, 妖精打击: 0, 回气: 0, 奥术解析: 0 };
         const reqCombatItems = [];
+        const reqHealItems = [];
+        let reqPet = '';
         const reqGuardsMap = new Map();
         const reqAlliesMap = new Map();
         for (const entry of ((state && state.tacEntries) || [])) {
             const k = entry.key;
             const cnt = Math.max(1, Math.round(Number(entry.count) || 1));
-            const gm = k.match(/^近卫(协战|专长)\s*[（(]([^）)]+)[）)]$/);
-            if (gm) { reqGuardsMap.set(sanitizeAllyKey(gm[2]), { name: sanitizeAllyKey(gm[2]), mode: gm[1] === '专长' ? 'special' : 'basic' }); continue; }
-            const am = k.match(/^援军(协战|专长)\s*[（(]([^）)]+)[）)]$/);
-            if (am) { reqAlliesMap.set(sanitizeAllyKey(am[2]), { name: sanitizeAllyKey(am[2]), mode: am[1] === '专长' ? 'special' : 'basic' }); continue; }
+            const gm = k.match(/^近卫(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+            if (gm) { reqGuardsMap.set(sanitizeAllyKey(gm[2]), { name: sanitizeAllyKey(gm[2]), mode: gm[1] === '专长' ? 'special' : gm[1] === '协战' ? 'basic' : 'zero' }); continue; }
+            const am = k.match(/^援军(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+            if (am) { reqAlliesMap.set(sanitizeAllyKey(am[2]), { name: sanitizeAllyKey(am[2]), mode: am[1] === '专长' ? 'special' : am[1] === '协战' ? 'basic' : 'zero' }); continue; }
             const cm = k.match(/^消耗品\s*[（(]([^）)]+)[）)]$/);
             if (cm) { reqCombatItems.push({ name: cm[1].trim(), count: cnt }); continue; }
-            if (k === '近卫协战') req.近卫合击 += cnt;
+            const tm = k.match(/^治疗\s*[（(]([^）)]+)[）)]$/);
+            if (tm) { reqHealItems.push({ name: tm[1].trim(), count: cnt }); continue; }
+            const petHarassM = k.match(/^战宠(?:袭扰)?\s*[（(]([^）)]+)[）)]$/);
+            if (petHarassM) {
+                if (!reqPet) reqPet = { type: 'harass', name: sanitizeAllyKey(stripPetTag(petHarassM[1])) };
+                continue;
+            }
+            const petActM = k.match(/^战宠(掠袭|合击)\s*[（(]([^）)]+)[）)]$/);
+            if (petActM) {
+                if (!reqPet) reqPet = { type: petActM[1] === '掠袭' ? 'raid' : 'combo', name: sanitizeAllyKey(stripPetTag(petActM[2])) };
+                continue;
+            }
+            if (k === '环境造优') req.顺势造优 += cnt;
+            else if (k === '近卫协战') req.近卫合击 += cnt;
             else if (Object.prototype.hasOwnProperty.call(req, k)) req[k] += cnt;
         }
 
@@ -3771,9 +4497,10 @@
             capRaisers += 1;
         }
         if (req.装备威能 > 0) rawBonus += 2;
-        if (req.环境造优 > 0 && (isPeaceful || envAdvCd <= 0)) {
-            advSources.push('环境造优');
+        if (req.顺势造优 > 0 && !isPeaceful && momentum >= 3) {
+            advSources.push('顺势造优');
         }
+        if (req.妖精打击 > 0 && !heroComa && curFairy >= 1) rawBonus += 1;
 
         const guardList = extractGuards(stat);
         const guardMap = new Map(guardList.map(g => [g.name, g]));
@@ -3819,16 +4546,28 @@
             const unit = r.map.get(r.name);
             if (!unit || unit.coma) continue;
             if (r.mode === 'special' && unit.role === '辅助') continue;
-            const cost = r.mode === 'special' ? unit.specCost : 1;
+            const cost = r.mode === 'special' ? unit.specCost : r.mode === 'basic' ? 1 : 0;
             if (unit.stock < cost) continue;
-            if (r.mode === 'basic') {
+            if (r.mode === 'zero') {
+                if (unit.role === '奥术' && !infoHidden) continue;
+                if (unit.role === '辅助') rawBonus += 1;
+            } else if (r.mode === 'basic') {
                 rawBonus += unit.role === '辅助' ? 2 : 1;
             } else {
                 if (unit.role === '强攻') rawBonus += 2;
+                else if (unit.role === '守护') rawBonus += 1;
                 else if (unit.role === '奥术') {
                     rawBonus += 2;
                     capRaisers += 1;
                 }
+            }
+        }
+
+        if (reqPet) {
+            const petObj = collectPartyPets(stat).find(p => p.name === reqPet.name);
+            if (petObj && petObj.kind === 'large') {
+                if (reqPet.type === 'raid' && curStamina >= 1) rawBonus += 1;
+                else if (reqPet.type === 'combo' && curStamina >= 2) rawBonus += 2;
             }
         }
 
@@ -3877,7 +4616,9 @@
             capRaisers,
             advSources,
             hasAdv,
-            envAdvCd,
+            momentum,
+            momentumReady: momentum >= 3,
+            infoHidden,
             isPeaceful,
             isPreviewProto,
             effectiveCR,
@@ -3993,10 +4734,10 @@
     };
 
     const UPGRADE_ACTIONS = [
-        { key: '霍妮特升级·游侠', icon: '🏹', label: '霍妮特升级·游侠', sub: '耗1点 · 等级+1 推进自然法术位轨', target: 'hornet' },
-        { key: '霍妮特升级·战士', icon: '⚔️', label: '霍妮特升级·战士', sub: '耗1点 · 等级+1 推进战技骰轨', target: 'hornet' },
-        { key: '米耶尔升级', icon: '🔮', label: '米耶尔升级', sub: '耗1点 · 等级+1 推进奥术法术位', target: 'mage' },
-        { key: '近卫升级', icon: '🛡️', label: '两侍女升级', sub: '耗1点 · 莉娜/艾米同升+1', target: 'guards' },
+        { key: '霍妮特升级·游侠', icon: '🏹', label: '霍妮特升级·游侠', sub: '等级+1 · 推进自然法术位轨', target: 'hornet' },
+        { key: '霍妮特升级·战士', icon: '⚔️', label: '霍妮特升级·战士', sub: '等级+1 · 推进战技骰轨', target: 'hornet' },
+        { key: '米耶尔升级', icon: '🔮', label: '米耶尔升级', sub: '等级+1 · 推进奥术法术位', target: 'mage' },
+        { key: '近卫升级', icon: '🛡️', label: '两侍女升级', sub: '等级+1 · 莉娜/艾米同升+1', target: 'guards' },
     ];
     const DM_UPGRADE_ACTIONS = [
         { key: 'DM·霍妮特升级·游侠', icon: '🏹', label: 'DM · 霍妮特游侠', sub: '免历练点 · 推进自然法术位轨', target: 'hornet' },
@@ -4109,11 +4850,12 @@
             actor: '',
             assist: '',       // '' | 'nature' | 'arcane' | 'equip'
             partner: '',
+            pet: '',
             guidance: false,
             disadv: false,
         };
         for (const p of parts) {
-            const clean = p.replace(/[💪🔍🏕️🥷🔓🗣️📖⚕️🌿💠🛡️🤝✨⚠️🎲\s]/g, '');
+            const clean = p.replace(/[💪🔍🏕️🥷🔓🗣️📖⚕️🌿💠🛡️🤝✨⚠️🎲🐾\s]/g, '');
             const sk = SKILL_KEYS.find(k => clean === k || clean === `${k}检定`);
             if (sk) { cfg.skill = sk; continue; }
             const dcm = clean.match(/^DC(\d+)$/i);
@@ -4122,6 +4864,8 @@
             if (am) { cfg.actor = sanitizeAllyKey(am[1]); continue; }
             const pm = p.match(/^伙伴协力\s*[（(]([^）)]+)[）)]$/);
             if (pm) { cfg.partner = sanitizeAllyKey(pm[1]); continue; }
+            const petm = p.match(/^战宠助力\s*[（(]([^）)]+)[）)]$/);
+            if (petm) { cfg.pet = sanitizeAllyKey(petm[1]); continue; }
             if (/自然助力/.test(clean)) { cfg.assist = 'nature'; continue; }
             if (/奥术助力/.test(clean)) { cfg.assist = 'arcane'; continue; }
             if (/装备威能|装备助力/.test(clean)) { cfg.assist = 'equip'; continue; }
@@ -4139,6 +4883,7 @@
         else if (cfg.assist === 'arcane') parts.push('奥术助力');
         else if (cfg.assist === 'equip') parts.push('装备威能');
         if (cfg.partner) parts.push(`伙伴协力(${cfg.partner})`);
+        if (cfg.pet) parts.push(`战宠助力(${cfg.pet})`);
         if (cfg.guidance) parts.push('神导');
         if (cfg.disadv) parts.push('取劣势');
         return parts.join(' | ');
@@ -4260,6 +5005,7 @@
             actor: firstAlive ? firstAlive.name : '霍妮特',
             assist: '',
             partner: '',
+            pet: '',
             guidance: false,
             disadv: false,
         };
@@ -4284,6 +5030,10 @@
             if (!pObj || pObj.name === out.actor || pObj.coma || pObj.critical || pObj.stock < 1) {
                 out.partner = '';
             }
+        }
+        if (out.pet) {
+            const petObj = ctx.pets.find(p => p.name === out.pet);
+            if (!petObj || !petObj.skills.includes(out.skill)) out.pet = '';
         }
         if (out.guidance && !ctx.guidanceUnlocked) {
             out.guidance = false;
@@ -4313,20 +5063,35 @@
     function toggleTactical(key, stackable, delta) {
         const state = readState();
         let entries = state.tacEntries.slice();
-        const isExisting = entries.some(e => e.key === key);
-        if (delta > 0 && key === '环境造优' && !isExisting) {
+        const normKey = key === '环境造优' ? '顺势造优' : key;
+        const harassM = normKey.match(/^战宠袭扰\s*[（(]([^）)]+)[）)]$/);
+        const legacyPetKey = harassM ? `战宠(${harassM[1]})` : '';
+        const isExisting = entries.some(e => e.key === normKey || (normKey === '顺势造优' && e.key === '环境造优') || (legacyPetKey && e.key === legacyPetKey));
+        const hadOldOnly = (normKey === '顺势造优' && isExisting && !entries.some(e => e.key === normKey))
+            || (legacyPetKey && isExisting && !entries.some(e => e.key === normKey));
+        if (delta > 0 && normKey === '顺势造优' && !isExisting) {
             const enc = (latestStatCache && latestStatCache['当前遭遇']) || {};
-            const enemyStr = String(enc['当前敌人'] ?? '无').trim();
-            const isPeaceful = !enemyStr || /^(无|暂无|none|安全|平静|-)$/i.test(enemyStr);
-            const envAdvCd = Math.max(0, Math.round(Number(enc['造优冷却'] ?? 0) || 0));
-            if (!isPeaceful && envAdvCd > 0) return;
+            const momentum = clampInt(enc['战机储量'], 0, 6, 0);
+            if (momentum < 3) return;
         }
-        if (delta > 0 && /^消耗品\s*[（(]([^）)]+)[）)]$/.test(key)) {
+        if (delta > 0 && /^消耗品\s*[（(]([^）)]+)[）)]$/.test(normKey)) {
             if (isExisting) {
-                entries = entries.filter(e => e.key !== key);
+                entries = entries.filter(e => e.key !== normKey);
             } else {
                 entries = entries.filter(e => !/^消耗品\s*[（(]([^）)]+)[）)]$/.test(e.key));
-                entries.push({ key, count: 1 });
+                entries.push({ key: normKey, count: 1 });
+            }
+            state.tacEntries = entries;
+            writeState(state, false);
+            renderSheet();
+            return;
+        }
+        if (delta > 0 && /^治疗\s*[（(]([^）)]+)[）)]$/.test(normKey)) {
+            if (isExisting) {
+                entries = entries.filter(e => e.key !== normKey);
+            } else {
+                entries = entries.filter(e => !/^治疗\s*[（(]([^）)]+)[）)]$/.test(e.key));
+                entries.push({ key: normKey, count: 1 });
             }
             state.tacEntries = entries;
             writeState(state, false);
@@ -4334,37 +5099,48 @@
             return;
         }
         if (delta > 0 && !isExisting) {
-            if (key === '近卫合击' || key === '近卫协战') {
-                entries = entries.filter(e => !/^近卫(协战|专长)\s*[（(](?:莉娜|艾米)[）)]$/.test(e.key) && e.key !== '近卫协战');
+            if (normKey === '近卫合击' || normKey === '近卫协战') {
+                entries = entries.filter(e => !/^近卫(常规|协战|专长)\s*[（(][^）)]+[）)]$/.test(e.key) && e.key !== '近卫协战');
             } else {
-                const guardKeyM = key.match(/^近卫(协战|专长)\s*[（(]([^）)]+)[）)]$/);
+                const guardKeyM = normKey.match(/^近卫(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
                 if (guardKeyM) {
-                    const gName = guardKeyM[2].trim();
-                    const otherMode = guardKeyM[1] === '专长' ? '协战' : '专长';
-                    const otherKey = `近卫${otherMode}(${gName})`;
-                    entries = entries.filter(e => e.key !== otherKey && e.key !== '近卫合击' && e.key !== '近卫协战');
+                    const gName = sanitizeAllyKey(guardKeyM[2]);
+                    entries = entries.filter(e => {
+                        const m = e.key.match(/^近卫(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+                        if (m && sanitizeAllyKey(m[2]) === gName) return false;
+                        return e.key !== '近卫合击' && e.key !== '近卫协战';
+                    });
+                }
+                const allyKeyM = normKey.match(/^援军(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+                if (allyKeyM) {
+                    const aName = sanitizeAllyKey(allyKeyM[2]);
+                    entries = entries.filter(e => {
+                        const m = e.key.match(/^援军(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
+                        return !(m && sanitizeAllyKey(m[2]) === aName);
+                    });
+                }
+                if (/^战宠/.test(normKey)) {
+                    entries = entries.filter(e => !/^战宠/.test(e.key));
                 }
             }
         }
-        const allyKeyM = key.match(/^援军(协战|专长)\s*[（(]([^）)]+)[）)]$/);
-        if (allyKeyM && delta > 0 && !isExisting) {
-            const otherMode = allyKeyM[1] === '专长' ? '协战' : '专长';
-            const otherKey = `援军${otherMode}(${allyKeyM[2].trim()})`;
-            entries = entries.filter(e => e.key !== otherKey);
-        }
-        const idx = entries.findIndex(e => e.key === key);
+        if (normKey === '顺势造优') entries = entries.filter(e => e.key !== '环境造优');
+        if (legacyPetKey) entries = entries.filter(e => e.key !== legacyPetKey);
+        const idx = entries.findIndex(e => e.key === normKey);
 
         if (delta < 0) {
             if (idx >= 0) {
                 entries[idx].count -= 1;
                 if (entries[idx].count <= 0) entries.splice(idx, 1);
             }
+        } else if (hadOldOnly) {
+            // 旧词“环境造优”已是选中态：点击即取消，不重复写入新词
         } else if (stackable) {
             if (idx >= 0) entries[idx].count += 1;
-            else entries.push({ key, count: 1 });
+            else entries.push({ key: normKey, count: 1 });
         } else {
             if (idx >= 0) entries.splice(idx, 1);
-            else entries.push({ key, count: 1 });
+            else entries.push({ key: normKey, count: 1 });
         }
 
         state.tacEntries = entries;
@@ -4374,7 +5150,37 @@
 
     function toggleRest(key) {
         const state = readState();
-        state.restItem = state.restItem === key ? '' : key;
+        const cur = splitRestItem(state.restItem);
+        if (key === REST_RECALL_KEY) {
+            cur.recall = !cur.recall;
+        } else {
+            cur.short = cur.short === key ? '' : key;
+        }
+        state.restItem = composeRestItem(cur.short, cur.recall);
+        writeState(state, false);
+        renderSheet();
+    }
+
+    function setHealTarget(target) {
+        const state = readState();
+        const tName = String(target || '').trim();
+        if (!tName) return;
+        let entries = state.tacEntries.slice();
+        const idx = entries.findIndex(e => /^治疗\s*[（(]([^）)]+)[）)]$/.test(e.key));
+        let itemName = '';
+        if (idx >= 0) {
+            const m = entries[idx].key.match(/^治疗\s*[（(]([^）)]+)[）)]$/);
+            itemName = m ? stripItemTag(m[1].split('→')[0].trim()) : '';
+        } else {
+            const bag = (latestStatCache && latestStatCache['队伍账本'] && latestStatCache['队伍账本']['物品']) || {};
+            const rawHeal = Object.keys(bag).find(k => HEAL_TAG_RE.test(k) && Math.max(0, Math.round(Number(bag[k]) || 0)) > 0) || '治疗药水';
+            itemName = stripItemTag(rawHeal);
+        }
+        if (!itemName) return;
+        const newKey = `治疗(${itemName}→${tName})`;
+        if (idx >= 0) entries[idx] = { key: newKey, count: 1 };
+        else entries.push({ key: newKey, count: 1 });
+        state.tacEntries = entries;
         writeState(state, false);
         renderSheet();
     }
@@ -5714,6 +6520,284 @@
                 border-color: #6ee7b7;
                 color: #ecfdf5;
             }
+            /* ===== 2.0 战术生态：分段胶囊 / 战机 / 迷雾 / 治疗 / 守御 ===== */
+            #${ROOT_ID} .aq-seg-row {
+                display: flex;
+                align-items: stretch;
+                gap: 5px;
+                padding: 4px 6px;
+                background: rgba(20, 24, 34, 0.9);
+                border: 1px solid rgba(94, 140, 198, 0.26);
+                border-radius: 8px;
+            }
+            #${ROOT_ID} .aq-seg-row.active {
+                border-color: #e2b866;
+                background: rgba(74, 52, 24, 0.48);
+                box-shadow: 0 0 0 1px rgba(226, 184, 102, 0.24) inset;
+            }
+            #${ROOT_ID} .aq-seg-name {
+                flex: 0 0 auto;
+                min-width: 46px;
+                max-width: 76px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 1px;
+                font-size: 11px;
+                font-weight: 700;
+                color: #dce9fa;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                line-height: 1.15;
+            }
+            #${ROOT_ID} .aq-seg-name .aq-seg-stock {
+                font-size: 8.5px;
+                font-weight: 600;
+                color: #8fa8c4;
+            }
+            #${ROOT_ID} .aq-seg-group {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                gap: 3px;
+            }
+            #${ROOT_ID} .aq-seg-btn {
+                flex: 1 1 0;
+                min-width: 0;
+                overflow: hidden;
+                border: 1px solid rgba(102, 146, 198, 0.26);
+                background: rgba(23, 27, 38, 0.9);
+                color: #dce6f2;
+                border-radius: 6px;
+                padding: 3px 3px;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0;
+                line-height: 1.15;
+                transition: all 0.14s ease;
+            }
+            #${ROOT_ID} .aq-seg-top {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                width: 100%;
+                min-width: 0;
+            }
+            #${ROOT_ID} .aq-seg-l {
+                font-size: 10px;
+                font-weight: 700;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                min-width: 0;
+                flex: 0 1 auto;
+            }
+            #${ROOT_ID} .aq-seg-badge {
+                font-size: 8.5px;
+                font-weight: 700;
+                padding: 0 4px;
+                line-height: 1.25;
+                border-radius: 6px;
+                background: #f5c54e;
+                color: #1c1306;
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+            #${ROOT_ID} .aq-seg-sub {
+                font-size: 8px;
+                color: #8a9db3;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 100%;
+            }
+            #${ROOT_ID} .aq-seg-btn.active {
+                background: linear-gradient(180deg, rgba(182, 134, 46, 0.42) 0%, rgba(114, 80, 24, 0.54) 100%);
+                border-color: #ecc46e;
+                color: #fff3d4;
+            }
+            #${ROOT_ID} .aq-seg-btn.active .aq-seg-sub {
+                color: #f5dfb0;
+            }
+            #${ROOT_ID} .aq-seg-btn.disabled {
+                opacity: 0.4;
+                filter: grayscale(0.6);
+                cursor: not-allowed;
+            }
+            #${ROOT_ID} .aq-seg-btn.disabled .aq-seg-sub {
+                color: #d88a8a;
+            }
+            #${ROOT_ID} .aq-mini-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+            }
+            #${ROOT_ID} .aq-mini-btn {
+                border: 1px solid rgba(102, 146, 198, 0.26);
+                background: rgba(23, 27, 38, 0.9);
+                color: #e3ecf6;
+                border-radius: 7px;
+                padding: 4px 3px;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1px;
+                line-height: 1.15;
+                overflow: hidden;
+            }
+            #${ROOT_ID} .aq-mini-btn.active {
+                background: linear-gradient(180deg, rgba(182, 134, 46, 0.4), rgba(114, 80, 24, 0.52));
+                border-color: #ecc46e;
+                color: #fff3d4;
+            }
+            #${ROOT_ID} .aq-mini-btn.disabled {
+                opacity: 0.42;
+                filter: grayscale(0.55);
+                cursor: not-allowed;
+            }
+            #${ROOT_ID} .aq-mini-top {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                width: 100%;
+                min-width: 0;
+            }
+            #${ROOT_ID} .aq-mini-l {
+                font-size: 10.5px;
+                font-weight: 700;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                min-width: 0;
+                flex: 0 1 auto;
+            }
+            #${ROOT_ID} .aq-mini-badge {
+                font-size: 9px;
+                font-weight: 700;
+                padding: 0 4px;
+                line-height: 1.3;
+                border-radius: 6px;
+                background: #60a5fa;
+                color: #0b1628;
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+            #${ROOT_ID} .aq-mini-sub {
+                font-size: 8px;
+                color: #8a9db3;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 100%;
+            }
+            #${ROOT_ID} .aq-mini-btn.active .aq-mini-sub {
+                color: #f5dfb0;
+            }
+            #${ROOT_ID} .aq-shouyu {
+                font-size: 8.5px;
+                font-weight: 700;
+                padding: 1px 4px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+            #${ROOT_ID} .aq-shouyu.ready {
+                color: #bfe4ff;
+                border: 1px solid rgba(96, 165, 250, 0.6);
+                background: rgba(37, 99, 235, 0.28);
+                box-shadow: 0 0 6px rgba(59, 130, 246, 0.3);
+            }
+            #${ROOT_ID} .aq-shouyu.spent {
+                color: #7b8798;
+                border: 1px solid rgba(120, 130, 145, 0.3);
+                background: rgba(30, 32, 40, 0.7);
+            }
+            #${ROOT_ID} .tac-char-head .aq-shouyu {
+                margin-left: auto;
+            }
+            #${ROOT_ID} .tac-momentum {
+                font-size: 9.5px;
+                font-weight: 700;
+                color: #fcd34d;
+                white-space: nowrap;
+            }
+            #${ROOT_ID} .tac-momentum.low {
+                color: #94a3b8;
+            }
+            #${ROOT_ID} .tac-foot-right {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+            #${ROOT_ID} .aq-fog-badge {
+                font-size: 9.5px;
+                font-weight: 700;
+                padding: 1px 6px;
+                border-radius: 999px;
+                color: #ddd6fe;
+                background: rgba(76, 29, 149, 0.34);
+                border: 1px solid rgba(196, 181, 253, 0.45);
+            }
+            #${ROOT_ID} .dc-stage.tac-fog {
+                background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.2), rgba(20, 20, 28, 0.94) 68%), linear-gradient(120deg, rgba(148, 163, 184, 0.1), transparent 60%) !important;
+                border-color: rgba(196, 181, 253, 0.5) !important;
+                box-shadow: 0 0 18px rgba(139, 92, 246, 0.18), inset 0 0 24px rgba(148, 163, 184, 0.1) !important;
+            }
+            #${ROOT_ID} .dc-stage.tac-fog .dc-d20-ring {
+                border-color: rgba(196, 181, 253, 0.42);
+            }
+            #${ROOT_ID} .dc-stage.tac-fog .tac-vs-badge {
+                border-color: rgba(196, 181, 253, 0.5);
+                color: #ddd6fe;
+                box-shadow: 0 2px 7px rgba(0, 0, 0, 0.65), 0 0 8px rgba(139, 92, 246, 0.25);
+            }
+            #${ROOT_ID} .aq-heal-chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-top: 4px;
+            }
+            #${ROOT_ID} .aq-heal-chip {
+                border: 1px solid rgba(244, 114, 182, 0.34);
+                background: rgba(83, 28, 54, 0.4);
+                color: #fbcfe8;
+                border-radius: 999px;
+                padding: 2px 8px;
+                font-size: 10px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            #${ROOT_ID} .aq-heal-chip.active {
+                border-color: #f9a8d4;
+                background: rgba(190, 24, 93, 0.5);
+                color: #ffffff;
+            }
+            #${ROOT_ID} .aq-heal-chip.disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+            #${ROOT_ID} .aq-pet-row .aq-seg-name {
+                color: #fde68a;
+            }
+            @media (max-width: 400px) {
+                #${ROOT_ID} .aq-seg-row { gap: 4px; padding: 4px 4px; }
+                #${ROOT_ID} .aq-seg-name { min-width: 40px; max-width: 64px; font-size: 10.5px; }
+                #${ROOT_ID} .aq-seg-l { font-size: 9.5px; }
+                #${ROOT_ID} .aq-seg-badge { font-size: 8px; padding: 0 3px; }
+                #${ROOT_ID} .aq-seg-sub { font-size: 7.5px; }
+                #${ROOT_ID} .aq-mini-l { font-size: 10px; }
+                #${ROOT_ID} .aq-mini-badge { font-size: 8.5px; padding: 0 3px; }
+                #${ROOT_ID} .tac-momentum { font-size: 9px; }
+            }
+
             @media (max-width: 400px) {
                 #${ROOT_ID} .tac-stage { gap: 8px; padding: 8px 9px; }
                 #${ROOT_ID} .tac-d20-wrap { width: 76px; height: 76px; }
@@ -5918,7 +7002,8 @@
 
             const assistBonus = cfg.assist === 'nature' || cfg.assist === 'arcane' ? 3 : cfg.assist === 'equip' ? 2 : 0;
             const partnerBonus = cfg.partner ? 2 : 0;
-            const totalBonus = profBonus + assistBonus + partnerBonus;
+            const petBonus = cfg.pet ? 2 : 0;
+            const totalBonus = profBonus + assistBonus + partnerBonus + petBonus;
             const bonusText = totalBonus >= 0 ? `+${totalBonus}` : `${totalBonus}`;
             const popAnim = lastBonusDisplay !== null && lastBonusDisplay !== `${bonusText}|${cfg.guidance}`;
             lastBonusDisplay = `${bonusText}|${cfg.guidance}`;
@@ -5941,6 +7026,7 @@
             else if (cfg.assist === 'arcane') breakdownParts.push('奥术助力+3');
             else if (cfg.assist === 'equip') breakdownParts.push('装备威能+2');
             if (cfg.partner) breakdownParts.push(`协力·${cfg.partner}+2`);
+            if (cfg.pet) breakdownParts.push(`战宠·${cfg.pet}+2`);
             if (cfg.guidance) breakdownParts.push('神导+1d4');
             if (alertForcedDisadv) breakdownParts.push(effAlert === 1 ? '轻度戒备(劣势)' : '重度戒备(劣势)');
 
@@ -5998,25 +7084,25 @@
 
             // 4. 法术/装备助力（单选）
             const natBanned = cfg.skill === '奥秘' || cfg.skill === '巧手';
-            const natDisReason = natBanned ? '禁用于此项' : ctx.heroComa ? '霍妮特昏迷' : ctx.curNature < 1 ? `余0/${ctx.capNature}` : '';
+            const natDisReason = natBanned ? '禁用于此项' : ctx.heroComa ? '霍妮特昏迷' : ctx.curNature < 1 ? `0/${ctx.capNature}` : '';
             const natDisabled = Boolean(natDisReason);
 
             const arcBanned = cfg.skill === '医疗' || cfg.skill === '求生';
-            const arcDisReason = arcBanned ? '禁用于此项' : ctx.mireilleComa ? '米耶尔昏迷' : ctx.curRegArcane < 1 ? `余0/${ctx.capRegArcane}` : '';
+            const arcDisReason = arcBanned ? '禁用于此项' : ctx.mireilleComa ? '米耶尔昏迷' : ctx.curRegArcane < 1 ? `0/${ctx.capRegArcane}` : '';
             const arcDisabled = Boolean(arcDisReason);
 
             const assistGridHtml = `
                 <button type="button" class="dc-buff-btn${cfg.assist === 'nature' ? ' active' : ''}${natDisabled ? ' dc-disabled' : ''}" ${natDisabled ? 'disabled' : ''} data-act="dc-toggle-assist" data-val="nature">
                     <span class="dc-buff-top"><span>🌿 自然助力</span><span>+3</span></span>
-                    <span class="dc-buff-sub">${escHtml(natDisReason || `耗1自然位 · 余${ctx.curNature}/${ctx.capNature}`)}</span>
+                    <span class="dc-buff-sub">${escHtml(natDisReason || `自然位-1 · ${ctx.curNature}/${ctx.capNature}`)}</span>
                 </button>
                 <button type="button" class="dc-buff-btn${cfg.assist === 'arcane' ? ' active' : ''}${arcDisabled ? ' dc-disabled' : ''}" ${arcDisabled ? 'disabled' : ''} data-act="dc-toggle-assist" data-val="arcane">
                     <span class="dc-buff-top"><span>💠 奥术助力</span><span>+3</span></span>
-                    <span class="dc-buff-sub">${escHtml(arcDisReason || `耗1常规位 · 余${ctx.curRegArcane}/${ctx.capRegArcane}`)}</span>
+                    <span class="dc-buff-sub">${escHtml(arcDisReason || `常规位-1 · ${ctx.curRegArcane}/${ctx.capRegArcane}`)}</span>
                 </button>
                 <button type="button" class="dc-buff-btn${cfg.assist === 'equip' ? ' active buff-gold' : ''}" data-act="dc-toggle-assist" data-val="equip">
                     <span class="dc-buff-top"><span>🛡️ 装备威能</span><span>+2</span></span>
-                    <span class="dc-buff-sub">零消耗 · 不与法术叠加</span>
+                    <span class="dc-buff-sub">零消耗</span>
                 </button>
             `;
 
@@ -6037,14 +7123,29 @@
                     const active = cfg.partner === p.name && !disabled;
                     return `
                         <button type="button" class="dc-buff-btn${active ? ' active buff-gold' : ''}${disabled ? ' dc-disabled' : ''}" ${disabled ? 'disabled' : ''} data-act="dc-toggle-partner" data-val="${escHtml(p.name)}">
-                            <span class="dc-buff-top"><span>🤝 ${escHtml(p.name)}</span><span>优势+2</span></span>
-                            <span class="dc-buff-sub">${escHtml(disReason || `耗1存留 · 余${p.stock}/${p.cap}`)}</span>
+                            <span class="dc-buff-top"><span>🤝 ${escHtml(p.name)}</span><span>优势 · +2</span></span>
+                            <span class="dc-buff-sub">${escHtml(disReason || `存留-1 · ${p.stock}/${p.cap}`)}</span>
                         </button>
                     `;
                 }).join('')}</div>`
                 : `<div class="aq-empty-hint">暂无可协力的次要队友或临时援军</div>`;
 
-            // 6. 神导 & 取劣势
+            // 6. 战宠助力（单次限选 1 位）
+            const petsHtml = ctx.pets.length > 0
+                ? `<div class="dc-buff-grid">${ctx.pets.map(p => {
+                    const ok = p.skills.includes(cfg.skill);
+                    const skillScope = p.skills.join('/');
+                    const active = cfg.pet === p.name && ok;
+                    return `
+                        <button type="button" class="dc-buff-btn${active ? ' active buff-gold' : ''}${!ok ? ' dc-disabled' : ''}" ${!ok ? 'disabled' : ''} data-act="dc-toggle-pet" data-val="${escHtml(p.name)}">
+                            <span class="dc-buff-top"><span>${p.icon} ${escHtml(p.name)}</span><span>+2</span></span>
+                            <span class="dc-buff-sub">${escHtml(skillScope)}</span>
+                        </button>
+                    `;
+                }).join('')}</div>`
+                : '';
+
+            // 7. 神导 & 取劣势
             const guidanceSub = ctx.guidanceUnlocked
                 ? `零消耗 · 源:${ctx.guidanceSources.join('/')}`
                 : '需牧师/德鲁伊/诗人或辅助援军';
@@ -6136,8 +7237,9 @@
                     <div class="aq-sec-title"><span>法术与装备助力</span><span class="aq-sec-sub">三选一互斥</span></div>
                     <div class="dc-buff-grid">${assistGridHtml}</div>
 
-                    <div class="aq-sec-title"><span>伙伴协力</span><span class="aq-sec-sub">赋予优势并 +2 · 耗 1 存留</span></div>
+                    <div class="aq-sec-title"><span>伙伴协力</span><span class="aq-sec-sub">优势 · +2 · 存留-1</span></div>
                     ${partnersHtml}
+                    ${petsHtml ? `<div class="aq-sec-title"><span>🐾 战宠助力</span><span class="aq-sec-sub">独立叠加 · 单次限 1 位</span></div>${petsHtml}` : ''}
 
                     <div class="aq-sec-title"><span>特殊修正</span><span class="aq-sec-sub">神导按队伍职业自动解锁</span></div>
                     <div class="dc-buff-grid-2">${modGridHtml}</div>
@@ -6149,18 +7251,28 @@
             `;
         } else if (activeTab === 'tactical') {
             const model = computeTacticalModel(latestStatCache, state);
-            const winPal = getWinRateDicePalette(model.winRate, model.effectiveBonus >= 12 && model.bonusCap >= 14);
-            const numStyle = getBonusNumColor(model.effectiveBonus, model.bonusCap);
+            const winPal = model.infoHidden
+                ? getFogDicePalette()
+                : getWinRateDicePalette(model.winRate, model.effectiveBonus >= 12 && model.bonusCap >= 14);
+            const numStyle = model.infoHidden
+                ? { fill: '#e2e8f0', glow: 'rgba(196, 181, 253, 0.6)' }
+                : getBonusNumColor(model.effectiveBonus, model.bonusCap);
             const bonusText = `+${model.effectiveBonus}`;
             const popAnim = lastTacBonusDisplay !== null && lastTacBonusDisplay !== `${bonusText}|${model.hasAdv}`;
             lastTacBonusDisplay = `${bonusText}|${model.hasAdv}`;
             const capPopAnim = lastTacCapDisplay !== null && lastTacCapDisplay !== model.bonusCap;
             lastTacCapDisplay = model.bonusCap;
 
-            const stageBg = model.hasAdv
-                ? `radial-gradient(circle at 18% 30%, rgba(250, 204, 21, 0.2), transparent 58%), ${winPal.stageBg}`
-                : winPal.stageBg;
-            const stageBorder = model.hasAdv ? 'rgba(246, 204, 88, 0.78)' : winPal.stageBorder;
+            const stageBg = model.infoHidden
+                ? winPal.stageBg
+                : model.hasAdv
+                    ? `radial-gradient(circle at 18% 30%, rgba(250, 204, 21, 0.2), transparent 58%), ${winPal.stageBg}`
+                    : winPal.stageBg;
+            const stageBorder = model.infoHidden
+                ? 'rgba(196, 181, 253, 0.5)'
+                : model.hasAdv
+                    ? 'rgba(246, 204, 88, 0.78)'
+                    : winPal.stageBorder;
 
             const allySegs = [
                 { text: `d20+${model.heroLv}`, cls: '', glow: '', muted: false },
@@ -6184,11 +7296,17 @@
             } else if (!model.hasExpectedDesperation && model.enemySituShort) {
                 enemyMidText = `暗+${model.silentRange.min}~${model.silentRange.max}`;
             }
-            const enemySegs = [
-                enemySeg0,
-                { text: enemyMidText, cls: '', glow: '', muted: false },
-                { text: model.isPeaceful ? `推演+${model.effectiveCR}` : `d20+${model.effectiveCR}`, cls: '', glow: '', muted: model.isPeaceful },
-            ];
+            const enemySegs = model.infoHidden
+                ? [
+                    { text: '迷雾', cls: 'muted', glow: '', muted: true },
+                    { text: '底细未明', cls: 'muted', glow: '', muted: true },
+                    { text: 'd20+???', cls: '', glow: '', muted: false },
+                ]
+                : [
+                    enemySeg0,
+                    { text: enemyMidText, cls: '', glow: '', muted: false },
+                    { text: model.isPeaceful ? `推演+${model.effectiveCR}` : `d20+${model.effectiveCR}`, cls: '', glow: '', muted: model.isPeaceful },
+                ];
 
             let capBadgeHtml = '';
             if (model.bonusCap >= 15) {
@@ -6200,18 +7318,24 @@
             }
             const fullHintHtml = model.isCapped ? `<span class="tac-cap-full">已封顶</span>` : '';
 
-            let rightFootHtml = `<span class="tac-mode-badge">${model.isPeaceful ? (model.isPreviewProto ? '原型推演' : '备战推演') : '战况实时'}</span>`;
-            if (model.hasExpectedDesperation) {
-                rightFootHtml = `<span class="tac-warn-badge">⚠ 预计反扑</span>`;
+            const momentumHtml = `<span class="tac-momentum${model.momentumReady ? '' : ' low'}">⚡战机 ${model.momentum}/6 · 满3造优</span>`;
+            let rightExtraHtml = `<span class="tac-mode-badge">${model.isPeaceful ? (model.isPreviewProto ? '原型推演' : '备战推演') : '战况实时'}</span>`;
+            if (model.infoHidden) {
+                rightExtraHtml = `<span class="aq-fog-badge">CR ??? · 韧性 ???</span>`;
+            } else if (model.hasExpectedDesperation) {
+                rightExtraHtml = `<span class="tac-warn-badge">⚠ 预计反扑</span>`;
             } else if (!model.isPeaceful && model.enemySituMod < 0 && model.hasCrossLineRisk) {
-                rightFootHtml = `<span class="tac-break-badge">破防压制</span>`;
+                rightExtraHtml = `<span class="tac-break-badge">破防压制</span>`;
             }
+            const rightFootHtml = `<div class="tac-foot-right">${momentumHtml}${rightExtraHtml}</div>`;
 
             const renderTacTile = (a, extraActiveCls = '') => {
-                const found = state.tacEntries.find(e => e.key === a.key);
+                const found = state.tacEntries.find(e => e.key === a.key || (a.altKeys && a.altKeys.includes(e.key)));
                 const count = found ? found.count : 0;
+                const costNum = Number(a.cost) || 0;
+                const badgeText = a.stackable ? `-${count}` : (costNum > 0 ? `-${costNum}` : '已选');
                 const badge = count > 0
-                    ? `<span class="aq-badge">${a.stackable ? `×${count}` : '已选'}</span>`
+                    ? `<span class="aq-badge">${badgeText}</span>`
                     : '';
                 const minusBtn = a.stackable && count > 0
                     ? `<button type="button" class="aq-minus" data-act="tac-minus" data-key="${escHtml(a.key)}" title="减少1次">－</button>`
@@ -6232,21 +7356,52 @@
             };
 
             const tacGroups = buildTacticalActions(latestStatCache, state);
-            const heroColHtml = tacGroups.heroActions.map(a => renderTacTile(a)).join('');
-            const mageColHtml = tacGroups.mageActions.map(a => renderTacTile(a)).join('');
+            const renderMiniAction = (a) => {
+                const found = state.tacEntries.find(e => e.key === a.key);
+                const costNum = Number(a.cost) || 0;
+                const badgeHtml = found ? `<span class="aq-mini-badge">${costNum > 0 ? `-${costNum}` : '已选'}</span>` : '';
+                return `
+                    <button type="button" class="aq-mini-btn${found ? ' active' : ''}${a.disabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(a.key)}" data-stack="0"${a.disabled ? ' disabled' : ''}>
+                        <div class="aq-mini-top">
+                            <span class="aq-mini-l">${a.icon} ${escHtml(a.label)}</span>
+                            ${badgeHtml}
+                        </div>
+                        <span class="aq-mini-sub">${escHtml(a.sub)}</span>
+                    </button>
+                `;
+            };
+            const heroMiniHtml = `<div class="aq-mini-grid">${tacGroups.heroMiniActions.map(renderMiniAction).join('')}</div>`;
+            const heroColHtml = tacGroups.heroActions.map(a => renderTacTile(a)).join('') + heroMiniHtml;
 
-            const isEnvSelected = state.tacEntries.some(e => e.key === '环境造优');
-            const envCdLocked = !model.isPeaceful && model.envAdvCd > 0;
-            const otherAdvForEnv = model.advSources.some(s => s !== '环境造优');
-            const envSub = envCdLocked
-                ? '冷却中 · 隔轮可用'
-                : (!isEnvSelected && otherAdvForEnv)
-                    ? '已有优势'
-                    : '优势 · 零消耗 · 隔1轮';
+            const mireilleObj = (latestStatCache && latestStatCache['同行伙伴'] && latestStatCache['同行伙伴']['米耶尔']) || {};
+            const shouyuNum = clampInt(mireilleObj['守御充能'], 0, 1, 1);
+            const shouyuHtml = `<span class="aq-shouyu ${shouyuNum >= 1 ? 'ready' : 'spent'}" title="米耶尔·投射守御：就绪时自动替首位濒危昏迷者挡伤1档">🛡️守御${shouyuNum >= 1 ? '' : '已耗'}</span>`;
+            const arcaneParseTile = model.infoHidden
+                ? renderTacTile({
+                    key: '奥术解析',
+                    icon: '🔍',
+                    label: '奥术解析',
+                    cost: 0,
+                    stackable: false,
+                    disabled: tacGroups.mireilleComa,
+                    sub: tacGroups.mireilleComa ? '米耶尔昏迷' : '探明信息 · 概率战机+2',
+                })
+                : '';
+            const mageColHtml = tacGroups.mageActions.map(a => renderTacTile(a)).join('') + arcaneParseTile;
+
+            const isMomentumSelected = state.tacEntries.some(e => e.key === '顺势造优' || e.key === '环境造优');
+            const otherAdvForMomentum = model.advSources.some(s => s !== '顺势造优');
+            const momentumSub = isMomentumSelected
+                ? `优势 · 战机 ${model.momentum}/6`
+                : model.momentum < 3
+                    ? `战机 ${model.momentum}/3 · 不足`
+                    : otherAdvForMomentum
+                        ? `已有优势 · 战机 ${model.momentum}/6`
+                        : `优势 · 战机 ${model.momentum}/6`;
 
             const prepHtml = [
-                renderTacTile({ key: '装备威能', icon: '🛡️', label: '装备威能', stackable: false, sub: '+2 · 零消耗' }),
-                renderTacTile({ key: '环境造优', icon: '🧭', label: '环境造优', stackable: false, sub: envSub, disabled: envCdLocked }, 'adv-gold'),
+                renderTacTile({ key: '装备威能', icon: '🛡️', label: '装备威能', cost: 0, stackable: false, sub: '+2' }),
+                renderTacTile({ key: '顺势造优', icon: '🧭', label: '顺势造优', cost: 3, altKeys: ['环境造优'], stackable: false, sub: momentumSub, disabled: !isMomentumSelected && model.momentum < 3 }, 'adv-gold'),
             ].join('');
 
             const bagObj = (latestStatCache && latestStatCache['队伍账本'] && latestStatCache['队伍账本']['物品'] && typeof latestStatCache['队伍账本']['物品'] === 'object')
@@ -6281,22 +7436,67 @@
                 const toggleKey = found ? found.key : cmdKey;
                 const otherAdvForItem = model.advSources.some(s => s !== `消耗品·${cleanTarget}`);
                 const prefix = (!active && otherAdvForItem) ? '已有优势' : '优势';
-                const subText = qty !== null ? `${prefix} · 库存 ${qty} 份` : `${prefix} · 消耗1份`;
+                const subText = qty !== null ? `${prefix} · 库存 ${qty} 份` : `${prefix}`;
                 return `
                     <div class="aq-tile${active ? ' active adv-gold' : ''}">
                         <button type="button" class="aq-tile-main" data-act="tac-toggle" data-key="${escHtml(toggleKey)}" data-stack="0">
                             <div class="aq-tile-top">
                                 <span>🧪 ${escHtml(cleanTarget)}</span>
-                                ${active ? '<span class="aq-badge">已选</span>' : ''}
+                                ${active ? '<span class="aq-badge">-1</span>' : ''}
                             </div>
                             <div class="aq-tile-sub">${escHtml(subText)}</div>
                         </button>
                     </div>
                 `;
             }).join('');
-            const combatSectionHtml = combatItemMap.size > 0
-                ? `<div class="aq-grid">${combatItemsHtml}</div>`
-                : `<div class="aq-empty-hint">行囊暂无可用战斗消耗品</div>`;
+            const woundedMembers = extractWoundedMembers(latestStatCache);
+            const defaultHealTarget = woundedMembers.length > 0 ? woundedMembers[0].name : '';
+            const healEntry = state.tacEntries.find(e => /^治疗\s*[（(]([^）)]+)[）)]$/.test(e.key));
+            const healEntryM = healEntry ? healEntry.key.match(/^治疗\s*[（(]([^）)]+)[）)]$/) : null;
+            const healSelectedTarget = healEntryM ? String(healEntryM[1].split('→')[1] || '').trim() : '';
+            const healTarget = healSelectedTarget || defaultHealTarget;
+            const healItemMap = new Map();
+            for (const [rawName, rawQty] of Object.entries(bagObj)) {
+                const qty = Math.max(0, Math.round(Number(rawQty) || 0));
+                if (qty > 0 && HEAL_TAG_RE.test(rawName)) healItemMap.set(rawName, qty);
+            }
+            if (healEntryM) {
+                const reqHealName = String(healEntryM[1].split('→')[0] || '').trim();
+                if (reqHealName && !Array.from(healItemMap.keys()).some(k => stripItemTag(k) === stripItemTag(reqHealName))) {
+                    healItemMap.set(reqHealName, null);
+                }
+            }
+            const healItemsHtml = Array.from(healItemMap.entries()).map(([rawName, qty]) => {
+                const cleanName = stripItemTag(rawName);
+                const isActive = Boolean(healEntryM && stripItemTag(String(healEntryM[1].split('→')[0] || '')) === cleanName);
+                const targetLabel = healTarget || '无伤员';
+                const cmdKey = `治疗(${cleanName}→${targetLabel})`;
+                const disabled = !healTarget;
+                const subText = disabled
+                    ? '全员完好 · 无需治疗'
+                    : qty !== null
+                        ? `伤恢复2档 · 库存 ${qty} 份`
+                        : '伤恢复2档';
+                return `
+                    <div class="aq-tile wide${isActive ? ' active' : ''}${disabled ? ' tac-disabled' : ''}">
+                        <button type="button" class="aq-tile-main" data-act="tac-toggle" data-key="${escHtml(cmdKey)}" data-stack="0"${disabled ? ' disabled' : ''}>
+                            <div class="aq-tile-top">
+                                <span>💊 ${escHtml(cleanName)}→${escHtml(targetLabel)}</span>
+                                ${isActive ? '<span class="aq-badge">-1</span>' : ''}
+                            </div>
+                            <div class="aq-tile-sub">${escHtml(subText)}</div>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            const healChipsHtml = (healItemMap.size > 0 && woundedMembers.length >= 2)
+                ? `<div class="aq-heal-chips">${woundedMembers.map(m => `
+                        <button type="button" class="aq-heal-chip${m.name === healTarget ? ' active' : ''}" data-act="heal-target" data-val="${escHtml(m.name)}">${escHtml(m.name)}·${escHtml(m.hp)}</button>
+                    `).join('')}</div>`
+                : '';
+            const consumableSectionHtml = (combatItemMap.size > 0 || healItemMap.size > 0)
+                ? `<div class="aq-grid">${combatItemsHtml}${healItemsHtml}</div>${healChipsHtml}`
+                : `<div class="aq-empty-hint">行囊暂无可用消耗品</div>`;
 
             const guardList = extractGuards(latestStatCache);
             const encObj = (latestStatCache && latestStatCache['当前遭遇']) || {};
@@ -6311,147 +7511,168 @@
             const isComboSelected = state.tacEntries.some(e => e.key === '近卫合击' || e.key === '近卫协战');
             const otherAdvForCombo = model.advSources.some(s => s !== '近卫合击');
             const comboCapText = comboSpec.raisesCap ? '·破限' : '';
-            let comboSub = `需双人未昏迷且各≥${comboSpec.cost}点 · 莉${linaG ? linaG.stock : 0}/艾${amyG ? amyG.stock : 0}`;
+            let comboSub = `需双人未昏迷且各≥${comboSpec.cost} · 莉${linaG ? linaG.stock : 0}/艾${amyG ? amyG.stock : 0}`;
             if (comboReady) {
-                if (!isComboSelected && otherAdvForCombo) {
-                    comboSub = comboSpec.bonus > 0
-                        ? `已有优势 · +${comboSpec.bonus}${comboCapText} · 各耗${comboSpec.cost}点${comboBreakWarn}`
-                        : `已有优势 · 各耗${comboSpec.cost}点${comboBreakWarn}`;
-                } else {
-                    const bonusPart = comboSpec.bonus > 0 ? `+${comboSpec.bonus}` : '';
-                    comboSub = `优势${bonusPart}${comboCapText} · 各耗${comboSpec.cost}点${comboBreakWarn}`;
-                }
+                const comboAdvWord = (!isComboSelected && otherAdvForCombo) ? '已有优势' : '优势';
+                const comboParts = [comboAdvWord];
+                if (comboSpec.bonus > 0) comboParts.push(`+${comboSpec.bonus}`);
+                if (comboSpec.raisesCap) comboParts.push('破限');
+                comboSub = comboParts.join(' · ') + comboBreakWarn;
             }
 
-            const guardTiles = [
-                {
-                    key: '近卫合击',
-                    icon: '🗡️',
-                    label: '近卫合击 · 莉娜×艾米',
-                    sub: comboSub,
-                    wide: true,
-                    goldActive: true,
-                },
-            ];
-            for (const g of guardList) {
-                const isShielding = shieldLeft > 0 && shieldOwner === g.name && !g.coma;
-                const basicKey = `近卫协战(${g.name})`;
-                const basicBonus = g.role === '辅助' ? '+2' : g.role === '守护' ? '+1 · 优先承伤' : '+1';
-                const basicSub = g.coma
-                    ? `昏迷不可行动 · 存留 ${g.stock}/${g.cap}`
-                    : g.stock < 1
-                        ? `存留不足 · 需1点 · 余0/${g.cap}`
-                        : `${isShielding ? '⚠️将中断护盾 · ' : ''}${basicBonus} · 耗1点 · 余${g.stock}/${g.cap}`;
-                guardTiles.push({
-                    key: basicKey,
-                    icon: g.iconBasic,
-                    label: `${g.name}·${g.basicName}`,
-                    sub: basicSub,
-                    wide: g.role === '辅助',
-                });
-                if (g.role !== '辅助') {
-                    const specKey = `近卫专长(${g.name})`;
-                    const specSub = g.coma
-                        ? `昏迷不可行动 · 存留 ${g.stock}/${g.cap}`
-                        : isShielding && g.role === '守护'
-                            ? (g.stock >= g.specCost ? `🛡️续盾中 · 再点刷新2轮 · 余${g.stock}/${g.cap}` : `🛡️续盾中 · 存留不足刷新 · 余${g.stock}/${g.cap}`)
-                            : g.stock < g.specCost
-                                ? `存留不足 · 需${g.specCost}点 · 余${g.stock}/${g.cap}`
-                                : `${g.specSub} · 余${g.stock}/${g.cap}`;
-                    guardTiles.push({
-                        key: specKey,
-                        icon: g.iconSpec,
-                        label: `${g.name}·${g.specialName}`,
-                        sub: specSub,
-                        wide: false,
-                    });
-                }
-            }
-            const guardSectionHtml = `
-                <div class="aq-sec-title"><span>常驻近卫</span><span class="aq-sec-sub">合击与个人互斥</span></div>
-                <div class="aq-grid">${guardTiles.map(a => {
-                    const active = state.tacEntries.some(e => e.key === a.key || (a.key === '近卫合击' && e.key === '近卫协战'));
-                    return `
-                        <div class="aq-tile${a.wide ? ' wide' : ''}${active ? (a.goldActive ? ' active adv-gold' : ' active') : ''}">
-                            <button type="button" class="aq-tile-main" data-act="tac-toggle" data-key="${escHtml(a.key)}" data-stack="0">
-                                <div class="aq-tile-top">
-                                    <span>${a.icon} ${escHtml(a.label)}</span>
-                                    ${active ? '<span class="aq-badge">已选</span>' : ''}
+            const renderSecondarySegRow = (unit, keyPrefix, fallbackLabel) => {
+                const isShielding = shieldLeft > 0 && shieldOwner === unit.name && !unit.coma;
+                const zeroKey = `${keyPrefix}常规(${unit.name})`;
+                const basicKey = `${keyPrefix}协战(${unit.name})`;
+                const specKey = `${keyPrefix}专长(${unit.name})`;
+                const zeroDisabled = unit.coma || (unit.role === '奥术' && !model.infoHidden);
+                const zeroSub = unit.role === '奥术' && !model.infoHidden ? '敌情已明' : unit.basic0Sub;
+                const oneDisabled = unit.coma || unit.stock < 1;
+                const oneSub = unit.stock < 1 ? '存留不足' : unit.basic1Sub;
+                const specDisabled = unit.coma || unit.stock < unit.specCost;
+                const specSub = unit.stock < unit.specCost
+                    ? `需${unit.specCost}存留`
+                    : (isShielding && unit.role === '守护' ? '+1 · 续盾减伤' : unit.specSub);
+                const activeZero = state.tacEntries.some(e => e.key === zeroKey);
+                const activeOne = state.tacEntries.some(e => e.key === basicKey);
+                const activeSpec = state.tacEntries.some(e => e.key === specKey);
+                const activeAny = activeZero || activeOne || activeSpec;
+                const specBtn = unit.role === '辅助' ? '' : `
+                        <button type="button" class="aq-seg-btn${activeSpec ? ' active' : ''}${specDisabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(specKey)}" data-stack="0"${specDisabled ? ' disabled' : ''} title="${escHtml(`${unit.specialName}：${unit.specHover || unit.specSub}`)}">
+                            <div class="aq-seg-top">
+                                <span class="aq-seg-l">${escHtml(unit.specialName)}</span>
+                                ${activeSpec ? `<span class="aq-seg-badge">-${unit.specCost}</span>` : ''}
+                            </div>
+                            <span class="aq-seg-sub">${escHtml(unit.coma ? '昏迷' : specSub)}</span>
+                        </button>`;
+                return {
+                    keys: [zeroKey, basicKey, specKey],
+                    html: `
+                    <div class="aq-seg-row${activeAny ? ' active' : ''}">
+                        <div class="aq-seg-name"><span>${unit.iconBasic} ${escHtml(unit.name)}</span><span class="aq-seg-stock">${unit.stock}/${unit.cap}</span></div>
+                        <div class="aq-seg-group">
+                            <button type="button" class="aq-seg-btn${activeZero ? ' active' : ''}${zeroDisabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(zeroKey)}" data-stack="0"${zeroDisabled ? ' disabled' : ''} title="${escHtml(`${unit.basic0Name}：${unit.basic0Sub}`)}">
+                                <div class="aq-seg-top">
+                                    <span class="aq-seg-l">${escHtml(unit.basic0Name)}</span>
+                                    ${activeZero ? '<span class="aq-seg-badge">已选</span>' : ''}
                                 </div>
-                                <div class="aq-tile-sub">${escHtml(a.sub)}</div>
+                                <span class="aq-seg-sub">${escHtml(unit.coma ? '昏迷' : zeroSub)}</span>
                             </button>
+                            <button type="button" class="aq-seg-btn${activeOne ? ' active' : ''}${oneDisabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(basicKey)}" data-stack="0"${oneDisabled ? ' disabled' : ''} title="${escHtml(`${unit.basicName}：${unit.basic1Sub}`)}">
+                                <div class="aq-seg-top">
+                                    <span class="aq-seg-l">${escHtml(unit.basicName)}</span>
+                                    ${activeOne ? '<span class="aq-seg-badge">-1</span>' : ''}
+                                </div>
+                                <span class="aq-seg-sub">${escHtml(unit.coma ? '昏迷' : oneSub)}</span>
+                            </button>
+                            ${specBtn}
                         </div>
-                    `;
-                }).join('')}</div>`;
+                    </div>`
+                };
+            };
+
+            const guardRows = guardList.map(g => renderSecondarySegRow(g, '近卫', g.name).html);
+            const comboActive = state.tacEntries.some(e => e.key === '近卫合击' || e.key === '近卫协战');
+            const guardSectionHtml = `
+                <div class="aq-sec-title"><span>常驻近卫</span><span class="aq-sec-sub">单人三选一 · 与合击互斥</span></div>
+                <div class="aq-tile wide${comboActive ? ' active adv-gold' : ''}">
+                    <button type="button" class="aq-tile-main" data-act="tac-toggle" data-key="近卫合击" data-stack="0">
+                        <div class="aq-tile-top">
+                            <span>🗡️ 近卫合击 · 莉娜×艾米</span>
+                            ${comboActive ? `<span class="aq-badge">-${comboSpec.cost}</span>` : ''}
+                        </div>
+                        <div class="aq-tile-sub">${escHtml(comboSub)}</div>
+                    </button>
+                </div>
+                <div class="tac-col-list" style="margin-top:6px;">${guardRows.join('')}</div>`;
 
             const activeAllies = extractAllies(latestStatCache);
-            const allyActionTiles = [];
+            const allyRows = [];
             const seenAllyKeys = new Set();
             for (const ally of activeAllies) {
-                const isShielding = shieldLeft > 0 && shieldOwner === ally.name && !ally.coma;
-                const basicKey = `援军协战(${ally.name})`;
-                const basicBonus = ally.role === '辅助' ? '+2' : ally.role === '守护' ? '+1 · 优先承伤' : '+1';
-                const basicSub = ally.coma
-                    ? `昏迷不可行动 · 存留 ${ally.stock}/5`
-                    : ally.stock < 1
-                        ? `存留不足 · 需1点 · 余0/5`
-                        : `${isShielding ? '⚠️将中断护盾 · ' : ''}${basicBonus} · 耗1点 · 余${ally.stock}/5`;
-                seenAllyKeys.add(basicKey);
-                allyActionTiles.push({
-                    key: basicKey,
-                    icon: ally.iconBasic,
-                    label: `${ally.name}·${ally.basicName}`,
-                    sub: basicSub,
-                    wide: ally.role === '辅助',
-                });
-                if (ally.role !== '辅助') {
-                    const specKey = `援军专长(${ally.name})`;
-                    const specSub = ally.coma
-                        ? `昏迷不可行动 · 存留 ${ally.stock}/5`
-                        : isShielding && ally.role === '守护'
-                            ? (ally.stock >= ally.specCost ? `🛡️续盾中 · 再点刷新2轮 · 余${ally.stock}/5` : `🛡️续盾中 · 存留不足刷新 · 余${ally.stock}/5`)
-                            : ally.stock < ally.specCost
-                                ? `存留不足 · 需${ally.specCost}点 · 余${ally.stock}/5`
-                                : `${ally.specSub} · 余${ally.stock}/5`;
-                    seenAllyKeys.add(specKey);
-                    allyActionTiles.push({
-                        key: specKey,
-                        icon: ally.iconSpec,
-                        label: `${ally.name}·${ally.specialName}`,
-                        sub: specSub,
-                        wide: false,
-                    });
-                }
+                const row = renderSecondarySegRow(ally, '援军', ally.name);
+                row.keys.forEach(k => seenAllyKeys.add(k));
+                allyRows.push(row.html);
             }
             for (const entry of state.tacEntries) {
-                const am = entry.key.match(/^援军(协战|专长)\s*[（(]([^）)]+)[）)]$/);
+                const am = entry.key.match(/^援军(常规|协战|专长)\s*[（(]([^）)]+)[）)]$/);
                 if (am && !seenAllyKeys.has(entry.key)) {
-                    allyActionTiles.push({
-                        key: entry.key,
-                        icon: am[1] === '专长' ? '✨' : '🤝',
-                        label: `${am[2].trim()}·${am[1]}`,
-                        sub: am[1] === '专长' ? '消耗能力存留' : '消耗1点存留',
-                        wide: false,
-                    });
-                }
-            }
-            const allySectionHtml = allyActionTiles.length > 0
-                ? `
-                    <div class="aq-sec-title"><span>临时援军协战</span><span class="aq-sec-sub">每人每轮限选 1 项</span></div>
-                    <div class="aq-grid">${allyActionTiles.map(a => {
-                        const active = state.tacEntries.some(e => e.key === a.key);
-                        return `
-                            <div class="aq-tile${a.wide ? ' wide' : ''}${active ? ' active' : ''}">
-                                <button type="button" class="aq-tile-main" data-act="tac-toggle" data-key="${escHtml(a.key)}" data-stack="0">
-                                    <div class="aq-tile-top">
-                                        <span>${a.icon} ${escHtml(a.label)}</span>
-                                        ${active ? '<span class="aq-badge">已选</span>' : ''}
+                    const modeLabel = am[1];
+                    const fbBadge = modeLabel === '常规' ? '已选' : (modeLabel === '协战' ? '-1' : '-2');
+                    allyRows.push(`
+                        <div class="aq-seg-row active">
+                            <div class="aq-seg-name"><span>🤝 ${escHtml(am[2].trim())}</span></div>
+                            <div class="aq-seg-group">
+                                <button type="button" class="aq-seg-btn active" data-act="tac-toggle" data-key="${escHtml(entry.key)}" data-stack="0">
+                                    <div class="aq-seg-top">
+                                        <span class="aq-seg-l">${escHtml(modeLabel)}</span>
+                                        <span class="aq-seg-badge">${fbBadge}</span>
                                     </div>
-                                    <div class="aq-tile-sub">${escHtml(a.sub)}</div>
+                                    <span class="aq-seg-sub">已选</span>
                                 </button>
                             </div>
-                        `;
-                    }).join('')}</div>`
+                        </div>
+                    `);
+                }
+            }
+            const allySectionHtml = allyRows.length > 0
+                ? `
+                    <div class="aq-sec-title"><span>临时援军</span><span class="aq-sec-sub">单人三选一 · 每轮限 1 项</span></div>
+                    <div class="tac-col-list">${allyRows.join('')}</div>`
+                : '';
+
+            const battlePets = collectPartyPets(latestStatCache).filter(p => p.kind === 'harass' || p.kind === 'large');
+            const hasLargePet = battlePets.some(p => p.kind === 'large');
+            const harassCd = clampInt(encObj['袭扰冷却'] ?? encObj['流光冷却'], 0, 1, 0);
+            const largeStamina = clampInt(latestStatCache && latestStatCache['主角'] && (latestStatCache['主角']['大型战宠体力'] ?? latestStatCache['主角']['霜岚体力']), 0, 3, 3);
+            const petSegBtns = [];
+            for (const pet of battlePets) {
+                if (pet.kind === 'harass') {
+                    const key = `战宠袭扰(${pet.name})`;
+                    const legacyKey = `战宠(${pet.name})`;
+                    const active = state.tacEntries.some(e => e.key === key || e.key === legacyKey);
+                    const disabled = harassCd === 1;
+                    petSegBtns.push(`
+                        <button type="button" class="aq-seg-btn${active ? ' active' : ''}${disabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(key)}" data-stack="0"${disabled ? ' disabled' : ''} title="${escHtml(pet.name)}·袭扰：战机+1（隔轮冷却）">
+                            <div class="aq-seg-top">
+                                <span class="aq-seg-l">${pet.icon} ${escHtml(pet.name)}·袭扰</span>
+                                ${active ? '<span class="aq-seg-badge">已选</span>' : ''}
+                            </div>
+                            <span class="aq-seg-sub">${disabled ? '冷却中' : '战机+1'}</span>
+                        </button>
+                    `);
+                } else {
+                    const raidKey = `战宠掠袭(${pet.name})`;
+                    const hitKey = `战宠合击(${pet.name})`;
+                    const raidActive = state.tacEntries.some(e => e.key === raidKey);
+                    const hitActive = state.tacEntries.some(e => e.key === hitKey);
+                    const raidDisabled = largeStamina < 1;
+                    const hitDisabled = largeStamina < 2;
+                    petSegBtns.push(`
+                        <button type="button" class="aq-seg-btn${raidActive ? ' active' : ''}${raidDisabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(raidKey)}" data-stack="0"${raidDisabled ? ' disabled' : ''} title="${escHtml(pet.name)}·掠袭：+1 · 战机+1">
+                            <div class="aq-seg-top">
+                                <span class="aq-seg-l">${pet.icon} ${escHtml(pet.name)}·掠袭</span>
+                                ${raidActive ? '<span class="aq-seg-badge">-1</span>' : ''}
+                            </div>
+                            <span class="aq-seg-sub">${raidDisabled ? `体力 ${largeStamina}/1` : '+1 · 战机+1'}</span>
+                        </button>
+                        <button type="button" class="aq-seg-btn${hitActive ? ' active' : ''}${hitDisabled ? ' disabled' : ''}" data-act="tac-toggle" data-key="${escHtml(hitKey)}" data-stack="0"${hitDisabled ? ' disabled' : ''} title="${escHtml(pet.name)}·合击：+2 · 破韧1">
+                            <div class="aq-seg-top">
+                                <span class="aq-seg-l">${pet.icon} ${escHtml(pet.name)}·合击</span>
+                                ${hitActive ? '<span class="aq-seg-badge">-2</span>' : ''}
+                            </div>
+                            <span class="aq-seg-sub">${hitDisabled ? `体力 ${largeStamina}/2` : '+2 · 破韧1'}</span>
+                        </button>
+                    `);
+                }
+            }
+            const petSectionHtml = petSegBtns.length > 0
+                ? `
+                    <div class="aq-sec-title"><span>战宠出击</span><span class="aq-sec-sub">每轮限 1 只 · 与其它战宠互斥</span></div>
+                    <div class="aq-seg-row aq-pet-row">
+                        <div class="aq-seg-name"><span>🐾 战宠</span>${hasLargePet ? `<span class="aq-seg-stock">体力 ${largeStamina}/3</span>` : ''}</div>
+                        <div class="aq-seg-group">${petSegBtns.join('')}</div>
+                    </div>`
                 : '';
 
             sheet.innerHTML = `
@@ -6460,8 +7681,8 @@
                         <span class="aq-title">⚔️ 战术指令控制台</span>
                         <button type="button" class="aq-close" data-act="close">✕</button>
                     </div>
-                    <div class="dc-stage tac-stage${model.hasAdv ? ' has-adv' : ''}" style="background:${stageBg};border-color:${stageBorder};">
-                        ${model.hasAdv ? '<div class="tac-adv-sheen" aria-hidden="true"></div>' : ''}
+                    <div class="dc-stage tac-stage${model.hasAdv && !model.infoHidden ? ' has-adv' : ''}${model.infoHidden ? ' tac-fog' : ''}" style="background:${stageBg};border-color:${stageBorder};">
+                        ${model.hasAdv && !model.infoHidden ? '<div class="tac-adv-sheen" aria-hidden="true"></div>' : ''}
                         <div class="dc-d20-wrap tac-d20-wrap">
                             <div class="dc-d20-glow" style="background:${winPal.glow};"></div>
                             <div class="dc-d20-ring${model.hasAdv ? ' adv-ring' : ''}"></div>
@@ -6497,17 +7718,19 @@
                         <div class="tac-char-col mage${tacGroups.mireilleComa ? ' is-coma' : ''}">
                             <div class="tac-char-head">
                                 <span>🔮 米耶尔</span>
+                                ${shouyuHtml}
                                 ${tacGroups.mireilleComa ? '<span class="tac-coma-tag">昏迷</span>' : ''}
                             </div>
                             <div class="tac-col-list">${mageColHtml}</div>
                         </div>
                     </div>
-                    <div class="aq-sec-title"><span>装备威能与环境造优</span><span class="aq-sec-sub">零消耗 · 造优隔轮冷却</span></div>
+                    <div class="aq-sec-title"><span>装备威能与顺势造优</span><span class="aq-sec-sub">零消耗 · 满3战机造优 · 先耗后充</span></div>
                     <div class="aq-grid">${prepHtml}</div>
+                    ${petSectionHtml}
                     ${guardSectionHtml}
                     ${allySectionHtml}
-                    <div class="aq-sec-title"><span>战斗消耗品</span><span class="aq-sec-sub">赋予优势 · 单轮限 1 件</span></div>
-                    ${combatSectionHtml}
+                    <div class="aq-sec-title"><span>行囊消耗品</span><span class="aq-sec-sub">战斗 / 治疗各限 1 件 · 互不互斥</span></div>
+                    ${consumableSectionHtml}
                 </div>
                 <div class="aq-footer">
                     <button type="button" class="aq-btn aq-btn-clear" data-act="clear-tac">清空战术</button>
@@ -6523,6 +7746,7 @@
                 : '当前未选局势或成长指令（再次点击已选项可取消）';
 
             const activeAllies = extractAllies(latestStatCache);
+            const restParts = splitRestItem(state.restItem);
             const restList = REST_ACTIONS.slice();
             const seenRestKeys = new Set(restList.map(r => r.key));
             for (const ally of [...extractGuards(latestStatCache), ...activeAllies]) {
@@ -6531,42 +7755,67 @@
                 if (seenRestKeys.has(rKey)) continue;
                 seenRestKeys.add(rKey);
                 const subText = ally.coma
-                    ? `昏迷不可发动 · 存留 ${ally.stock}/${ally.cap}`
+                    ? `昏迷不可发动 · ${ally.stock}/${ally.cap}`
                     : ally.stock < 2
-                        ? `存留不足 · 需2点 · 余${ally.stock}/${ally.cap}`
-                        : `基础回补+耗2点 · 全员伤+2档 · 余${ally.stock}/${ally.cap}`;
+                        ? `存留不足 · 需2 · ${ally.stock}/${ally.cap}`
+                        : `基础回补 · 存留-2 · 全员伤恢复2档 · ${ally.stock}/${ally.cap}`;
                 restList.push({
                     key: rKey,
                     icon: '💖',
                     label: `短休·${ally.specialName}·${ally.name}`,
                     sub: subText,
                     wide: true,
+                    costBadge: '-2',
                 });
             }
-            if (state.restItem && /^短休[·.\s]*抚慰(?:大疗)?/.test(state.restItem) && !seenRestKeys.has(state.restItem)) {
+            if (restParts.short && /^短休[·.\s]*抚慰(?:大疗)?/.test(restParts.short) && !seenRestKeys.has(restParts.short)) {
                 restList.push({
-                    key: state.restItem,
+                    key: restParts.short,
                     icon: '💖',
-                    label: state.restItem,
-                    sub: '消耗2点存留 · 全员伤+2档',
+                    label: restParts.short,
+                    sub: '存留-2 · 全员伤恢复2档',
                     wide: true,
+                    costBadge: '-2',
                 });
             }
 
             const restHtml = restList.map(a => {
-                const active = state.restItem === a.key;
+                const active = restParts.short === a.key;
+                const badgeStr = a.costBadge || '已选';
                 return `
                     <div class="aq-tile${a.wide ? ' wide' : ''}${active ? ' active' : ''}">
                         <button type="button" class="aq-tile-main" data-act="rest-toggle" data-key="${escHtml(a.key)}">
                             <div class="aq-tile-top">
                                 <span>${a.icon} ${escHtml(a.label)}</span>
-                                ${active ? '<span class="aq-badge">已选</span>' : ''}
+                                ${active ? `<span class="aq-badge">${badgeStr}</span>` : ''}
                             </div>
                             <div class="aq-tile-sub">${escHtml(a.sub)}</div>
                         </button>
                     </div>
                 `;
             }).join('');
+
+            const recallMireille = (latestStatCache && latestStatCache['同行伙伴'] && latestStatCache['同行伙伴']['米耶尔']) || {};
+            const recallNum = clampInt(recallMireille['奥术回想'], 0, 1, 1);
+            const recallComa = /昏迷/.test(String(recallMireille['生命状态'] ?? ''));
+            const recallDisabled = recallNum < 1 || recallComa;
+            const recallActive = restParts.recall;
+            const recallSub = recallComa
+                ? '米耶尔昏迷 · 无法回想'
+                : recallNum < 1
+                    ? '已耗尽 0/1 · 仅长休回满'
+                    : '常规+2 · 高环+1 · 不占短休';
+            const recallHtml = `
+                <div class="aq-tile wide${recallActive ? ' active' : ''}${recallDisabled ? ' disabled' : ''}">
+                    <button type="button" class="aq-tile-main" data-act="rest-toggle" data-key="奥术回想"${recallDisabled ? ' disabled' : ''}>
+                        <div class="aq-tile-top">
+                            <span>📖 奥术回想(${recallNum}/1)</span>
+                            ${recallActive ? '<span class="aq-badge">-1</span>' : ''}
+                        </div>
+                        <div class="aq-tile-sub">${escHtml(recallSub)}</div>
+                    </button>
+                </div>
+            `;
 
             const allyGateList = [
                 { key: '援军入队', icon: '🤝', label: '援军入队', sub: '按上文剧情建档并分配职能', grp: '', wide: activeAllies.length === 0 },
@@ -6693,7 +7942,7 @@
                         <button type="button" class="aq-tile-main" data-act="sys-toggle" data-group="${escHtml(a.target)}" data-key="${escHtml(a.key)}"${locked ? ' disabled' : ''}>
                             <div class="aq-tile-top">
                                 <span>${a.icon} ${escHtml(a.label)}</span>
-                                ${active ? '<span class="aq-badge">已选</span>' : ''}
+                                ${active ? '<span class="aq-badge">-1</span>' : ''}
                             </div>
                             <div class="aq-tile-sub">${escHtml(subText)}</div>
                         </button>
@@ -6751,8 +8000,8 @@
                     <div class="aq-preview" style="white-space:pre-line;">${escHtml(preview)}</div>
                 </div>
                 <div class="aq-body">
-                    <div class="aq-sec-title">休整与疗伤 · 互斥</div>
-                    <div class="aq-grid">${restHtml}</div>
+                    <div class="aq-sec-title">休整与疗伤 · 短休互斥 · 奥术回想独立</div>
+                    <div class="aq-grid">${restHtml}${recallHtml}</div>
                     <div class="aq-sec-title">敌方控制 · 互斥</div>
                     <div class="aq-grid">${encHtml}</div>
                     ${bribeSecHtml}
@@ -6842,6 +8091,11 @@
                     const cur = { ...(diceDraft || parseCheckString(readState().checkItem) || makeDefaultDiceDraft(ctx)) };
                     cur.partner = cur.partner === val ? '' : val;
                     commitDiceConfig(cur, false);
+                } else if (act === 'dc-toggle-pet') {
+                    const ctx = buildCheckContext(latestStatCache);
+                    const cur = { ...(diceDraft || parseCheckString(readState().checkItem) || makeDefaultDiceDraft(ctx)) };
+                    cur.pet = cur.pet === val ? '' : val;
+                    commitDiceConfig(cur, false);
                 } else if (act === 'dc-toggle-guidance') {
                     const ctx = buildCheckContext(latestStatCache);
                     const cur = { ...(diceDraft || parseCheckString(readState().checkItem) || makeDefaultDiceDraft(ctx)) };
@@ -6854,6 +8108,8 @@
                     commitDiceConfig(cur, false);
                 } else if (act === 'tac-toggle') {
                     toggleTactical(key, btn.getAttribute('data-stack') === '1', 1);
+                } else if (act === 'heal-target') {
+                    setHealTarget(val);
                 } else if (act === 'tac-minus') {
                     toggleTactical(key, true, -1);
                 } else if (act === 'rest-toggle') {
@@ -6934,8 +8190,10 @@
             formatCheckString,
             calcActorSkillBonus,
             buildCheckContext,
+            buildTacticalActions,
             toggleTactical,
             toggleRest,
+            setHealTarget,
             toggleSystemItem,
             clearTactical,
             clearSystemAndRest,
@@ -6977,6 +8235,7 @@
         refreshLatestStat();
     });
 })();
+
   </script>
 </body>
 </html>
