@@ -66,15 +66,14 @@ if ($LASTEXITCODE -ne 0) {
     Stop-WithError 'git add 失败：仓库可能被其他窗口占用（例如另一个提交正在进行），关掉后重试。'
 }
 $pending = @(git status --porcelain)
-if ($pending.Count -eq 0) {
+if ($pending.Count -gt 0) {
+    git commit -q -m ("publish: " + $now.ToString('yyyy-MM-dd HH:mm'))
+    if ($LASTEXITCODE -ne 0) {
+        Stop-WithError 'git commit 失败，可在 PowerShell 里手动运行本脚本查看完整报错。'
+    }
+} else {
     Write-Host ''
-    Write-Host '页面内容没有变化，本次不需要发布。' -ForegroundColor Yellow
-    exit 0
-}
-
-git commit -q -m ("publish: " + $now.ToString('yyyy-MM-dd HH:mm'))
-if ($LASTEXITCODE -ne 0) {
-    Stop-WithError 'git commit 失败，可在 PowerShell 里手动运行本脚本查看完整报错。'
+    Write-Host '页面内容没有变化，继续检查是否有上次没传成功的提交...' -ForegroundColor Yellow
 }
 
 # ---- 推送到 GitHub ----
@@ -85,6 +84,23 @@ if (-not $remote) {
     Write-Host '[提醒] 还没设置远程仓库 origin，改动只提交到了本地。' -ForegroundColor Yellow
     Write-Host '       先按 README.md 的「第一次上传」执行 git remote add，再运行本脚本。' -ForegroundColor Yellow
     exit 1
+}
+
+Write-Host ''
+Write-Host '检查远端有没有新提交...' -ForegroundColor Cyan
+git fetch origin 2>&1 | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Stop-WithError '连不上 GitHub（网络或代理问题）。改动已提交到本地，恢复网络后重跑本脚本即可补传。'
+}
+
+$behindText = @(git rev-list --count 'HEAD..origin/main')
+if ($behindText.Count -gt 0 -and [int]$behindText[0] -gt 0) {
+    Write-Host ("远端有 {0} 个新提交，先自动合并（例如有人在网页上改过 README 之类）..." -f $behindText[0]) -ForegroundColor Yellow
+    git pull --rebase origin main
+    if ($LASTEXITCODE -ne 0) {
+        git rebase --abort 2>$null
+        Stop-WithError '远端改动和本次发布撞车了，已自动撤销合并。请把这段报错发给维护者处理。'
+    }
 }
 
 Write-Host ''
