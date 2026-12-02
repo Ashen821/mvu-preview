@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《安姆大陆》机制预览站</title>
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#151a23; --panel2:#1b2230; --line:#2a3446;
+    --gold:#d9b25f; --gold-dim:#8a7440; --text:#e8e6e1; --muted:#93a0b4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1d2534 0%, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+    padding:48px 20px 64px;
+  }
+  header{text-align:center; max-width:780px}
+  h1{
+    margin:0 0 10px; font-size:30px; letter-spacing:2px; font-weight:600;
+    background:linear-gradient(180deg,#f4e3b8,var(--gold) 60%,var(--gold-dim));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{color:var(--muted); font-size:14px; line-height:1.9}
+  .sub b{color:#cfc6b2; font-weight:600}
+  .stamp{
+    display:inline-flex; align-items:center; gap:8px; margin-top:16px;
+    padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+    background:rgba(27,34,48,.7); font-size:12.5px; color:var(--muted);
+    letter-spacing:.5px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#67c27c;box-shadow:0 0 8px #67c27c}
+  main{
+    width:100%; max-width:960px; margin-top:42px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+  }
+  a.card{
+    position:relative; display:block; padding:26px 26px 22px;
+    text-decoration:none;
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:16px; color:var(--text);
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    overflow:hidden;
+  }
+  a.card::after{
+    content:""; position:absolute; inset:0; border-radius:16px;
+    pointer-events:none;
+    background:radial-gradient(420px 160px at 20% 0%, rgba(217,178,95,.10), transparent 70%);
+    opacity:0; transition:opacity .18s ease;
+  }
+  a.card:hover{transform:translateY(-3px); border-color:var(--gold-dim); box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  a.card:hover::after{opacity:1}
+  .icon{font-size:26px}
+  .card h2{margin:14px 0 8px; font-size:18px; letter-spacing:1px; font-weight:600}
+  .card p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.85}
+  .go{margin-top:18px; display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--gold); letter-spacing:1px}
+  footer{margin-top:46px; color:#5d6879; font-size:12px; text-align:center; line-height:1.9}
+  footer code{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>《安姆大陆》机制预览站</h1>
+  <p class="sub">
+    这里放的是角色卡里两套界面组件的<b>纯前端沙盒预览</b>：战斗 / 检定控制台、法表速查悬浮球。<br>
+    内容随新版发布自动更新，<b>打开页面按 F5 刷新即可</b>，无需下载文件。
+  </p>
+  <div class="stamp"><span class="dot"></span><span id="updated">最后更新：读取中…</span></div>
+</header>
+
+<main>
+  <a class="card" href="./dice-console.html">
+    <div class="icon">🎲</div>
+    <h2>战斗与检定控制台</h2>
+    <p>D20 八阶光谱、双人分栏、三源优势、守护重平衡与反扑水位的纯前端演示，可直接点击操作。</p>
+    <span class="go">进入控制台 →</span>
+  </a>
+
+  <a class="card" href="./spellbook.html">
+    <div class="icon">📖</div>
+    <h2>法表速查悬浮球</h2>
+    <p>0~9 环法表悬浮球与等级动态解锁演示，可拖拽吸附屏幕边缘，模拟酒馆内的发送交互。</p>
+    <span class="go">进入法表速查 →</span>
+  </a>
+</main>
+
+<footer>
+  静态页面托管于 GitHub Pages · 仅公开这两个演示页<br>
+  <code>MVu 预览站</code>
+</footer>
+
+<script>
+  // version.json 由发布脚本每次更新；本地双击打开（file://）读不到时退回静态文案
+  fetch('./version.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('no version');
+      return res.json();
+    })
+    .then(function (ver) {
+      var parts = ['最后更新：' + (ver.publishedAt || '未知')];
+      if (ver.summary) parts.push(ver.summary);
+      document.getElementById('updated').textContent = parts.join(' · ');
+    })
+    .catch(function () {
+      document.getElementById('updated').textContent = '本地预览模式（未读取到发布记录）';
+    });
+</script>
+</body>
+</html>

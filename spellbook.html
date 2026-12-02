@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>《安姆大陆》外置悬浮球法表速查 · F12 验收预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #141416;
+      color: #e6dfd3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .st-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 820px;
+      margin: 0 auto;
+      background: #19181a;
+      border-left: 1px solid #2b2723;
+      border-right: 1px solid #2b2723;
+    }
+    .st-topbar {
+      padding: 10px 14px;
+      background: #121113;
+      border-bottom: 1px solid #352b1f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .st-topbar strong { color: #e8d5a7; }
+    .st-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(201, 151, 62, 0.16);
+      border: 1px solid rgba(201, 151, 62, 0.4);
+      color: #dfbe78;
+      white-space: nowrap;
+    }
+    .st-lvbar {
+      padding: 7px 14px;
+      background: #161311;
+      border-bottom: 1px solid #2d251b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      font-size: 11.5px;
+    }
+    .st-lvbar span { color: #cbb891; white-space: nowrap; }
+    .st-lvbtn {
+      flex-shrink: 0;
+      border: 1px solid rgba(159, 124, 69, 0.4);
+      background: #231b14;
+      color: #e6d3aa;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .st-lvbtn.active {
+      border-color: #e2b866;
+      background: rgba(184, 139, 68, 0.28);
+      color: #fff0c7;
+      font-weight: 700;
+    }
+    .st-chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .st-msg {
+      background: #201e20;
+      border: 1px solid #2e2a26;
+      border-radius: 10px;
+      padding: 11px 13px;
+      line-height: 1.65;
+      font-size: 13.5px;
+    }
+    .st-msg.user {
+      background: #23262e;
+      border-color: #343a47;
+    }
+    .st-speaker {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d6b676;
+      margin-bottom: 4px;
+    }
+    .st-msg.user .st-speaker { color: #8cb4f5; }
+    .st-tip {
+      background: rgba(159, 124, 69, 0.1);
+      border: 1px dashed rgba(159, 124, 69, 0.4);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #cbb891;
+      line-height: 1.6;
+    }
+    .st-composer {
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: #121113;
+      border-top: 1px solid #352b1f;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    #send_textarea {
+      flex: 1;
+      min-height: 46px;
+      max-height: 120px;
+      resize: vertical;
+      background: #0d0c0d;
+      color: #f3ece0;
+      border: 1px solid #443728;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    #send_textarea:focus { border-color: #c9973e; }
+    .st-open-btn {
+      height: 46px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #9f7c45;
+      background: #2b2116;
+      color: #ebd39f;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="st-shell">
+    <div class="st-topbar">
+      <div><strong>《安姆大陆》</strong> · 酒馆前端模拟环境</div>
+      <span class="st-badge">F12 手机/桌面验收</span>
+    </div>
+    <div class="st-lvbar">
+      <span>切换本队等级预览：</span>
+      <button type="button" class="st-lvbtn active" onclick="setLvPreset(this, 7, 11)">开局(游侠7/法11)</button>
+      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 9, 13)">进阶(游侠9/法13)</button>
+      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 13, 15)">高环(游侠13/法15)</button>
+      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 17, 17)">巅峰(游侠17/法17)</button>
+    </div>
+    <div class="st-chat">
+      <div class="st-tip">
+        <strong>验收指南：</strong><br>
+        1. 按 <code>F12</code> 开启设备仿真（推荐测试 375×667 / 390×844 / 360×740 手机视口）。<br>
+        2. 拖动屏幕右侧悬浮球 <code>📖 法</code>，松手后会自动吸附左/右边缘并保存至 localStorage。<br>
+        3. 可用上方「切换本队等级预览」实时验证 <code>★ 本队常用</code> 中霍妮特（2→3→4→5环）与米耶尔（6→7→8→9环）自动解锁。<br>
+        4. 点击下方输入框按 <code>Ctrl+V</code>（或手机长按粘贴）即可验证已复制的法术名。
+      </div>
+      <div class="st-msg">
+        <div class="st-speaker">随行书记官 · 战况简报</div>
+        青苔回廊深处雾气骤浓，三头潜伏在石柱阴影中的异怪忽然暴起发难。米耶尔指尖亮起蓝白奥术微光，随时准备反制敌方施法；霍妮特握紧「斩风与风灵」，准备切入侧翼。
+      </div>
+      <div class="st-msg user">
+        <div class="st-speaker">霍妮特（你）</div>
+        【本轮战术指令：自然法术×1 | 近卫协战×1】<br>
+        我先以迷踪步切到石柱后方，顺便确认一下米耶尔的法术无效结界和反制法术判定范围。
+      </div>
+      <div class="st-msg">
+        <div class="st-speaker">米耶尔</div>
+        “放心交给我吧，霍妮特。常规 1~3 环防护与 4~6 环高环法术我都已就绪——要是需要临时查某个法术的专注或射程，直接点旁边那个法表悬浮球就好。”
+      </div>
+    </div>
+    <div class="st-composer">
+      <textarea id="send_textarea" placeholder="按 Ctrl+V / 长按粘贴可验证刚刚复制的法术名..."></textarea>
+      <button type="button" class="st-open-btn" onclick="window.__anmuSpellbook__ && window.__anmuSpellbook__.open()">呼出法表</button>
+    </div>
+  </div>
+  <script>
+    function setLvPreset(btn, r, m) {
+      document.querySelectorAll('.st-lvbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (window.__anmuSpellbook__) {
+        window.__anmuSpellbook__.setPreviewLevels({ rangerLv: r, mageLv: m });
+        window.__anmuSpellbook__.open();
+      }
+    }
+  </script>
+  <script>
+/**
+ * 安姆大陆 · 外置悬浮球法表速查手册 (Anmu Spellbook Floating Reference)
+ * - 纯前端外部挂载，零世界书 / 零上下文 / 零 MVU 变量占用
+ * - 可拖拽吸边悬浮球（Pointer Capture 跨 iframe 不丢事件，localStorage 记忆位置）
+ * - 覆盖 D&D 5e / BG3 0~9 环高频实用法术（约 142 项），支持全部常见施法职业与副职
+ * - 移动端手风琴速查 + 一键复制法术名（含 HTTP 环境剪贴板兜底与 Toast 提示）
+ */
+(function () {
+    'use strict';
+
+    const ROOT_ID = 'anmu-spellbook-root';
+    const STYLE_ID = 'anmu-spellbook-style';
+    const TOAST_ID = 'anmu-spellbook-toast';
+    const STORAGE_KEY = 'anmu_spellbook_orb_v1';
+    const BASE_Z = 2147482000;
+
+    // ── 宿主页定位（优先顶层 SillyTavern window） ──
+    let hudWin = window;
+    try {
+        if (window.top && window.top.document && window.top.document.body) {
+            hudWin = window.top;
+        }
+    } catch (_) {
+        try {
+            if (window.parent && window.parent.document && window.parent.document.body) {
+                hudWin = window.parent;
+            }
+        } catch (__) {}
+    }
+    const hudDoc = hudWin.document;
+
+    // 若存在旧实例，先卸载清理
+    try {
+        if (typeof hudWin.__anmuSpellbookCleanup__ === 'function') {
+            hudWin.__anmuSpellbookCleanup__();
+        }
+    } catch (_) {}
+
+    // ── 职业与副职分类定义 ──
+    const CLASSES = [
+        {
+            id: 'party',
+            label: '★ 本队常用',
+            subs: [
+                { id: 'party:miel', label: '米耶尔 · 防护法师', badge: '米耶尔' },
+                { id: 'party:hornet', label: '霍妮特 · 妖精游侠', badge: '霍妮特' },
+            ],
+        },
+        { id: 'all', label: '全部', subs: [] },
+        {
+            id: 'wizard',
+            label: '法师',
+            subs: [
+                { id: 'wizard:abjuration', label: '防护学派', badge: '防护' },
+                { id: 'wizard:evocation', label: '塑能学派', badge: '塑能' },
+                { id: 'wizard:conjuration', label: '咒法学派', badge: '咒法' },
+                { id: 'wizard:divination', label: '预言学派', badge: '预言' },
+                { id: 'wizard:enchantment', label: '附魔/幻术', badge: '附魔幻术' },
+                { id: 'wizard:necromancy', label: '死灵学派', badge: '死灵' },
+            ],
+        },
+        {
+            id: 'ranger',
+            label: '游侠',
+            subs: [
+                { id: 'ranger:fey', label: '妖精漫游者', badge: '妖精' },
+                { id: 'ranger:gloom', label: '幽域追踪者', badge: '幽域' },
+                { id: 'ranger:hunter', label: '猎人/驯兽', badge: '猎人' },
+            ],
+        },
+        {
+            id: 'cleric',
+            label: '牧师',
+            subs: [
+                { id: 'cleric:life', label: '生命领域', badge: '生命' },
+                { id: 'cleric:light', label: '光明领域', badge: '光明' },
+                { id: 'cleric:tempest', label: '风暴领域', badge: '风暴' },
+                { id: 'cleric:trickery', label: '诡术领域', badge: '诡术' },
+                { id: 'cleric:war', label: '战争领域', badge: '战争' },
+            ],
+        },
+        {
+            id: 'druid',
+            label: '德鲁伊',
+            subs: [
+                { id: 'druid:land', label: '大地结社', badge: '大地' },
+                { id: 'druid:moon', label: '月亮结社', badge: '月亮' },
+                { id: 'druid:stars', label: '星辰/野火', badge: '星火' },
+            ],
+        },
+        {
+            id: 'paladin',
+            label: '圣武士',
+            subs: [
+                { id: 'paladin:devotion', label: '奉献之誓', badge: '奉献' },
+                { id: 'paladin:vengeance', label: '复仇之誓', badge: '复仇' },
+                { id: 'paladin:ancients', label: '古贤之誓', badge: '古贤' },
+            ],
+        },
+        {
+            id: 'bard',
+            label: '吟游诗人',
+            subs: [
+                { id: 'bard:lore', label: '逸闻学院', badge: '逸闻' },
+                { id: 'bard:valor', label: '勇气/剑刃', badge: '勇剑' },
+            ],
+        },
+        {
+            id: 'sorcerer',
+            label: '术士',
+            subs: [
+                { id: 'sorcerer:draconic', label: '龙脉血统', badge: '龙脉' },
+                { id: 'sorcerer:wild', label: '狂野魔法', badge: '狂野' },
+                { id: 'sorcerer:storm', label: '风暴/神圣之魂', badge: '风神' },
+            ],
+        },
+        {
+            id: 'warlock',
+            label: '邪术师',
+            subs: [
+                { id: 'warlock:fiend', label: '邪魔宗主', badge: '邪魔' },
+                { id: 'warlock:archfey', label: '至高妖精', badge: '妖精' },
+                { id: 'warlock:hexblade', label: '诅咒之剑', badge: '咒剑' },
+                { id: 'warlock:goo', label: '旧日支配者', badge: '旧日' },
+            ],
+        },
+    ];
+
+    const CLASS_MAP = Object.create(null);
+    const SUB_MAP = Object.create(null);
+    for (const c of CLASSES) {
+        CLASS_MAP[c.id] = c;
+        for (const s of c.subs) {
+            SUB_MAP[s.id] = s;
+        }
+    }
+
+    const LEVELS = [
+        { id: 'all', label: '全环' },
+        { id: '0', label: '戏法' },
+        { id: '1', label: '1环' },
+        { id: '2', label: '2环' },
+        { id: '3', label: '3环' },
+        { id: '4', label: '4环' },
+        { id: '5', label: '5环' },
+        { id: '6', label: '6环' },
+        { id: '7', label: '7环' },
+        { id: '8', label: '8环' },
+        { id: '9', label: '9环' },
+    ];
+
+    // ── 去重法术库（0~9 环核心高频法术，共 142 项） ──
+    const SPELLS = [
+        // ================= 0环 · 戏法 (16) =================
+        {
+            id: 'fire-bolt', name: '火焰箭', en: 'Fire Bolt', lv: 0, school: '塑能',
+            time: '1动作', range: '120尺', dur: '立即', conc: false, ritual: false, save: '远程法术攻击',
+            short: '1d10 火焰单体远程，可点燃可燃物',
+            desc: '向射程内目标或物件投掷火焰箭矢，进行远程法术攻击，命中造成 1d10 点火焰伤害；未穿戴着装的可燃物会被点燃。',
+            higher: '5/11/17 级时伤害提升至 2d10 / 3d10 / 4d10。',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['火焰', '单体', '攻击', '远程']
+        },
+        {
+            id: 'ray-of-frost', name: '冷冻射线', en: 'Ray of Frost', lv: 0, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '远程法术攻击',
+            short: '1d8 冷冻伤害 + 目标移速-10尺',
+            desc: '射出一道蓝白寒冰射线，命中造成 1d8 点冷冻伤害，并使目标直至你下回合开始前移动速度减少 10 尺。',
+            higher: '5/11/17 级时伤害提升至 2d8 / 3d8 / 4d8。',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['冷冻', '减速', '风筝']
+        },
+        {
+            id: 'shocking-grasp', name: '电爪', en: 'Shocking Grasp', lv: 0, school: '塑能',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '近战法术攻击',
+            short: '1d8 闪电 + 禁反应（对金属甲优势）',
+            desc: '闪电从手掌爆发，对穿戴金属护甲目标攻击具优势；命中造成 1d8 闪电伤害，且目标直到下回合开始前无法执行反应（可安全脱身）。',
+            higher: '5/11/17 级时伤害提升至 2d8 / 3d8 / 4d8。',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:evocation', 'sorcerer:storm'], party: ['miel'],
+            tags: ['闪电', '脱战', '近战', '禁反应']
+        },
+        {
+            id: 'eldritch-blast', name: '魔能爆', en: 'Eldritch Blast', lv: 0, school: '塑能',
+            time: '1动作', range: '120尺', dur: '立即', conc: false, ritual: false, save: '远程法术攻击',
+            short: '多束 1d10 力场射线（邪术师招牌）',
+            desc: '射出噼啪作响的力场能量束，命中造成 1d10 力场伤害。随角色等级增加射线数量且每束独立检定，极少有抗性。',
+            higher: '5/11/17 级分别变为 2/3/4 束射线，可分目标攻击。',
+            cls: ['warlock'], sub: ['warlock:fiend', 'warlock:archfey', 'warlock:hexblade', 'warlock:goo'], party: [],
+            tags: ['力场', '多段', '远程', '邪术师']
+        },
+        {
+            id: 'sacred-flame', name: '圣火术', en: 'Sacred Flame', lv: 0, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '敏捷豁免',
+            short: '1d8 光耀伤害，无视掩蔽增益',
+            desc: '如焰光辉降临可见目标头顶。目标须进行敏捷豁免（无视半身与四分之三掩蔽），失败受 1d8 光耀伤害。',
+            higher: '5/11/17 级时伤害提升至 2d8 / 3d8 / 4d8。',
+            cls: ['cleric'], sub: ['cleric:light', 'cleric:life'], party: [],
+            tags: ['光耀', '牧师', '无视掩蔽']
+        },
+        {
+            id: 'toll-the-dead', name: '丧钟', en: 'Toll the Dead', lv: 0, school: '死灵',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '感知豁免',
+            short: '1d8 黯蚀伤害；目标已受伤则升为 1d12',
+            desc: '指向目标响起哀痛钟声。目标感知豁免失败受 1d8 黯蚀伤害；若目标已失去任何生命值，则改为承受 1d12 黯蚀伤害。',
+            higher: '5/11/17 级时伤害提升至 2/3/4 枚骰子。',
+            cls: ['cleric', 'wizard', 'warlock'], sub: ['wizard:necromancy'], party: [],
+            tags: ['黯蚀', '补刀', '戏法']
+        },
+        {
+            id: 'poison-spray', name: '毒气喷溅', en: 'Poison Spray', lv: 0, school: '咒法',
+            time: '1动作', range: '10尺', dur: '立即', conc: false, ritual: false, save: '体质豁免',
+            short: '近距 1d12 毒素伤害',
+            desc: '朝近处目标喷出剧毒雾气，目标体质豁免失败则受到 1d12 点毒素伤害。',
+            higher: '5/11/17 级时伤害提升至 2d12 / 3d12 / 4d12。',
+            cls: ['druid', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:conjuration'], party: [],
+            tags: ['毒素', '近距', '伤害']
+        },
+        {
+            id: 'thorn-whip', name: '荆棘之鞭', en: 'Thorn Whip', lv: 0, school: '变化',
+            time: '1动作', range: '30尺', dur: '立即', conc: false, ritual: false, save: '近战法术攻击',
+            short: '1d6 穿刺 + 将大型及以下目标拉近10尺',
+            desc: '召出带刺藤鞭抽向目标，进行近战法术攻击（射程30尺），命中造成 1d6 穿刺伤害并将大型或更小体型目标拉近最多 10 尺。',
+            higher: '5/11/17 级时伤害提升至 2d6 / 3d6 / 4d6。',
+            cls: ['druid'], sub: ['druid:land', 'druid:moon'], party: [],
+            tags: ['位移', '拉拽', '自然']
+        },
+        {
+            id: 'mind-sliver', name: '心灵刺', en: 'Mind Sliver', lv: 0, school: '惑控',
+            time: '1动作', range: '60尺', dur: '1轮', conc: false, ritual: false, save: '智力豁免',
+            short: '1d6 心灵 + 目标下次豁免减 1d4',
+            desc: '向目标心智刺入失序尖刺。智力豁免失败受 1d6 心灵伤害，且目标在你下回合结束前进行的下一次豁免检定结果减去 1d4（控场前奏神技）。',
+            higher: '5/11/17 级时伤害提升至 2d6 / 3d6 / 4d6。',
+            cls: ['sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment', 'warlock:goo'], party: ['miel'],
+            tags: ['心灵', '减豁免', '控场铺垫']
+        },
+        {
+            id: 'guidance', name: '神导术', en: 'Guidance', lv: 0, school: '预言',
+            time: '1动作', range: '触及', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '触及队友一次属性检定 +1d4',
+            desc: '轻触一名自愿生物，持续时间内该生物可在一次自选的属性检定中额外掷 1d4 并加入结果（探索/嘴炮/开锁万能外挂）。',
+            higher: '',
+            cls: ['cleric', 'druid'], sub: ['cleric:life', 'cleric:light', 'druid:land'], party: [],
+            tags: ['检定', '日常', '辅助', '神技']
+        },
+        {
+            id: 'thaumaturgy', name: '奇术', en: 'Thaumaturgy', lv: 0, school: '变化',
+            time: '1动作', range: '30尺', dur: '至多1分钟', conc: false, ritual: false, save: '无',
+            short: '宏亮嗓音、震颤地面、变焰色、推开未锁门窗',
+            desc: '展现微小的超自然神迹：嗓音放大三倍、火焰闪烁变色、地面轻微震动、幽灵音效、瞬间开关未锁门窗或改变双眸外观。',
+            higher: '',
+            cls: ['cleric'], sub: ['cleric:light', 'cleric:tempest', 'cleric:war'], party: [],
+            tags: ['威吓', '演绎', '日常']
+        },
+        {
+            id: 'mage-hand', name: '法师之手', en: 'Mage Hand', lv: 0, school: '咒法',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: false, ritual: false, save: '无',
+            short: '遥控幽灵手拿取10磅内物品或触发机关',
+            desc: '创造一只漂浮幽灵手，可用动作操控其打开未锁门箱、取放 10 磅以内物体或倾倒瓶水，但不能攻击、激活魔法物品或远程开锁。',
+            higher: '',
+            cls: ['wizard', 'sorcerer', 'warlock', 'bard'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['探索', '防陷阱', '工具']
+        },
+        {
+            id: 'minor-illusion', name: '次级幻影', en: 'Minor Illusion', lv: 0, school: '幻术',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: false, ritual: false, save: '智力(调查)',
+            short: '造出5尺静止幻象或声响用于诱敌/藏身',
+            desc: '在射程内制造持续 1 分钟的声响或不超过 5 尺立方大小的静止物体影像。生物可用动作进行智力（调查）检定识破其虚幻。',
+            higher: '',
+            cls: ['wizard', 'sorcerer', 'warlock', 'bard'], sub: ['wizard:enchantment', 'warlock:archfey'], party: ['miel'],
+            tags: ['幻术', '潜行', '诱敌']
+        },
+        {
+            id: 'light', name: '光亮术', en: 'Light', lv: 0, school: '塑能',
+            time: '1动作', range: '触及', dur: '1小时', conc: false, ritual: false, save: '无(敌对敏捷)',
+            short: '物体发亮20尺强光+20尺微光（非专注）',
+            desc: '触碰一件不超过10尺的物体，使其发出半径20尺明亮光照与额外20尺微光光照，可自选颜色；用于地城照明极省火把。',
+            higher: '',
+            cls: ['wizard', 'cleric', 'bard', 'sorcerer'], sub: ['cleric:light', 'wizard:evocation'], party: ['miel'],
+            tags: ['照明', '探索', '日常']
+        },
+        {
+            id: 'friends', name: '交友术', en: 'Friends', lv: 0, school: '惑控',
+            time: '1动作', range: '自身', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '1分钟内对非敌对目标魅力检定具优势（结束转敌意）',
+            desc: '持续时间内你对选定非敌对生物进行的全部魅力检定具有优势。法术结束时目标会察觉被魔法影响并可能对你产生敌意。',
+            higher: '',
+            cls: ['wizard', 'sorcerer', 'warlock', 'bard'], sub: ['wizard:enchantment'], party: [],
+            tags: ['社交', '魅力', '优势']
+        },
+        {
+            id: 'mending', name: '修复术', en: 'Mending', lv: 0, school: '变化',
+            time: '1分钟', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '无痕修复物体上一处1尺内的破损或断裂',
+            desc: '修补你触及物体上的一处裂口或断裂（如断链、破衣、裂碗、碎锁），不留修补痕迹，但不恢复魔法物品已散失的魔力。',
+            higher: '',
+            cls: ['wizard', 'cleric', 'druid', 'bard', 'sorcerer'], sub: [], party: [],
+            tags: ['生活', '修理', '日常']
+        },
+
+        // ================= 1环法术 (28) =================
+        {
+            id: 'shield', name: '护盾术', en: 'Shield', lv: 1, school: '防护',
+            time: '1反应', range: '自身', dur: '1轮', conc: false, ritual: false, save: '无',
+            short: '受击时反应 AC+5 并完全免疫魔法飞弹',
+            desc: '当你被攻击命中或成为魔法飞弹目标时以反应施放：直到你下回合开始前 AC 获得 +5 加值（包括抵挡本次攻击），且不受魔法飞弹伤害。',
+            higher: '',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:abjuration', 'warlock:hexblade'], party: ['miel'],
+            tags: ['防御', '反应', '神技', '防护']
+        },
+        {
+            id: 'mage-armor', name: '法师护甲', en: 'Mage Armor', lv: 1, school: '防护',
+            time: '1动作', range: '触及', dur: '8小时', conc: false, ritual: false, save: '无',
+            short: '无甲目标基础 AC 变为 13 + 敏捷调整值（8小时）',
+            desc: '触碰一名未着甲的自愿生物，受防护力场包裹 8 小时（非专注），其基础 AC 变为 13 + 敏捷调整值。穿戴护甲或主动终止时结束。',
+            higher: '',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:abjuration'], party: ['miel'],
+            tags: ['防御', '长效', '无专注']
+        },
+        {
+            id: 'absorb-elements', name: '吸收元素', en: 'Absorb Elements', lv: 1, school: '防护',
+            time: '1反应', range: '自身', dur: '1轮', conc: false, ritual: false, save: '无',
+            short: '反应减半强酸/冷冻/火焰/闪电/雷鸣伤害 + 下击+1d6',
+            desc: '受到强酸、冷冻、火焰、闪电或雷鸣伤害时以反应触发，获得该元素抗性直到下回合开始；且你下一次近战攻击命中额外附加 1d6 同元素伤害。',
+            higher: '每高1环，附加近战元素伤害+1d6。',
+            cls: ['wizard', 'ranger', 'druid', 'sorcerer'], sub: ['wizard:abjuration'], party: ['miel', 'hornet'],
+            tags: ['减伤', '反应', '抗性', '自然']
+        },
+        {
+            id: 'feather-fall', name: '羽落术', en: 'Feather Fall', lv: 1, school: '变化',
+            time: '1反应', range: '60尺', dur: '1分钟', conc: false, ritual: false, save: '无',
+            short: '反应令至多5名坠落队友缓降并免除坠落伤',
+            desc: '射程内至多 5 名坠落生物以反应减速至每轮 60 尺缓缓飘落，落地时不受任何坠落伤害且保持站立。',
+            higher: '',
+            cls: ['wizard', 'bard', 'sorcerer'], sub: [], party: ['miel'],
+            tags: ['保命', '反应', '探索']
+        },
+        {
+            id: 'healing-word', name: '治愈真言', en: 'Healing Word', lv: 1, school: '塑能',
+            time: '1附赠动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '附赠动作远程 1d4+施法调整 紧急拉起倒地队友',
+            desc: '高呼治愈真言，令射程内一名可见生物恢复 1d4 + 施法属性调整值生命值。不占主动作且远距生效，是最常用的救濒死神技。',
+            higher: '每高1环，治疗量+1d4。',
+            cls: ['cleric', 'druid', 'bard'], sub: ['cleric:life'], party: [],
+            tags: ['治疗', '附赠动作', '救人']
+        },
+        {
+            id: 'cure-wounds', name: '疗伤术', en: 'Cure Wounds', lv: 1, school: '塑能',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '触及回复 1d8 + 施法属性调整值生命值',
+            desc: '轻触目标注入治愈能量，使其恢复 1d8 + 施法属性调整值生命值（对不死生物与构装体无效）。',
+            higher: '每高1环，治疗量+1d8。',
+            cls: ['cleric', 'druid', 'bard', 'paladin', 'ranger'], sub: ['cleric:life'], party: ['hornet'],
+            tags: ['治疗', '自然', '回复']
+        },
+        {
+            id: 'bless', name: '祝福术', en: 'Bless', lv: 1, school: '惑控',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '至多3名队友攻击检定与豁免检定 +1d4',
+            desc: '祝福至多 3 名自愿生物，持续时间内每当目标进行攻击检定或豁免检定时，可额外掷一枚 d4 加入结果（性价比极高）。',
+            higher: '每高1环，可多祝福1名生物。',
+            cls: ['cleric', 'paladin'], sub: ['cleric:life'], party: [],
+            tags: ['增益', '命中', '豁免', '核心']
+        },
+        {
+            id: 'bane', name: '灾祸术', en: 'Bane', lv: 1, school: '惑控',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: true, ritual: false, save: '魅力豁免',
+            short: '至多3名敌人攻击与豁免减 1d4',
+            desc: '射程内至多 3 名生物进行魅力豁免，失败者在持续时间内进行攻击检定与豁免检定时均须掷 1d4 并减去该数值。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['bard', 'cleric'], sub: [], party: [],
+            tags: ['减益', '削弱']
+        },
+        {
+            id: 'sanctuary', name: '庇护术', en: 'Sanctuary', lv: 1, school: '防护',
+            time: '1附赠动作', range: '30尺', dur: '1分钟', conc: false, ritual: false, save: '感知豁免',
+            short: '附赠护持（无专注），敌人打它前须过感知豁免',
+            desc: '护持一名生物：任何企图攻击或对其施放有害法术的敌人都必须先过感知豁免，失败则必须改选其他目标或浪费该动作。受庇护者一旦攻击或施放害人法术即破除。',
+            higher: '',
+            cls: ['cleric'], sub: ['paladin:devotion'], party: [],
+            tags: ['保命', '附赠动作', '无专注']
+        },
+        {
+            id: 'magic-missile', name: '魔法飞弹', en: 'Magic Missile', lv: 1, school: '塑能',
+            time: '1动作', range: '120尺', dur: '立即', conc: false, ritual: false, save: '必中无豁免',
+            short: '3枚必中 1d4+1 力场飞弹（破专注/补刀神器）',
+            desc: '创造 3 枚发光力场飞弹，自动命中射程内可见目标，每枚造成 1d4+1 力场伤害并同时结算，极适于逼迫敌方施法者连续做多次专注豁免。',
+            higher: '每高1环，额外增加1枚飞弹。',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['必中', '力场', '破专注', '补刀']
+        },
+        {
+            id: 'burning-hands', name: '燃烧之手', en: 'Burning Hands', lv: 1, school: '塑能',
+            time: '1动作', range: '自身(15尺锥形)', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '15尺锥形 3d6 火焰 AoE',
+            desc: '指尖展开薄片烈焰覆盖 15 尺锥形区域，区域内生物敏捷豁免失败受 3d6 火焰伤害，成功减半，并点燃未穿戴可燃物。',
+            higher: '每高1环，火焰伤害+1d6。',
+            cls: ['wizard', 'sorcerer'], sub: ['cleric:light', 'warlock:fiend', 'wizard:evocation'], party: [],
+            tags: ['火焰', 'AoE', '锥形']
+        },
+        {
+            id: 'chromatic-orb', name: '繁彩球', en: 'Chromatic Orb', lv: 1, school: '塑能',
+            time: '1动作', range: '90尺', dur: '立即', conc: false, ritual: false, save: '远程法术攻击',
+            short: '自选6种属性之一造成 3d8 单体伤害',
+            desc: '从强酸、冷冻、火焰、闪电、毒素或雷鸣中任选一种属性，投出直径 4 寸的彩球进行远程法术攻击，命中造成 3d8 对应属性伤害（需50gp钻石材料）。',
+            higher: '每高1环，伤害+1d8。',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['单点爆发', '泛用属性']
+        },
+        {
+            id: 'thunderwave', name: '雷鸣波', en: 'Thunderwave', lv: 1, school: '塑能',
+            time: '1动作', range: '自身(15尺立方)', dur: '立即', conc: false, ritual: false, save: '体质半伤+推开',
+            short: '周身15尺立方 2d8 雷鸣并推开10尺（伴随300尺巨响）',
+            desc: '从自身发出雷鸣冲击波，15 尺立方内生物体质豁免失败受 2d8 雷鸣伤害并被推离 10 尺，成功受半伤且不位移；声音传播 300 尺。',
+            higher: '每高1环，伤害+1d8。',
+            cls: ['wizard', 'bard', 'druid', 'sorcerer'], sub: ['cleric:tempest', 'wizard:evocation'], party: [],
+            tags: ['推开', '解围', '雷鸣', 'AoE']
+        },
+        {
+            id: 'guiding-bolt', name: '曳光弹', en: 'Guiding Bolt', lv: 1, school: '塑能',
+            time: '1动作', range: '120尺', dur: '1轮', conc: false, ritual: false, save: '远程法术攻击',
+            short: '4d6 光耀高伤 + 下一次对其攻击检定具优势',
+            desc: '射出闪耀圣光束命中造成 4d6 光耀伤害，并令微光附着目标，使下一轮结束前针对它的下一次攻击检定获得优势。',
+            higher: '每高1环，光耀伤害+1d6。',
+            cls: ['cleric'], sub: ['cleric:light', 'cleric:war'], party: [],
+            tags: ['光耀', '造优', '牧师爆发']
+        },
+        {
+            id: 'entangle', name: '纠缠术', en: 'Entangle', lv: 1, school: '咒法',
+            time: '1动作', range: '90尺', dur: '1分钟', conc: true, ritual: false, save: '力量豁免',
+            short: '20尺方形困难地形，失败陷入束缚状态',
+            desc: '蔓生植物与藤蔓覆盖 20 尺方形区域化为困难地形。区域内生物力量豁免失败将被束缚（攻击劣势、受击优势、速度为0），后续可用动作挣脱。',
+            higher: '',
+            cls: ['druid', 'ranger'], sub: ['druid:land', 'ranger:fey'], party: ['hornet'],
+            tags: ['控场', '束缚', '困难地形', '自然']
+        },
+        {
+            id: 'sleep', name: '睡眠术', en: 'Sleep', lv: 1, school: '惑控',
+            time: '1动作', range: '90尺', dur: '1分钟', conc: false, ritual: false, save: '无豁免(看HP)',
+            short: '5d8 总生命值池，无豁免昏睡低血敌人',
+            desc: '掷 5d8 决定可影响的总当前生命值，从半径 20 尺内当前 HP 最低的生物开始依次陷入昏迷（无豁免；对不死、构装与免疫魅惑无效）。',
+            higher: '每高1环，额外投掷 2d8 生命池。',
+            cls: ['wizard', 'bard', 'sorcerer'], sub: ['warlock:archfey', 'wizard:enchantment'], party: [],
+            tags: ['无豁免', '控场', '前期神技']
+        },
+        {
+            id: 'grease', name: '油腻术', en: 'Grease', lv: 1, school: '咒法',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: false, ritual: false, save: '敏捷豁免',
+            short: '10尺方形滑倒区域（无专注！）',
+            desc: '光滑油脂覆盖 10 尺方形地面形成困难地形，进入或回合结束留在该区域的生物敏捷豁免失败即倒地（伏地）。不需专注。',
+            higher: '',
+            cls: ['wizard', 'sorcerer'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['倒地', '控场', '无专注']
+        },
+        {
+            id: 'tashas-hideous-laughter', name: '塔莎狂笑术', en: "Tasha's Hideous Laughter", lv: 1, school: '惑控',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '单体陷入倒地且失能（智力>4有效）',
+            desc: '目标感知豁免失败后狂笑不止，陷入倒地并失能直到法术结束；每回合结束及受伤害时可重做豁免（受伤害时该豁免具优势）。',
+            higher: '',
+            cls: ['wizard', 'bard'], sub: ['wizard:enchantment', 'warlock:goo'], party: [],
+            tags: ['单控', '失能', '倒地']
+        },
+        {
+            id: 'command', name: '命令术', en: 'Command', lv: 1, school: '惑控',
+            time: '1动作', range: '60尺', dur: '1轮', conc: false, ritual: false, save: '感知豁免',
+            short: '单字命令迫敌伏地/丢武器/逃离/靠近（无专注）',
+            desc: '对目标说出单字指令（如“跪下伏地”“丢弃武器”“停下”“逃走”“过来”），感知豁免失败者在下个自己回合强制执行并浪费行动。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['cleric', 'paladin', 'bard'], sub: ['warlock:fiend'], party: [],
+            tags: ['单控', '缴械', '无专注']
+        },
+        {
+            id: 'faerie-fire', name: '妖火', en: 'Faerie Fire', lv: 1, school: '塑能',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: true, ritual: false, save: '敏捷豁免',
+            short: '20尺立方显形隐身敌，全队攻击对其具优势',
+            desc: '20 尺立方内物体与生物被微光勾勒。敏捷豁免失败的生物发出微光、无法从隐形获益，且针对它的所有攻击检定具优势。',
+            higher: '',
+            cls: ['bard', 'druid'], sub: ['cleric:light', 'warlock:archfey'], party: [],
+            tags: ['团队造优', '反隐', '光亮']
+        },
+        {
+            id: 'hunters-mark', name: '猎人印记', en: "Hunter's Mark", lv: 1, school: '预言',
+            time: '1附赠动作', range: '90尺', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '附赠标记目标：每次武器命中+1d6 & 追踪优势',
+            desc: '标记一名可见生物：你每次武器攻击命中该目标额外造成 1d6 伤害，且对其进行的察觉与求生追踪检定具优势；目标死后可用附赠动作转移印记。',
+            higher: '3~4环持续8小时；5环以上持续24小时。',
+            cls: ['ranger'], sub: ['ranger:fey', 'ranger:gloom', 'ranger:hunter', 'paladin:vengeance'], party: ['hornet'],
+            tags: ['游侠核心', '附赠动作', '增伤', '自然']
+        },
+        {
+            id: 'armor-of-agathys', name: '艾嘉西斯之铠', en: 'Armor of Agathys', lv: 1, school: '防护',
+            time: '1动作', range: '自身', dur: '1小时', conc: false, ritual: false, save: '无',
+            short: '5 临时HP + 有护盾时受近战反伤5点冷冻（无专注）',
+            desc: '冰霜护甲环绕自身，获得 5 点临时生命值；只要这层临时生命值还在，任何近战攻击命中你的生物都会承受 5 点冷冻伤害。',
+            higher: '每高1环，临时生命与反伤各+5点。',
+            cls: ['warlock'], sub: ['warlock:hexblade'], party: [],
+            tags: ['临时生命', '反伤', '无专注']
+        },
+        {
+            id: 'goodberry', name: '神莓术', en: 'Goodberry', lv: 1, school: '变化',
+            time: '1动作', range: '触及', dur: '立即(浆果24小时)', conc: false, ritual: false, save: '无',
+            short: '造出10颗神莓，每颗回1HP兼管饱一天',
+            desc: '手中出现至多 10 颗魔法浆果，每颗耗费 1 动作食用恢复 1 点生命值并提供一天的充足营养，功效持续 24 小时。',
+            higher: '',
+            cls: ['druid', 'ranger'], sub: ['ranger:fey', 'druid:land'], party: ['hornet'],
+            tags: ['续航', '补给', '自然', '野外']
+        },
+        {
+            id: 'charm-person', name: '魅惑人类', en: 'Charm Person', lv: 1, school: '惑控',
+            time: '1动作', range: '30尺', dur: '1小时', conc: false, ritual: false, save: '感知豁免',
+            short: '类人将你视为友善熟人（战斗中目标豁免具优势）',
+            desc: '尝试魅惑一名类人生物（若你或同伴正在与其战斗则目标豁免具优势）。失败者对你社交检定受优势且不会攻击你；结束后目标知晓曾被魅惑。',
+            higher: '每高1环，可多指定1名类人目标。',
+            cls: ['bard', 'druid', 'sorcerer', 'warlock', 'wizard'], sub: ['ranger:fey', 'cleric:trickery', 'wizard:enchantment'], party: ['hornet'],
+            tags: ['社交', '魅惑', '妖精漫游者']
+        },
+        {
+            id: 'disguise-self', name: '易容术', en: 'Disguise Self', lv: 1, school: '幻术',
+            time: '1动作', range: '自身', dur: '1小时', conc: false, ritual: false, save: '智力(调查)',
+            short: '幻象改变外貌、衣甲与身高±1尺（无专注）',
+            desc: '以幻象彻底改变自身样貌、衣着、武器与体态特征（身高可上下浮动1尺），触摸即露馅，或被观察者以动作过调查检定识破。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: ['cleric:trickery', 'ranger:gloom', 'wizard:enchantment'], party: [],
+            tags: ['潜入', '易容', '社交']
+        },
+        {
+            id: 'find-familiar', name: '寻找魔宠', en: 'Find Familiar', lv: 1, school: '咒法',
+            time: '1小时', range: '10尺', dur: '立即(永久存在)', conc: false, ritual: true, save: '无',
+            short: '仪式召唤猫头鹰等魔宠侦察、共感与协助造优',
+            desc: '消耗 10gp 熏香召唤精类/天界/邪魔化身的精巧动物（如猫头鹰），可共享视觉听觉、远程传递触及法术，或在战场上用协助动作为队友造优。',
+            higher: '',
+            cls: ['wizard'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['仪式', '侦察', '造优', '魔宠']
+        },
+        {
+            id: 'detect-magic', name: '侦测魔法', en: 'Detect Magic', lv: 1, school: '预言',
+            time: '1动作', range: '自身(30尺)', dur: '10分钟', conc: true, ritual: true, save: '无',
+            short: '仪式感知30尺内所有魔法灵光及学派',
+            desc: '持续时间内感知周围 30 尺内的魔法存在，并可用动作观察任何可见魔法生物或物件周围微光及其所属学派（被1尺石头/1寸金属隔绝）。',
+            higher: '',
+            cls: ['bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'wizard'], sub: ['wizard:divination'], party: ['miel'],
+            tags: ['仪式', '探索', '机关', '日常']
+        },
+        {
+            id: 'identify', name: '鉴定术', en: 'Identify', lv: 1, school: '预言',
+            time: '1分钟', range: '触及', dur: '立即', conc: false, ritual: true, save: '无',
+            short: '仪式鉴定魔法物品属性、充能与附着法术',
+            desc: '触及一件物品并耗费100gp珍珠（不消耗），立即知晓其是否魔法物品、全部功能、激活方式、剩余充能及附着其上的法术。',
+            higher: '',
+            cls: ['bard', 'wizard'], sub: ['wizard:divination'], party: ['miel'],
+            tags: ['仪式', '鉴定', '战利品']
+        },
+        {
+            id: 'longstrider', name: '大步奔行', en: 'Longstrider', lv: 1, school: '变化',
+            time: '1动作', range: '触及', dur: '1小时', conc: false, ritual: false, save: '无',
+            short: '目标移动速度 +10 尺（1小时无专注）',
+            desc: '触碰一名自愿生物，其移动速度在接下来 1 小时内增加 10 尺，无需专注。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['bard', 'druid', 'ranger', 'wizard'], sub: ['ranger:fey'], party: ['hornet'],
+            tags: ['机动', '无专注', '自然']
+        },
+        {
+            id: 'fog-cloud', name: '云雾术', en: 'Fog Cloud', lv: 1, school: '咒法',
+            time: '1动作', range: '120尺', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '半径20尺浓雾重度遮蔽，阻断敌方视线法术',
+            desc: '创造半径 20 尺的浓密雾球使其内部成为重度遮蔽区，彻底遮断远距瞄准与需视线的法术（可被中等以上阵风吹散）。',
+            higher: '每高1环，雾球半径+20尺。',
+            cls: ['druid', 'ranger', 'sorcerer', 'wizard'], sub: ['cleric:tempest', 'wizard:conjuration'], party: ['hornet'],
+            tags: ['遮蔽', '防集火', '脱身', '自然']
+        },
+        {
+            id: 'speak-with-animals', name: '动物交谈', en: 'Speak with Animals', lv: 1, school: '预言',
+            time: '1动作', range: '自身', dur: '10分钟', conc: false, ritual: true, save: '无',
+            short: '仪式化听懂并与野兽交谈套取情报',
+            desc: '持续 10 分钟内获得理解野兽并与其言语交流的能力，视其智力程度获取附近地形、敌人踪迹或说服其帮忙。',
+            higher: '',
+            cls: ['bard', 'druid', 'ranger'], sub: ['ranger:fey', 'paladin:ancients'], party: ['hornet'],
+            tags: ['仪式', '探索', '自然', '情报']
+        },
+        {
+            id: 'thunderous-smite', name: '雷鸣斩', en: 'Thunderous Smite', lv: 1, school: '塑能',
+            time: '1附赠动作', range: '自身', dur: '1分钟', conc: true, ritual: false, save: '力量豁免',
+            short: '下一次武器命中 +2d6 雷鸣伤 + 击退10尺并倒地',
+            desc: '附赠动作充能武器，下一次近战武器攻击命中额外造成 2d6 雷鸣伤害，并迫使目标过力量豁免，失败则被推离 10 尺且倒地（响彻300尺）。',
+            higher: '',
+            cls: ['paladin'], sub: ['paladin:devotion', 'paladin:vengeance'], party: [],
+            tags: ['圣武士', '斩击', '附赠动作', '击飞']
+        },
+
+        // ================= 2环法术 (24) =================
+        {
+            id: 'misty-step', name: '迷踪步', en: 'Misty Step', lv: 2, school: '咒法',
+            time: '1附赠动作', range: '自身', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '附赠动作瞬间传送至30尺内任意可见地点',
+            desc: '银色迷雾裹身，以一个附赠动作瞬间传送至 30 尺内一处可见且未被占据的空地，不触发借机攻击，可轻松穿窗越墙或脱困。',
+            higher: '',
+            cls: ['wizard', 'sorcerer', 'warlock'], sub: ['ranger:fey', 'paladin:vengeance', 'paladin:ancients', 'wizard:conjuration', 'warlock:archfey'], party: ['miel', 'hornet'],
+            tags: ['传送', '附赠动作', '脱困', '神技']
+        },
+        {
+            id: 'mirror-image', name: '镜影术', en: 'Mirror Image', lv: 2, school: '幻术',
+            time: '1动作', range: '自身', dur: '1分钟', conc: false, ritual: false, save: '无',
+            short: '创造3个替身抵挡命中攻击（无需专注！）',
+            desc: '周身出现 3 个与你同步行动的幻象替身。每当敌方攻击以你为目标，先掷 d20 判定是否改为打中替身（替身 AC = 10+敏捷，击中即碎一个）。无需专注。',
+            higher: '',
+            cls: ['wizard', 'sorcerer', 'warlock'], sub: ['cleric:trickery', 'wizard:enchantment'], party: ['miel'],
+            tags: ['防御', '闪避', '无专注']
+        },
+        {
+            id: 'blur', name: '朦胧术', en: 'Blur', lv: 2, school: '幻术',
+            time: '1动作', range: '自身', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '身形模糊，所有依赖视觉的攻击对你具劣势',
+            desc: '身体轮廓变得模糊晃动，持续时间内任何依赖视觉向你发起攻击检定的生物都承受劣势（对盲视与真实视觉无效）。',
+            higher: '',
+            cls: ['wizard', 'sorcerer'], sub: ['warlock:hexblade', 'wizard:enchantment'], party: ['miel'],
+            tags: ['防御', '受击劣势']
+        },
+        {
+            id: 'invisibility', name: '隐身术', en: 'Invisibility', lv: 2, school: '幻术',
+            time: '1动作', range: '触及', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '目标及随身装备隐形1小时（攻击或施法现身）',
+            desc: '触碰生物使其及穿戴装备彻底隐形 1 小时（攻击具优势、受击具劣势、潜行极大便利）。一旦目标发动攻击或施放法术立即显形。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment', 'cleric:trickery'], party: ['miel'],
+            tags: ['潜行', '侦察', '隐形']
+        },
+        {
+            id: 'pass-without-trace', name: '行踪无迹', en: 'Pass without Trace', lv: 2, school: '防护',
+            time: '1动作', range: '自身(30尺)', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '全队30尺内潜行 +10 且不留足迹气味（游侠神技）',
+            desc: '暗影与静谧帷幕笼罩周身 30 尺：你与自选同伴的敏捷（隐匿）检定获得惊人的 +10 加值，且除非依靠魔法否则绝对无法被追踪。',
+            higher: '',
+            cls: ['druid', 'ranger'], sub: ['cleric:trickery', 'ranger:fey', 'ranger:gloom'], party: ['hornet'],
+            tags: ['全队潜行', '神技', '自然', '奇袭']
+        },
+        {
+            id: 'lesser-restoration', name: '次等复原术', en: 'Lesser Restoration', lv: 2, school: '防护',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '触及立即解除目盲、耳聋、麻痹或中毒状态',
+            desc: '触碰一名生物，立即治愈并终结影响它的一种疾病或如下一种状态：目盲、耳聋、麻痹或中毒。',
+            higher: '',
+            cls: ['bard', 'cleric', 'druid', 'paladin', 'ranger'], sub: ['cleric:life'], party: ['hornet'],
+            tags: ['解控', '解毒', '治疗', '自然']
+        },
+        {
+            id: 'aid', name: '支援术', en: 'Aid', lv: 2, school: '防护',
+            time: '1动作', range: '30尺', dur: '8小时', conc: false, ritual: false, save: '无',
+            short: '至多3名队友当前与上限HP均+5（8小时无专注）',
+            desc: '为至多 3 名队友注入坚韧活力，持续 8 小时（无专注）：其生命值上限与当前生命值同时增加 5 点（亦可同时拉起多个倒地队友）。',
+            higher: '每高1环，HP上限与当前值额外+5。',
+            cls: ['cleric', 'paladin'], sub: ['cleric:life'], party: [],
+            tags: ['血量上限', '续航', '无专注']
+        },
+        {
+            id: 'hold-person', name: '定身类人', en: 'Hold Person', lv: 2, school: '惑控',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '类人目标陷入麻痹（5尺内近战攻击必暴击！）',
+            desc: '选定一名可见类人生物，感知豁免失败即陷入麻痹状态（无法移动行动、力敏豁免自动失败、5尺内命中必定暴击）。目标每回合末可重做豁免。',
+            higher: '每高1环，可多指定1名类人目标。',
+            cls: ['bard', 'cleric', 'druid', 'sorcerer', 'warlock', 'wizard'], sub: ['paladin:vengeance', 'wizard:enchantment'], party: ['miel'],
+            tags: ['强控', '麻痹', '必暴击']
+        },
+        {
+            id: 'web', name: '蛛网术', en: 'Web', lv: 2, school: '咒法',
+            time: '1动作', range: '60尺', dur: '1小时', conc: true, ritual: false, save: '敏捷豁免',
+            short: '20尺立方黏网大范围束缚敌人（遇火烧2d4）',
+            desc: '在 20 尺立方内布满厚实黏性蛛网（需有锚点否则只铺5尺厚地面），敏捷豁免失败者被束缚。明火可点燃一块 5 尺蛛网造成 2d4 火焰伤害并烧毁。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:conjuration', 'druid:land'], party: ['miel'],
+            tags: ['群体控场', '束缚', '困难地形']
+        },
+        {
+            id: 'darkness', name: '黑暗术', en: 'Darkness', lv: 2, school: '塑能',
+            time: '1动作', range: '60尺', dur: '10分钟', conc: true, ritual: false, save: '无',
+            short: '半径15尺魔法黑暗，压制黑暗视觉与光亮术',
+            desc: '创造半径 15 尺魔法黑暗区域（可附着在手持物上）。连黑暗视觉也无法看穿，非魔法光源及 2 环以下照明法术均被压灭。',
+            higher: '',
+            cls: ['sorcerer', 'warlock', 'wizard'], sub: ['warlock:fiend', 'warlock:hexblade'], party: [],
+            tags: ['控场', '视线阻隔', '邪术师']
+        },
+        {
+            id: 'silence', name: '沉默术', en: 'Silence', lv: 2, school: '幻术',
+            time: '1动作', range: '120尺', dur: '10分钟', conc: true, ritual: true, save: '无',
+            short: '半径20尺绝对无声领域：封死言语施法 & 免疫雷鸣',
+            desc: '制造半径 20 尺绝对寂静球体：内部免疫雷鸣伤害、潜行声音归零，且任何需言语成分（V）的法术都无法在其中施放（法师克星）。',
+            higher: '',
+            cls: ['bard', 'cleric', 'ranger'], sub: ['druid:land'], party: ['hornet'],
+            tags: ['反法师', '封喉', '仪式', '自然']
+        },
+        {
+            id: 'moonbeam', name: '月华之光', en: 'Moonbeam', lv: 2, school: '塑能',
+            time: '1动作', range: '120尺', dur: '1分钟', conc: true, ritual: false, save: '体质半伤',
+            short: '5尺柱状持续月光 2d10 光耀 + 逼显变形怪原形',
+            desc: '降下半径5尺、高40尺的银白月光柱。生物进入或在此开始回合须过体质豁免，受 2d10 光耀伤害（成功半伤）；变形生物豁免具劣势且失败被迫变回原形。可用动作移动光柱 60 尺。',
+            higher: '每高1环，伤害+1d10。',
+            cls: ['druid'], sub: ['paladin:ancients', 'druid:moon'], party: [],
+            tags: ['光耀', '反变形', '持续输出']
+        },
+        {
+            id: 'heat-metal', name: '灼热金属', en: 'Heat Metal', lv: 2, school: '变化',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: true, ritual: false, save: '体质(防丢)',
+            short: '无豁免每轮附赠 2d8 火焰 + 逼丢金属甲/武器或全程劣势',
+            desc: '令一件金属物体（如重甲或武器）烧得通红，直接造成 2d8 火焰伤害。佩戴或握持者须过体质豁免否则丢下物体；若脱不掉则攻击与属性检定均受劣势，后续每轮可用附赠动作再烫 2d8。',
+            higher: '每高1环，火焰伤害+1d8。',
+            cls: ['bard', 'druid'], sub: [], party: [],
+            tags: ['无豁免', '拆重甲', '附赠持续']
+        },
+        {
+            id: 'shatter', name: '碎裂术', en: 'Shatter', lv: 2, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '体质半伤',
+            short: '半径10尺 3d8 雷鸣爆炸（构装/岩石目标豁免劣势）',
+            desc: '爆发出刺耳音波，半径 10 尺内生物体质豁免失败受 3d8 雷鸣伤害（无机物或石/金属构装体豁免具劣势），并可震碎未携带的非魔法脆性物品。',
+            higher: '每高1环，雷鸣伤害+1d8。',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['cleric:tempest', 'wizard:evocation'], party: [],
+            tags: ['AoE', '拆建筑', '雷鸣']
+        },
+        {
+            id: 'spike-growth', name: '棘刺生长', en: 'Spike Growth', lv: 2, school: '变化',
+            time: '1动作', range: '150尺', dur: '10分钟', conc: true, ritual: false, save: '无豁免',
+            short: '半径20尺困难地形：敌人每移动5尺无豁免受 2d4 穿刺',
+            desc: '地面长出伪装成常规植被的尖锐荆棘（20尺半径，困难地形）。任何生物在其中每移动 5 尺立即承受 2d4 点穿刺伤害，极其克制近战冲锋。',
+            higher: '',
+            cls: ['druid', 'ranger'], sub: ['druid:land', 'ranger:hunter'], party: ['hornet'],
+            tags: ['地形阵', '无豁免', '防突进', '自然']
+        },
+        {
+            id: 'blindness-deafness', name: '盲目/耳聋术', en: 'Blindness/Deafness', lv: 2, school: '死灵',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: false, ritual: false, save: '体质豁免',
+            short: '无需专注致盲目标（攻击劣势、受击优势、禁视线法术）',
+            desc: '目标体质豁免失败后陷入目盲或耳聋（持续1分钟，无需专注，目标每回合末可重做体质豁免）。致盲可废除大多数敌方施法者的锁定能力。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['bard', 'cleric', 'sorcerer', 'wizard'], sub: ['warlock:fiend'], party: ['miel'],
+            tags: ['致盲', '无专注', '削弱']
+        },
+        {
+            id: 'scorching-ray', name: '灼热射线', en: 'Scorching Ray', lv: 2, school: '塑能',
+            time: '1动作', range: '120尺', dur: '立即', conc: false, ritual: false, save: '远程法术攻击',
+            short: '射出3道各 2d6 火焰射线（合计6d6，可分火）',
+            desc: '射出 3 道炽热射线指向同一或不同目标，每道单独进行远程法术攻击，命中造成 2d6 火焰伤害。配合增伤或优势爆发可观。',
+            higher: '每高1环，额外增加1道射线。',
+            cls: ['sorcerer', 'wizard'], sub: ['cleric:light', 'warlock:fiend', 'wizard:evocation'], party: ['miel'],
+            tags: ['多段爆发', '火焰', '单体']
+        },
+        {
+            id: 'spiritual-weapon', name: '灵体武器', en: 'Spiritual Weapon', lv: 2, school: '塑能',
+            time: '1附赠动作', range: '60尺', dur: '1分钟', conc: false, ritual: false, save: '近战法术攻击',
+            short: '附赠动作招出浮空武器每轮白嫖 1d8+属性 力场攻击（无专注！）',
+            desc: '以附赠动作召唤一把悬浮力场武器立即攻击 5 尺内敌人（1d8+施法属性调整值力场伤害）。无需专注！之后每回合都能用附赠动作移动20尺并再挥砍一次。',
+            higher: '每高2环，伤害+1d8。',
+            cls: ['cleric'], sub: ['cleric:life', 'cleric:war', 'cleric:tempest'], party: [],
+            tags: ['牧师招牌', '无专注', '附赠动作']
+        },
+        {
+            id: 'crown-of-madness', name: '疯狂冠冕', en: 'Crown of Madness', lv: 2, school: '惑控',
+            time: '1动作', range: '120尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '惑控敌人使其被迫挥砍身边最近的目标',
+            desc: '扭曲锯齿铁冠浮现于目标头顶。目标感知豁免失败即被魅惑，在其自己回合移动前必须先近战攻击你指定的一名邻近生物。需每回合以动作维持。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment'], party: [],
+            tags: ['内讧', '魅惑', '惑控']
+        },
+        {
+            id: 'see-invisibility', name: '识破隐形', en: 'See Invisibility', lv: 2, school: '预言',
+            time: '1动作', range: '自身', dur: '1小时', conc: false, ritual: false, save: '无',
+            short: '1小时无专注看穿一切隐形生物并洞悉以太位面',
+            desc: '双眸闪烁微光，持续 1 小时（无专注）直接看见隐形生物与物体（视同可见），并能望见以太位面中隐匿的事物。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: ['wizard:divination'], party: ['miel'],
+            tags: ['反隐', '侦察', '无专注']
+        },
+        {
+            id: 'knock', name: '敲击术', en: 'Knock', lv: 2, school: '变化',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '强行开启任意普通锁、门栓或压制秘法锁（声响300尺）',
+            desc: '触碰或指向一个上锁物件（门、箱、镣铐），解开一道普通锁或卡栓，或压制「秘法锁」10 分钟；同时发出传遍 300 尺的洪亮敲门声。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: [], party: [],
+            tags: ['开锁', '探索']
+        },
+        {
+            id: 'magic-weapon', name: '魔化武器', en: 'Magic Weapon', lv: 2, school: '变化',
+            time: '1附赠动作', range: '触及', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '使非魔法武器变为 +1 魔法武器突破物理免疫',
+            desc: '以附赠动作将一件非魔法武器转化为魔法武器，其攻击检定与伤害掷骰均获得 +1 加值，从而击穿对非魔法物理免疫的魔物。',
+            higher: '4环提升至 +2；6环及以上提升至 +3。',
+            cls: ['paladin', 'ranger', 'wizard'], sub: ['cleric:war'], party: ['hornet'],
+            tags: ['附魔武器', '附赠动作', '破免', '自然']
+        },
+        {
+            id: 'enhance-ability', name: '强化属性', en: 'Enhance Ability', lv: 2, school: '变化',
+            time: '1动作', range: '触及', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '指定任意一项属性（力/敏/体/智/感/魅）检定具优势',
+            desc: '赐予目标一项动物祝福，使其在所选对应属性的全部属性检定上具优势（如狐之狡诈、鹰之威仪外交、猫之优雅免10尺坠落、熊之韧性+2d6临时HP等）。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['bard', 'cleric', 'druid', 'sorcerer'], sub: [], party: [],
+            tags: ['检定优势', '社交', '探索']
+        },
+        {
+            id: 'zone-of-truth', name: '诚实之域', en: 'Zone of Truth', lv: 2, school: '惑控',
+            time: '1动作', range: '60尺', dur: '10分钟', conc: false, ritual: false, save: '魅力豁免',
+            short: '半径15尺审讯区，失败者无法在域内说谎（无专注）',
+            desc: '创造半径 15 尺领域，域内生物魅力豁免失败则在持续时间内绝对无法故意说出谎言，且施法者能清楚察觉谁通过或失败了豁免。',
+            higher: '',
+            cls: ['bard', 'cleric', 'paladin'], sub: ['paladin:devotion'], party: [],
+            tags: ['审讯', '社交', '剧情']
+        },
+        {
+            id: 'spider-climb', name: '蛛行术', en: 'Spider Climb', lv: 2, school: '变化',
+            time: '1动作', range: '触及', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '获得等值攀爬速度，可倒吊天花板并解放双手',
+            desc: '触碰一名自愿生物，使其 1 小时内能够像蜘蛛一样沿着垂直墙面甚至倒挂在天花板上如履平地，同时保有自由操作双手的权限。',
+            higher: '',
+            cls: ['sorcerer', 'warlock', 'wizard'], sub: ['druid:land'], party: [],
+            tags: ['潜入', '地形', '攀爬']
+        },
+
+        // ================= 3环法术 (21) =================
+        {
+            id: 'counterspell', name: '反制法术', en: 'Counterspell', lv: 3, school: '防护',
+            time: '1反应', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无(高环需检定)',
+            short: '反应打断60尺内敌方施法（3环及以下直接失效）',
+            desc: '看到 60 尺内生物施法时以反应打断：若敌方法术为 3 环或更低，直接失效；4 环及以上则需进行 DC=10+目标环位 的施法属性检定来反制。',
+            higher: '用更高环位施放时，直接自动反制不超过所用环位的法术。',
+            cls: ['sorcerer', 'warlock', 'wizard'], sub: ['wizard:abjuration'], party: ['miel'],
+            tags: ['反制', '反应', '神技', '防护']
+        },
+        {
+            id: 'dispel-magic', name: '解除魔法', en: 'Dispel Magic', lv: 3, school: '防护',
+            time: '1动作', range: '120尺', dur: '立即', conc: false, ritual: false, save: '无(高环需检定)',
+            short: '驱散目标身上所有3环及以下法术效应',
+            desc: '选定一个生物、物体或魔法效应，其上一切 3 环及以下法术自动终止；4 环及以上每个法术须分别通过 DC=10+法术环位 的施法属性检定解除。',
+            higher: '用更高环位施放时，自动解除不超过所用环位的法术效应。',
+            cls: ['bard', 'cleric', 'druid', 'paladin', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:abjuration', 'ranger:fey'], party: ['miel', 'hornet'],
+            tags: ['驱散', '解控', '防护', '泛用']
+        },
+        {
+            id: 'haste', name: '加速术', en: 'Haste', lv: 3, school: '变化',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '速度翻倍、AC+2、敏豁优势 + 每轮多1个限定动作（失专注会昏沉1轮）',
+            desc: '一名自愿队友速度翻倍、AC+2、敏捷豁免具优势，且每回合额外获得1个动作（限攻击[单次]、疾走、撤离、躲藏或使用物件）。注意：若专注意外中断，目标将陷入昏沉无法行动整整 1 轮。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['paladin:vengeance', 'druid:land'], party: ['miel'],
+            tags: ['神级Buff', '多动', '风险']
+        },
+        {
+            id: 'slow', name: '缓慢术', en: 'Slow', lv: 3, school: '变化',
+            time: '1动作', range: '120尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '40尺立方内至多6敌：半速、AC与敏豁-2、禁反应、每轮仅1攻且施法延滞',
+            desc: '自选 40 尺立方内至多 6 名敌人：感知豁免失败者移速减半、AC与敏捷豁免-2、不能执行反应、每轮只能动作或附赠二选一且最多攻击1次；施放需动作的法术有 50% 概率延迟到下回合才生效。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['bard:lore'], party: ['miel'],
+            tags: ['群体削弱', '不误伤友军', '拆多攻']
+        },
+        {
+            id: 'fireball', name: '火球术', en: 'Fireball', lv: 3, school: '塑能',
+            time: '1动作', range: '150尺', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '半径20尺大范围 8d6 火焰爆发（敏捷半伤）',
+            desc: '一束亮纹飞向指定点后骤然炸裂，半径 20 尺球体内（绕过拐角扩散）所有生物敏捷豁免失败承受 8d6 火焰伤害，成功减半，并点燃未穿戴可燃物。',
+            higher: '每高1环，火焰伤害+1d6。',
+            cls: ['sorcerer', 'wizard'], sub: ['cleric:light', 'warlock:fiend', 'wizard:evocation'], party: ['miel'],
+            tags: ['经典AoE', '火焰', '清场']
+        },
+        {
+            id: 'lightning-bolt', name: '闪电束', en: 'Lightning Bolt', lv: 3, school: '塑能',
+            time: '1动作', range: '自身(100尺直线)', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '100尺长、5尺宽直线 8d6 闪电贯穿',
+            desc: '从掌心射出 100 尺长、5 尺宽的狂暴电弧，沿途所有生物敏捷豁免失败承受 8d6 闪电伤害，成功减半（走廊地形极佳，且不绕拐角误伤友军）。',
+            higher: '每高1环，闪电伤害+1d6。',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:evocation', 'sorcerer:storm'], party: [],
+            tags: ['直线AoE', '闪电', '走廊']
+        },
+        {
+            id: 'call-lightning', name: '召雷术', en: 'Call Lightning', lv: 3, school: '咒法',
+            time: '1动作', range: '120尺', dur: '10分钟', conc: true, ritual: false, save: '敏捷半伤',
+            short: '持续10分钟每轮动作落雷劈半径5尺 3d10 闪电',
+            desc: '在头顶高空召来风暴云（需60尺高空间），立即向一点劈落闪电（半径5尺 3d10 闪电，敏捷半伤）；此后每轮可用动作继续召雷，户外天然暴风雨中伤害升为 4d10。',
+            higher: '每高1环，伤害+1d10。',
+            cls: ['druid'], sub: ['cleric:tempest', 'druid:land'], party: [],
+            tags: ['风暴', '持久战', '闪电']
+        },
+        {
+            id: 'spirit-guardians', name: '灵体卫士', en: 'Spirit Guardians', lv: 3, school: '咒法',
+            time: '1动作', range: '自身(15尺)', dur: '10分钟', conc: true, ritual: false, save: '感知半伤',
+            short: '周身15尺光环：敌人半速 + 每轮 3d8 光耀/黯蚀伤（牧师第一神技）',
+            desc: '圣灵或幽灵护卫环绕周身 15 尺（可指定豁免友军），敌方移速减半，且每当敌人首次进入光环或在光环内开始回合时，须过感知豁免受 3d8 光耀/黯蚀伤害（成功半伤）。',
+            higher: '每高1环，光环伤害+1d8。',
+            cls: ['cleric'], sub: ['cleric:life', 'cleric:war', 'paladin:devotion'], party: [],
+            tags: ['牧师核心', '持续AoE', '光耀']
+        },
+        {
+            id: 'hunger-of-hadar', name: '饥渴之暗', en: 'Hunger of Hadar', lv: 3, school: '咒法',
+            time: '1动作', range: '150尺', dur: '1分钟', conc: true, ritual: false, save: '无/敏捷',
+            short: '半径20尺黑洞：致盲+困难地形+每轮2d6冰+2d6酸',
+            desc: '撕开虚空创造半径 20 尺的冰冷深渊球体（内部重度遮蔽且绝对寂静）。在其中开始回合的生物无豁免受 2d6 冷冻伤；结束回合时敏捷豁免失败再受 2d6 强酸伤。',
+            higher: '',
+            cls: ['warlock'], sub: ['warlock:goo', 'warlock:fiend'], party: [],
+            tags: ['邪术师招牌', '地形压制', '致盲']
+        },
+        {
+            id: 'hypnotic-pattern', name: '催眠图纹', en: 'Hypnotic Pattern', lv: 3, school: '幻术',
+            time: '1动作', range: '120尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '30尺立方大群控：魅惑失能发呆直到受伤或被摇醒',
+            desc: '在 30 尺立方内编织绚丽幻光（无后续每轮自动豁免！）。所有看到它的生物感知豁免失败即被魅惑、陷入失能且速度降为 0；只有受到伤害或被另一名生物耗动作摇醒才会解除。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment', 'warlock:archfey'], party: ['miel'],
+            tags: ['最强群控', '发呆', '幻术']
+        },
+        {
+            id: 'fear', name: '恐惧术', en: 'Fear', lv: 3, school: '幻术',
+            time: '1动作', range: '自身(30尺锥形)', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '30尺锥形恐慌：丢下手中武器并每轮被迫疾走逃跑',
+            desc: '投射恐怖幻象覆盖 30 尺锥形，感知豁免失败的生物陷入恐慌并立即丢下手中握持物品，每回合只能疾走逃离你，直到脱离你视线尽头才有机会再做豁免。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment'], party: [],
+            tags: ['群控', '缴械', '恐慌']
+        },
+        {
+            id: 'fly', name: '飞行术', en: 'Fly', lv: 3, school: '变化',
+            time: '1动作', range: '触及', dur: '10分钟', conc: true, ritual: false, save: '无',
+            short: '赋予目标 60 尺飞行速度（10分钟）',
+            desc: '触碰一名自愿生物，赋予其 60 尺飞行速度持续 10 分钟。注意若法术提前终止且目标仍在半空，将会开始坠落。',
+            higher: '每高1环，可多指定1名飞行目标。',
+            cls: ['sorcerer', 'warlock', 'wizard'], sub: ['sorcerer:storm'], party: ['miel'],
+            tags: ['飞行', '高机动', '探索']
+        },
+        {
+            id: 'mass-healing-word', name: '集体治愈真言', en: 'Mass Healing Word', lv: 3, school: '塑能',
+            time: '1附赠动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '附赠动作一次拉起至多6名队友（1d4+属性）',
+            desc: '高呼圣言，60 尺内至多 6 名可见生物立刻恢复 1d4 + 施法属性调整值生命值，极其适合在团灭边缘同时拉起多名倒地队友。',
+            higher: '每高1环，治疗量+1d4。',
+            cls: ['cleric'], sub: ['cleric:life'], party: [],
+            tags: ['群奶', '附赠动作', '急救']
+        },
+        {
+            id: 'revivify', name: '回生术', en: 'Revivify', lv: 3, school: '死灵',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '复活死亡不超过1分钟的队友（恢复1HP，耗300gp钻石）',
+            desc: '触碰死亡不超过 1 分钟（10轮）的生物，耗费价值至少 300gp 的钻石将其拉回生命并带 1 点 HP（无法补回断肢或挽救老死）。',
+            higher: '',
+            cls: ['cleric', 'paladin'], sub: ['cleric:life', 'druid:stars'], party: [],
+            tags: ['战地复活', '救命']
+        },
+        {
+            id: 'protection-from-energy', name: '防护能量伤害', en: 'Protection from Energy', lv: 3, school: '防护',
+            time: '1动作', range: '触及', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '赋予目标指定元素（酸/冷/火/电/雷）抗性1小时',
+            desc: '触碰一名自愿生物，使其在 1 小时内对你自选的一种伤害类型（强酸、冷冻、火焰、闪电或雷鸣）具有伤害抗性（伤害减半）。',
+            higher: '',
+            cls: ['cleric', 'druid', 'ranger', 'sorcerer', 'wizard'], sub: ['wizard:abjuration', 'paladin:ancients'], party: ['miel', 'hornet'],
+            tags: ['抗性', '防护', '减伤']
+        },
+        {
+            id: 'remove-curse', name: '移除诅咒', en: 'Remove Curse', lv: 3, school: '防护',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '解除生物身上的所有诅咒或断开被诅咒物品同调',
+            desc: '触碰生物或物件，终结目标身上全部诅咒效果；若目标是一件被诅咒的魔法物品，则解除佩戴者与其同调以便取下。',
+            higher: '',
+            cls: ['cleric', 'paladin', 'warlock', 'wizard'], sub: ['wizard:abjuration'], party: ['miel'],
+            tags: ['解咒', '防护', '日常']
+        },
+        {
+            id: 'glyph-of-warding', name: '守卫刻文', en: 'Glyph of Warding', lv: 3, school: '防护',
+            time: '1小时', range: '触及', dur: '直到被触发或解除', conc: false, ritual: false, save: '敏捷半伤',
+            short: '设下触发式爆炸符文（5d8）或存储一个触发法术',
+            desc: '消耗 200gp 钻石粉刻画近乎隐形的魔法陷阱（移动超过10尺即失效），可设定触发条件（如特定词句/物种）引爆 20 尺 5d8 元素伤害，或自动释放一个预先存入的至多 3 环法术。',
+            higher: '每高1环，爆炸+1d8或可存储法术环位同步提升。',
+            cls: ['bard', 'cleric', 'wizard'], sub: ['wizard:abjuration'], party: [],
+            tags: ['陷阱', '防御阵地', '防护']
+        },
+        {
+            id: 'water-breathing', name: '水下呼吸', en: 'Water Breathing', lv: 3, school: '变化',
+            time: '1动作', range: '30尺', dur: '24小时', conc: false, ritual: true, save: '无',
+            short: '仪式为至多10名队友提供24小时水下自由呼吸',
+            desc: '赋予 30 尺内至多 10 名自愿生物在水下呼吸的能力，持续整整 24 小时，且保留在空气中正常呼吸的能力。',
+            higher: '',
+            cls: ['druid', 'ranger', 'sorcerer', 'wizard'], sub: ['druid:land'], party: ['hornet'],
+            tags: ['仪式', '水战', '探索']
+        },
+        {
+            id: 'plant-growth', name: '植物滋长', en: 'Plant Growth', lv: 3, school: '变化',
+            time: '1动作(或8小时)', range: '150尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '半径100尺超强减速：每走1尺须花4尺移动力（无专注）',
+            desc: '1动作施法使半径 100 尺内植物疯狂繁茂，穿过该区域每移动 1 尺需要消耗 4 尺移动力（无专注！可留出安全豁免小区）；若花费 8 小时施法可使半英里农田来年丰收翻倍。',
+            higher: '',
+            cls: ['bard', 'druid', 'ranger'], sub: ['paladin:ancients'], party: ['hornet'],
+            tags: ['超强减速', '无专注', '自然']
+        },
+        {
+            id: 'blink', name: '闪烁术', en: 'Blink', lv: 3, school: '变化',
+            time: '1动作', range: '自身', dur: '1分钟', conc: false, ritual: false, save: '无',
+            short: '无需专注：回合末掷d20>=11遁入以太位面规避攻击',
+            desc: '无需专注！持续 1 分钟内，每当你回合结束时掷 d20，若为 11 或更高，你立即消失并遁入以太位面直到你下回合开始，期间几乎免疫物质位面所有攻击与法术。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['warlock:archfey', 'warlock:hexblade'], party: [],
+            tags: ['保命', '无专注', '随机无敌']
+        },
+        {
+            id: 'phantom-steed', name: '魅影驹', en: 'Phantom Steed', lv: 3, school: '幻术',
+            time: '1分钟', range: '30尺', dur: '1小时', conc: false, ritual: true, save: '无',
+            short: '仪式召唤移速100尺的幻象骏马（高速跑图）',
+            desc: '以仪式召唤一匹半实体的骏马（速度 100 尺，疾走每小时可赶路 13 英里），被伤害击中后会在 1 分钟后缓缓消散以便骑手安全下马。',
+            higher: '',
+            cls: ['wizard'], sub: [], party: [],
+            tags: ['仪式', '坐骑', '赶路']
+        },
+
+        {
+            id: 'lightning-arrow', name: '闪电箭', en: 'Lightning Arrow', lv: 3, school: '变化',
+            time: '1附赠动作', range: '自身', dur: '1分钟', conc: true, ritual: false, save: '敏捷半伤',
+            short: '附赠化箭为雷霆：命中 4d8 闪电 + 周围10尺溅射 2d8',
+            desc: '以附赠动作将下次远程武器攻击转化为闪电箭矢，命中（或失手）改为造成 4d8 闪电伤害（失手半伤），并向目标周围 10 尺内其他生物炸开 2d8 闪电溅射（敏捷半伤）。',
+            higher: '每高1环，主伤与溅射伤害各+1d8。',
+            cls: ['ranger'], sub: ['ranger:hunter', 'ranger:fey'], party: ['hornet'],
+            tags: ['游侠爆发', '闪电', '附赠动作', '自然']
+        },
+        {
+            id: 'conjure-animals', name: '召唤动物', en: 'Conjure Animals', lv: 3, school: '咒法',
+            time: '1动作', range: '60尺', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '召唤精类所化野兽群（如2只恐狼或8只狼）协同突袭围剿',
+            desc: '从林野召唤受精类灵体具现的野兽助战（1只CR<=2、2只CR<=1、4只CR<=1/2或8只CR<=1/4），独立行动并听从你的口头指令，极具控场与拉扯价值。',
+            higher: '5环召唤数量翻倍；7环三倍；9环四倍。',
+            cls: ['druid', 'ranger'], sub: ['ranger:fey', 'druid:land'], party: ['hornet'],
+            tags: ['召唤', '自然', '游侠核心']
+        },
+
+        // ================= 4环法术 (16) =================
+        {
+            id: 'dimension-door', name: '任意门', en: 'Dimension Door', lv: 4, school: '咒法',
+            time: '1动作', range: '500尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '500尺远距精确传送（无视视线，可带1名队友）',
+            desc: '从当前位置瞬间传送至 500 尺内任意处（可凭距离方向盲传穿墙），还能携带一名同等或更小体型的自愿生物（也可在被吞入巨兽腹中时逃出生天）。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['ranger:fey', 'cleric:trickery', 'paladin:vengeance', 'wizard:conjuration'], party: ['miel', 'hornet'],
+            tags: ['长距传送', '救人', '穿墙', '高环']
+        },
+        {
+            id: 'greater-invisibility', name: '高等隐身术', en: 'Greater Invisibility', lv: 4, school: '幻术',
+            time: '1动作', range: '触及', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '攻击或施法依然保持隐身！（输出核心Buff）',
+            desc: '触碰一名生物使其隐形 1 分钟，期间即便目标持续发动攻击、偷袭或施放法术也不会解除隐形状态，所有攻击具优势且敌方极难锁定。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: ['warlock:archfey', 'ranger:gloom', 'wizard:enchantment'], party: ['miel'],
+            tags: ['全程隐形', '攻击优势', '高环']
+        },
+        {
+            id: 'freedom-of-movement', name: '行动自如', en: 'Freedom of Movement', lv: 4, school: '防护',
+            time: '1动作', range: '触及', dur: '1小时', conc: false, ritual: false, save: '无',
+            short: '1小时无专注：免疫麻痹/束缚/减速与困难地形，水下战斗无惩罚',
+            desc: '触碰一名自愿生物，1 小时内（无专注）：无视困难地形减速、魔法无法降其速度或使其麻痹/束缚、5尺移动即可挣脱擒抱，水下攻击移动无任何减值。',
+            higher: '',
+            cls: ['bard', 'cleric', 'druid', 'ranger'], sub: ['wizard:abjuration'], party: ['hornet'],
+            tags: ['免控', '无专注', '高环', '防护']
+        },
+        {
+            id: 'death-ward', name: '防死结界', en: 'Death Ward', lv: 4, school: '防护',
+            time: '1动作', range: '触及', dur: '8小时', conc: false, ritual: false, save: '无',
+            short: '8小时无专注免死金牌：降至0HP时强制留1HP，并抵挡1次即死',
+            desc: '持续 8 小时（无专注）的保命结界：当受术者首次被伤害打至 0 HP 时，改为保留 1 点 HP；若遭遇即死效应且未先造成伤害，直接取消该即死效应。',
+            higher: '',
+            cls: ['cleric', 'paladin'], sub: ['cleric:life'], party: [],
+            tags: ['免死', '无专注', '保命']
+        },
+        {
+            id: 'evards-black-tentacles', name: '艾伐黑触手', en: "Evard's Black Tentacles", lv: 4, school: '咒法',
+            time: '1动作', range: '90尺', dur: '1分钟', conc: true, ritual: false, save: '敏捷豁免',
+            short: '20尺方形触手海：进入即受3d6钝击并被束缚',
+            desc: '20 尺方形地面扭动出漆黑触手化为困难地形，生物首次进入或在其内结束回合须过敏捷豁免，失败受 3d6 钝击伤害并被束缚（此后每回合初再受 3d6 钝击直到动作挣脱）。',
+            higher: '',
+            cls: ['wizard'], sub: ['warlock:goo', 'wizard:conjuration'], party: ['miel'],
+            tags: ['强控场', '束缚', '持续伤害', '高环']
+        },
+        {
+            id: 'confusion', name: '迷茫术', en: 'Confusion', lv: 4, school: '惑控',
+            time: '1动作', range: '90尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '半径10尺群体精神混乱，随机胡乱移动、发呆或砍身边人',
+            desc: '半径 10 尺球体内生物感知豁免失败即陷入混乱：每回合开始掷 d10 决定其行为（80%概率乱走/发呆/攻击最近生物），不受魅惑免疫影响。',
+            higher: '每高1环，球体半径+5尺。',
+            cls: ['bard', 'druid', 'sorcerer', 'wizard'], sub: ['cleric:trickery', 'wizard:enchantment'], party: [],
+            tags: ['群控', '无视魅惑免疫']
+        },
+        {
+            id: 'otilukes-resilient-sphere', name: '弹力法球', en: "Otiluke's Resilient Sphere", lv: 4, school: '塑能',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: true, ritual: false, save: '敏捷豁免',
+            short: '绝对防御力场球：困住敌人或保护垂危队友隔绝内外',
+            desc: '闪光力场球包裹大型及以下生物（非自愿者敏捷豁免）：球体内外完全隔绝物理攻击、伤害与法术效果，球体无法被常规手段破坏（唯解离术可破），内部生物可用动作滚球移动半速。',
+            higher: '',
+            cls: ['wizard'], sub: ['wizard:abjuration', 'wizard:evocation'], party: ['miel'],
+            tags: ['绝对隔离', '保人', '关强敌', '高环']
+        },
+        {
+            id: 'fire-shield', name: '火焰护盾', en: 'Fire Shield', lv: 4, school: '塑能',
+            time: '1动作', range: '自身', dur: '10分钟', conc: false, ritual: false, save: '无',
+            short: '无专注：获火焰或冷冻抗性 + 5尺内近战打你反伤 2d8',
+            desc: '选定「暖盾」（获冷冻抗性，反伤火焰）或「寒盾」（获火焰抗性，反伤冷冻）。无需专注持续 10 分钟，任何 5 尺内近战命中你的攻击者均承受 2d8 对应反伤。',
+            higher: '',
+            cls: ['wizard'], sub: ['sorcerer:draconic', 'cleric:light', 'warlock:fiend'], party: ['miel'],
+            tags: ['抗性', '反伤', '无专注']
+        },
+        {
+            id: 'polymorph', name: '变形术', en: 'Polymorph', lv: 4, school: '变化',
+            time: '1动作', range: '60尺', dur: '1小时', conc: true, ritual: false, save: '感知豁免',
+            short: '将队友变身巨猿/暴龙满血作战，或把Boss变羊/海龟控死',
+            desc: '将一名生物变形为不超过其等级/CR的野兽形态（精神属性不变，物理属性与HP替换为新野兽）：既可把残血队友变成满血大猩猩/霸王龙，也可将强敌变成小羊（感知豁免）搬走或集火打破。',
+            higher: '',
+            cls: ['bard', 'druid', 'sorcerer', 'wizard'], sub: ['cleric:trickery', 'druid:moon'], party: ['miel'],
+            tags: ['神技', '变身满血', '单控', '高环']
+        },
+        {
+            id: 'banishment', name: '放逐术', en: 'Banishment', lv: 4, school: '防护',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: true, ritual: false, save: '魅力豁免',
+            short: '魅力豁免失败直接移出战场；非本地位面生物维持1分钟永久驱逐',
+            desc: '企图将一名可见生物送往另一位面。魅力豁免失败即被放逐：若为本地位面生物则被送入无害半位面失能直到法术结束；若为异界来客（如魔鬼/恶魔/元素）且你维持专注满 1 分钟，则彻底被逐回原位面不再返回。',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['cleric', 'paladin', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:abjuration', 'paladin:vengeance'], party: ['miel'],
+            tags: ['单点除名', '驱魔', '魅力豁免', '高环']
+        },
+        {
+            id: 'ice-storm', name: '冰风暴', en: 'Ice Storm', lv: 4, school: '塑能',
+            time: '1动作', range: '300尺', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '半径20尺 2d8钝击 + 4d6冷冻 + 留下一轮困难地形',
+            desc: '坚硬冰雹狂砸半径 20 尺、高 40 尺圆柱体，区域内生物敏捷豁免失败受 2d8 钝击与 4d6 冷冻伤害（成功减半），且地面铺满碎冰成为困难地形直到你下回合结束。',
+            higher: '每高1环，钝击伤害+1d8。',
+            cls: ['druid', 'sorcerer', 'wizard'], sub: ['cleric:tempest', 'druid:land', 'wizard:evocation'], party: [],
+            tags: ['AoE', '冷冻', '减速地形']
+        },
+        {
+            id: 'wall-of-fire', name: '火墙术', en: 'Wall of Fire', lv: 4, school: '塑能',
+            time: '1动作', range: '120尺', dur: '1分钟', conc: true, ritual: false, save: '敏捷半伤',
+            short: '60尺长或20尺环形火墙：阻挡视线并灼烧穿过及单侧10尺 5d8 火焰',
+            desc: '升起不透明烈焰之墙（长60尺高20尺，或半径20尺圆环）。火墙生成及每回合结束对选定单侧 10 尺内及穿过火墙的生物造成 5d8 火焰伤害（敏捷半伤）。',
+            higher: '每高1环，火焰伤害+1d8。',
+            cls: ['druid', 'sorcerer', 'wizard'], sub: ['cleric:light', 'warlock:fiend', 'wizard:evocation'], party: [],
+            tags: ['分隔战场', '持续AoE', '火焰']
+        },
+        {
+            id: 'blight', name: '枯萎术', en: 'Blight', lv: 4, school: '死灵',
+            time: '1动作', range: '30尺', dur: '立即', conc: false, ritual: false, save: '体质半伤',
+            short: '抽取生机 8d8 单体黯蚀伤害（植物豁免劣势且满伤）',
+            desc: '抽干可见生物体液与活力，体质豁免失败受 8d8 黯蚀伤害（成功半伤；不死与构装体无效）。植物生物豁免具劣势且直接承受最大伤害。',
+            higher: '每高1环，黯蚀伤害+1d8。',
+            cls: ['druid', 'sorcerer', 'warlock', 'wizard'], sub: ['druid:land', 'wizard:necromancy'], party: [],
+            tags: ['单体高伤', '黯蚀', '克植物']
+        },
+        {
+            id: 'stoneskin', name: '石肤术', en: 'Stoneskin', lv: 4, school: '防护',
+            time: '1动作', range: '触及', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '使目标皮肤如石，获得对非魔法钝击/穿刺/挥砍伤害的抗性',
+            desc: '耗费 100gp 钻石粉使受术者皮肤化为岩石质感 1 小时，获得对非魔法攻击造成的钝击、穿刺与挥砍伤害的抗性。',
+            higher: '',
+            cls: ['druid', 'ranger', 'sorcerer', 'wizard'], sub: ['wizard:abjuration', 'cleric:war', 'paladin:ancients'], party: ['miel', 'hornet'],
+            tags: ['物理抗性', '防护', '前排']
+        },
+        {
+            id: 'dominate-beast', name: '支配野兽', en: 'Dominate Beast', lv: 4, school: '惑控',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '心灵操控一名野兽为我方而战',
+            desc: '迫使射程内野兽过感知豁免（若正在与你方交战则目标具优势），失败即被魅惑并与你建立心灵连接，可下达一般指令或消耗动作彻底遥控（妖精漫游者特色拓展）。',
+            higher: '5环10分钟；6环1小时；7环及以上8小时。',
+            cls: ['druid', 'sorcerer'], sub: ['ranger:fey'], party: ['hornet'],
+            tags: ['支配', '野兽', '妖精漫游者']
+        },
+        {
+            id: 'banishing-smite', name: '放逐斩', en: 'Banishing Smite', lv: 5, school: '防护',
+            time: '1附赠动作', range: '自身', dur: '1分钟', conc: true, ritual: false, save: '无(残血直接放逐)',
+            short: '5环圣武士终结技：武器命中 +5d10 力场，若残血<=50HP直接放逐！',
+            desc: '附赠充能武器，下一次武器命中额外造成猛烈的 5d10 点力场伤害；如果该次攻击把目标打到剩余生命值不超过 50 点，目标直接无豁免被放逐出战场！',
+            higher: '',
+            cls: ['paladin'], sub: ['warlock:hexblade'], party: [],
+            tags: ['圣武士终结技', '力场', '斩杀放逐', '高环']
+        },
+
+        {
+            id: 'guardian-of-nature', name: '自然守卫', en: 'Guardian of Nature', lv: 4, school: '变化',
+            time: '1附赠动作', range: '自身', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '附赠化身原始兽/古树：近战或敏捷远程全攻击优势 + 额外1d6力场/减速',
+            desc: '以附赠动作化身两种自然形态之一：「原始野兽」移速+10尺、120尺黑暗视觉、力量攻击具优势且命中+1d6力场；「巍峨古树」10临时HP、体质豁免具优势、敏/感攻击具优势且周围15尺敌人沦为困难地形。',
+            higher: '',
+            cls: ['druid', 'ranger'], sub: ['ranger:fey', 'ranger:hunter'], party: ['hornet'],
+            tags: ['游侠高环', '附赠变身', '攻击优势', '高环自然']
+        },
+
+        // ================= 5环法术 (13) =================
+        {
+            id: 'hold-monster', name: '怪物定身术', en: 'Hold Monster', lv: 5, school: '惑控',
+            time: '1动作', range: '90尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '无视种族（含巨龙/恶魔/巨人）强行麻痹，近战必暴击！',
+            desc: '选定几乎任意生物（仅不死生物无效），感知豁免失败即陷入麻痹状态，无法移动行动，自动失败力敏豁免且 5 尺内近战命中必定暴击！',
+            higher: '每高1环，可多指定1名目标。',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['paladin:vengeance', 'cleric:war', 'wizard:enchantment'], party: ['miel'],
+            tags: ['Boss杀手', '麻痹', '必暴击', '高环']
+        },
+        {
+            id: 'wall-of-force', name: '力场墙', en: 'Wall of Force', lv: 5, school: '塑能',
+            time: '1动作', range: '120尺', dur: '10分钟', conc: true, ritual: false, save: '无豁免',
+            short: '完全无敌透明力场墙/穹顶，无豁免分割战场（唯解离术/传送可破）',
+            desc: '构造完全不可摧毁的隐形力场壁障（穹顶、球体或10面 10×10 尺平面）：无任何豁免、免疫一切伤害且连「解除魔法」都无法破除，只有传送类法术或「解离术」能穿过或摧毁。',
+            higher: '',
+            cls: ['wizard'], sub: ['wizard:evocation', 'wizard:abjuration'], party: ['miel'],
+            tags: ['无豁免', '战场分割', '法师天花板', '高环']
+        },
+        {
+            id: 'dominate-person', name: '支配人类', en: 'Dominate Person', lv: 5, school: '惑控',
+            time: '1动作', range: '60尺', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '精神控制一名类人生物完全听命于你',
+            desc: '类人生物感知豁免失败（交战中具优势）即被魅惑并与你建立心灵链路，每回合按你指示屠杀原本的同伴或交出情报；受伤害时可再过豁免。',
+            higher: '6环10分钟；7环1小时；8环及以上8小时。',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: ['cleric:trickery', 'warlock:archfey', 'wizard:enchantment'], party: [],
+            tags: ['支配', '控敌', '高环']
+        },
+        {
+            id: 'scrying', name: '探知术', en: 'Scrying', lv: 5, school: '预言',
+            time: '10分钟', range: '自身(同位面)', dur: '10分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '隔空通过水晶球/水盆远距离窥视目标位置与言行',
+            desc: '耗费价值1000gp水晶球或银盆，无视距离窥视同一位面内的指定生物（依熟悉度与遗物调整目标豁免难度），获得其周边10尺的视听情报。',
+            higher: '',
+            cls: ['bard', 'cleric', 'druid', 'warlock', 'wizard'], sub: ['cleric:light', 'wizard:divination'], party: [],
+            tags: ['远程侦察', '情报', '剧情神技']
+        },
+        {
+            id: 'teleportation-circle', name: '传送法阵', en: 'Teleportation Circle', lv: 5, school: '咒法',
+            time: '1分钟', range: '10尺', dur: '1轮', conc: false, ritual: false, save: '无',
+            short: '画出魔法阵开启通往已知永久传送阵的门扉（1轮）',
+            desc: '耗费 50gp 宝石粉笔绘制直径 10 尺法阵，在接下来 1 轮内连接至同一位面另一座你熟知符号序列的永久传送法阵，穿过者瞬间抵达。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['战略传送', '跑图', '高环']
+        },
+        {
+            id: 'cone-of-cold', name: '寒冰锥', en: 'Cone of Cold', lv: 5, school: '塑能',
+            time: '1动作', range: '自身(60尺锥形)', dur: '立即', conc: false, ritual: false, save: '体质半伤',
+            short: '超大 60尺锥形 8d8 冷冻清场',
+            desc: '掌心爆发刺骨寒潮席卷 60 尺锥形范围，区域内生物体质豁免失败受 8d8 冷冻伤害（成功半伤）；被冻死的目标将化为冰雕。',
+            higher: '每高1环，冷冻伤害+1d8。',
+            cls: ['sorcerer', 'wizard'], sub: ['druid:land', 'wizard:evocation'], party: ['miel'],
+            tags: ['超大AoE', '冷冻', '爆发', '高环']
+        },
+        {
+            id: 'cloudkill', name: '死云术', en: 'Cloudkill', lv: 5, school: '咒法',
+            time: '1动作', range: '120尺', dur: '10分钟', conc: true, ritual: false, save: '体质半伤',
+            short: '半径20尺黄绿毒雾每轮自动前进10尺，造成 5d8 毒素伤',
+            desc: '制造半径 20 尺重度遮蔽毒云，进入或在此开始回合者须过体质豁免受 5d8 毒素伤害（成功半伤）；毒云每回合在你回合开始时自动远离你移动 10 尺并贴地蔓延。',
+            higher: '每高1环，毒素伤害+1d8。',
+            cls: ['sorcerer', 'wizard'], sub: ['druid:land', 'warlock:fiend', 'wizard:conjuration'], party: [],
+            tags: ['毒云', '推进', '持久AoE']
+        },
+        {
+            id: 'flame-strike', name: '焰击术', en: 'Flame Strike', lv: 5, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '半径10尺圣火柱：4d6火焰 + 4d6光耀伤害',
+            desc: '垂直降下神圣火柱（半径10尺、高40尺），生物敏捷豁免失败承受 4d6 火焰伤害与 4d6 光耀伤害（成功减半），兼顾双属性穿透。',
+            higher: '每高1环，可自选火焰或光耀之一额外+1d6。',
+            cls: ['cleric'], sub: ['cleric:light', 'cleric:war', 'warlock:fiend'], party: [],
+            tags: ['光耀', '火焰', '牧师爆发']
+        },
+        {
+            id: 'mass-cure-wounds', name: '群体疗伤术', en: 'Mass Cure Wounds', lv: 5, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '半径30尺内至多6名队友各恢复 3d8 + 施法属性 生命值',
+            desc: '治愈能量从指定点扩散 30 尺，其中至多 6 名自选生物每人恢复 3d8 + 施法属性调整值生命值。',
+            higher: '每高1环，治疗量+1d8。',
+            cls: ['bard', 'cleric', 'druid'], sub: ['cleric:life'], party: [],
+            tags: ['大群奶', '续航']
+        },
+        {
+            id: 'greater-restoration', name: '高等复原术', en: 'Greater Restoration', lv: 5, school: '防护',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '移除石化、魅惑、降属性、减血上限、力竭与诅咒',
+            desc: '耗费 100gp 钻石粉终结目标身上的严重负面状态之一：降1级力竭、魅惑或石化、诅咒、任意属性降值或生命值上限削减效果。',
+            higher: '',
+            cls: ['bard', 'cleric', 'druid'], sub: [], party: [],
+            tags: ['终极解控', '解石化', '解诅咒']
+        },
+        {
+            id: 'raise-dead', name: '复活死者', en: 'Raise Dead', lv: 5, school: '死灵',
+            time: '1小时', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '复活死亡10天内的生物（耗500gp钻石，带虚弱惩罚）',
+            desc: '耗费 500gp 钻石令死亡不超过 10 天的非不死生物复生（1 HP，并治愈毒素与非魔法疾病），但复活者承受-4检定虚弱惩罚（每日长休减1恢复）。',
+            higher: '',
+            cls: ['bard', 'cleric', 'paladin'], sub: ['cleric:life'], party: [],
+            tags: ['复活', '长距救援']
+        },
+        {
+            id: 'animate-objects', name: '活化物体', en: 'Animate Objects', lv: 5, school: '变化',
+            time: '1动作', range: '120尺', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '唤醒至多10个微小物件化作炮台，每轮附赠集体输出最高 10d4+40',
+            desc: '赋予至多 10 个非魔法物体生命并控制其作战（10枚银币/飞刀为最优解：各有20HP、AC18，每轮用一个附赠动作命令全体齐射，每枚+8命中 1d4+4 伤害）。',
+            higher: '每高1环，可多活化2个中型及以下物体。',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: [], party: ['miel'],
+            tags: ['动作经济之王', '召唤', '持续输出', '高环']
+        },
+        {
+            id: 'telekinesis', name: '心灵遥控', en: 'Telekinesis', lv: 5, school: '变化',
+            time: '1动作', range: '60尺', dur: '10分钟', conc: true, ritual: false, save: '施法属性对抗力量',
+            short: '用念力抓取1000磅重物或直接把敌人束缚在半空（无传防免疫）',
+            desc: '每回合可用动作以你的施法属性检定对抗目标的力量检定（无传奇抗性可用！），成功则束缚目标并在空中移动最多 30 尺，亦可强抢手持物或操控千磅重物。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['warlock:goo'], party: ['miel'],
+            tags: ['破传奇抗性', '念力控制', '探索']
+        },
+
+        {
+            id: 'steel-wind-strike', name: '钢风斩', en: 'Steel Wind Strike', lv: 5, school: '咒法',
+            time: '1动作', range: '30尺', dur: '立即', conc: false, ritual: false, save: '近战法术攻击',
+            short: '瞬闪斩击30尺内至多5名敌人各 6d10 力场伤害并瞬移落位',
+            desc: '挥舞武器刹那化影，对 30 尺内至多 5 名可见目标各自发起一次近战法术攻击，每次命中造成 6d10 点澎湃力场伤害，并最终现身于其中一名目标周围 5 尺处。',
+            higher: '',
+            cls: ['ranger', 'wizard'], sub: ['ranger:fey', 'ranger:hunter'], party: ['hornet', 'miel'],
+            tags: ['游侠终结技', '群斩', '力场', '高环自然']
+        },
+        {
+            id: 'swift-quiver', name: '迅捷箭袋', en: 'Swift Quiver', lv: 5, school: '变化',
+            time: '1附赠动作', range: '触及', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '附赠转化无限魔法箭矢，此后每回合附赠动作额外射出 2 箭',
+            desc: '触碰箭袋注入魔力（自动生成取之不尽的魔法弹药）：施法当轮起每回合均可用 1 个附赠动作额外发动两次远程武器攻击。',
+            higher: '',
+            cls: ['ranger'], sub: ['ranger:hunter'], party: ['hornet'],
+            tags: ['多段连射', '附赠动作', '高环自然']
+        },
+        {
+            id: 'mislead', name: '误导术', en: 'Mislead', lv: 5, school: '幻术',
+            time: '1动作', range: '自身', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '自身立即隐身，同时在原地留下可遥控动作发声的幻象替身',
+            desc: '在原地制造与你一模一样的幻象替身的同时自身立即隐身（攻击或施法现身），可用动作遥控幻象移动、交谈与共享视听，妖精漫游者 5 环拓展招牌欺诈技。',
+            higher: '',
+            cls: ['bard', 'wizard'], sub: ['ranger:fey', 'wizard:enchantment'], party: ['hornet'],
+            tags: ['妖精漫游者', '替身隐身', '高环自然']
+        },
+
+        // ================= 6环法术 (12) =================
+        {
+            id: 'globe-of-invulnerability', name: '法术无效结界', en: 'Globe of Invulnerability', lv: 6, school: '防护',
+            time: '1动作', range: '自身(10尺)', dur: '1分钟', conc: true, ritual: false, save: '无',
+            short: '10尺防法球体：彻底免疫一切 5 环及以下法术（即便升环施放！）',
+            desc: '周身展开半径 10 尺微光护罩（固定不动），外部施放的任何基础环位为 5 环或更低的法术（哪怕对方用高环位升环施放！）均无法穿透或影响结界内部，内部向外施法则畅通无阻。防护法师核心壁垒。',
+            higher: '每高1环，免疫环位上限+1。',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:abjuration'], party: ['miel'],
+            tags: ['防护学派王牌', '法术免疫', '高环']
+        },
+        {
+            id: 'true-seeing', name: '真知术', en: 'True Seeing', lv: 6, school: '预言',
+            time: '1动作', range: '触及', dur: '1小时', conc: false, ritual: false, save: '无',
+            short: '1小时无专注 120尺真实视觉：看破一切幻术/魔法黑暗/隐形/变形/密门',
+            desc: '赐予目标 120 尺真实视觉 1 小时（无需专注）：在常规与魔法黑暗中视物如昼、直接看穿隐形生物、识破幻术与变形生物的真实面貌，并看穿以太位面。',
+            higher: '',
+            cls: ['bard', 'cleric', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:divination'], party: ['miel'],
+            tags: ['无专注', '绝对视野', '反幻术', '高环']
+        },
+        {
+            id: 'heal', name: '医疗术', en: 'Heal', lv: 6, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '单体一口瞬间回满 70 点生命 + 清除目盲耳聋疾病',
+            desc: '涌出磅礴正能量，令射程内一名可见生物立刻恢复整整 70 点生命值，并同时终结其身上的目盲、耳聋与一切疾病。',
+            higher: '每高1环，治疗量+10点。',
+            cls: ['cleric', 'druid'], sub: ['cleric:life'], party: [],
+            tags: ['大抬血', '急救神技', '解状态']
+        },
+        {
+            id: 'disintegrate', name: '解离术', en: 'Disintegrate', lv: 6, school: '变化',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '敏捷豁免(全伤或0)',
+            short: '10d6+40 巨额力场伤害；归0即化灰，并一击粉碎力场墙',
+            desc: '射出纤细绿光：目标敏捷豁免失败承受 10d6+40 点巨大力场伤害（成功则0伤），HP 降至 0 的目标连同非魔法装备瞬间化为细灰；亦能直接击碎 10 尺立方非魔法物质或自动摧毁「力场墙」/「弹力法球」。',
+            higher: '每高1环，伤害+3d6。',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['单体炮台', '破力场墙', '化灰', '高环']
+        },
+        {
+            id: 'chain-lightning', name: '连锁闪电', en: 'Chain Lightning', lv: 6, school: '塑能',
+            time: '1动作', range: '150尺', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '主目标+30尺内3个跳射目标各受 10d8 闪电（精准不伤友军）',
+            desc: '射出一道电弧命中主目标后精准分裂跳向 30 尺内至多 3 名额外自选目标，每个目标敏捷豁免失败各受 10d8 闪电伤害（成功半伤）。',
+            higher: '每高1环，可多跳射1名额外目标。',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:evocation', 'sorcerer:storm'], party: ['miel'],
+            tags: ['精准AoE', '闪电', '不误伤', '高环']
+        },
+        {
+            id: 'sunbeam', name: '阳炎射线', en: 'Sunbeam', lv: 6, school: '塑能',
+            time: '1动作', range: '自身(60尺线)', dur: '1分钟', conc: true, ritual: false, save: '体质半伤+致盲',
+            short: '每轮动作扫射60尺 6d8 光耀 + 致盲（不死/泥怪劣势），周身自带日光',
+            desc: '手握太阳光球持续照亮周身（视同真实日光），施法时及此后每回合可用动作射出 60 尺长、5 尺宽强光束，体质豁免失败受 6d8 光耀伤害并致盲 1 轮（不死生物与泥怪豁免具劣势）。',
+            higher: '',
+            cls: ['druid', 'sorcerer', 'wizard'], sub: ['cleric:light'], party: [],
+            tags: ['日光', '反不死', '持续输出']
+        },
+        {
+            id: 'ottos-irresistible-dance', name: '奥图迷舞', en: "Otto's Irresistible Dance", lv: 6, school: '惑控',
+            time: '1动作', range: '30尺', dur: '1分钟', conc: true, ritual: false, save: '初段无豁免!',
+            short: '初段无豁免强制跳舞！全队打它优势，它攻敏劣势（强拆传奇抗性神技）',
+            desc: '初段完全没有豁免！直接强制目标在原地滑稽起舞（浪费整个移动力、敏捷豁免与攻击均劣势、所有人打它具优势），目标必须消耗自己的整个动作过感知豁免才能停下。',
+            higher: '',
+            cls: ['bard', 'wizard'], sub: ['wizard:enchantment'], party: ['miel'],
+            tags: ['无豁免起手', '废Boss动作', '高环']
+        },
+        {
+            id: 'mass-suggestion', name: '群体暗示术', en: 'Mass Suggestion', lv: 6, school: '惑控',
+            time: '1动作', range: '60尺', dur: '24小时', conc: false, ritual: false, save: '感知豁免',
+            short: '无专注影响至多12名敌人长达24小时执行合理指令',
+            desc: '不需要专注！用合理听起来无害的建议影响 60 尺内至多 12 名能听懂语言的生物长达 24 小时（如“这场架毫无意义，各自回家去吧”），可瞬间瓦解整支敌军士气。',
+            higher: '7环10天；8环30天；9环1年零1天。',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment'], party: [],
+            tags: ['非杀伤瓦解', '无专注', '长效群控']
+        },
+        {
+            id: 'heroes-feast', name: '英雄盛宴', en: "Heroes' Feast", lv: 6, school: '咒法',
+            time: '10分钟', range: '30尺', dur: '立即(增益24小时)', conc: false, ritual: false, save: '无',
+            short: '1000gp大餐全队24小时免疫毒与恐慌、上限HP+2d10、感豁优势',
+            desc: '耗费嵌宝石餐具（1000gp）召出供至多12人享用的魔法盛宴，饱餐1小时后全队获得持续 24 小时的神级增益：治愈一切毒与病、完全免疫毒素与恐慌、感知豁免具优势、生命值上限增加 2d10！',
+            higher: '',
+            cls: ['cleric', 'druid'], sub: ['cleric:life'], party: [],
+            tags: ['全队Buff', '免疫恐慌/毒', '24小时']
+        },
+        {
+            id: 'wind-walk', name: '风行术', en: 'Wind Walk', lv: 6, school: '变化',
+            time: '1分钟', range: '30尺', dur: '8小时', conc: false, ritual: false, save: '无',
+            short: '全队化身疾风迷雾，300尺飞行速度极速长途迁徙',
+            desc: '将你与至多 10 名自愿队友转化为云雾形态持续 8 小时：获得惊人的 300 尺飞行速度、非魔法物理伤害抗性并能穿过小缝隙（每小时飞约 30 英里），仅可执行疾走与恢复人形（变身需1分钟）。',
+            higher: '',
+            cls: ['druid'], sub: [], party: [],
+            tags: ['超远跑图', '团队飞行', '自然']
+        },
+        {
+            id: 'blade-barrier', name: '刃墙术', en: 'Blade Barrier', lv: 6, school: '塑能',
+            time: '1动作', range: '90尺', dur: '10分钟', conc: true, ritual: false, save: '敏捷半伤',
+            short: '百尺高速旋转刀刃之墙：提供3/4掩蔽并斩杀穿过者 6d10 力场穿刺',
+            desc: '竖起长100尺、高20尺或直径60尺环形的旋转魔法利刃墙，提供四分之三掩蔽及困难地形；任何生物首次进入或在其内开始回合均受 6d10 挥砍伤害（敏捷半伤）。',
+            higher: '',
+            cls: ['cleric'], sub: ['cleric:war'], party: [],
+            tags: ['地形封锁', '掩蔽', '持续伤']
+        },
+        {
+            id: 'eyebite', name: '摄心目光', en: 'Eyebite', lv: 6, school: '死灵',
+            time: '1动作', range: '自身(60尺)', dur: '1分钟', conc: true, ritual: false, save: '感知豁免',
+            short: '每轮用动作凝视敌人三选一：昏睡、恐慌或虚弱患病',
+            desc: '双眸漆黑如夜，持续 1 分钟内每回合可用动作凝视 60 尺内新目标（感知豁免）：使其立刻陷入昏迷（至多1分钟）、恐慌逃窜或陷入恶心虚弱（攻击与属性检定均劣势）。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:necromancy'], party: [],
+            tags: ['多轮单控', '昏睡/恐慌']
+        },
+
+        // ================= 7环法术 (8) =================
+        {
+            id: 'teleport', name: '传送术', en: 'Teleport', lv: 7, school: '咒法',
+            time: '1动作', range: '10尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '1动作带至多8名队友跨大洲瞬移至同位面任意熟悉地点',
+            desc: '瞬间将你与 10 尺内至多 8 名自愿生物传送至同一位面的任意目的地（依对目标地点的熟悉程度或持有信物决定 d100 精准度：永久传送阵或信物可 100% 无误差直达）。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'wizard'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['传奇跑图', '跨洲传送', '7环']
+        },
+        {
+            id: 'plane-shift', name: '异界传送', en: 'Plane Shift', lv: 7, school: '咒法',
+            time: '1动作', range: '触及', dur: '立即', conc: false, ritual: false, save: '无(敌对魅力)',
+            short: '跨越物质/星界/妖精/九狱等位面壁垒，或近战直接放逐强敌',
+            desc: '手持与目标位面调谐的 250gp 音叉，带至多 8 名手牵手自愿生物跨入另一存在位面；亦可改为对一名非自愿敌人进行近战法术攻击并令其过魅力豁免，失败则将其彻底放逐至异位面。',
+            higher: '',
+            cls: ['cleric', 'druid', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['位面旅行', '流放强敌', '7环']
+        },
+        {
+            id: 'forcecage', name: '力场监牢', en: 'Forcecage', lv: 7, school: '塑能',
+            time: '1动作', range: '100尺', dur: '1小时', conc: false, ritual: false, save: '无豁免(逃脱需魅力)',
+            short: '无豁免无专注硬锁敌人整整1小时！几乎无法物理或常规魔法逃脱',
+            desc: '耗费1500gp红宝石粉在指定区域创造不可摧毁的20尺隐形力场牢笼或10尺无孔密闭盒（1小时，无需专注且施法时无豁免！）。内部目标几乎被困死，只有传送/跨位面且通过施法者的魅力豁免才能逃离。',
+            higher: '',
+            cls: ['bard', 'warlock', 'wizard'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['规则级硬控', '无豁免', '无专注', '7环']
+        },
+        {
+            id: 'fire-storm', name: '火焰风暴', en: 'Fire Storm', lv: 7, school: '塑能',
+            time: '1动作', range: '150尺', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '自由拼出至多10个相连的10尺立方火海（7d10 火焰，可绕开友军）',
+            desc: '自由拼摆最多 10 块相邻的 10 尺立方体降下天火，轻松绕开己方前排，区域内生物敏捷豁免失败承受 7d10 火焰伤害（成功半伤）。',
+            higher: '',
+            cls: ['cleric', 'druid', 'sorcerer'], sub: [], party: [],
+            tags: ['自由塑形AoE', '火焰', '7环']
+        },
+        {
+            id: 'finger-of-death', name: '死亡一指', en: 'Finger of Death', lv: 7, school: '死灵',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '体质半伤',
+            short: '7d8+30 单体黯蚀痛击；若被直接杀死则永久化作听命丧尸',
+            desc: '指尖射出撕裂灵魂的负能量，目标体质豁免失败受 7d8+30 黯蚀伤害（成功减半）。被该法术直接杀死的类人生物会在你下回合初化作永久受你控制的丧尸。',
+            higher: '',
+            cls: ['sorcerer', 'warlock', 'wizard'], sub: ['wizard:necromancy'], party: [],
+            tags: ['死灵炮台', '收尸奴', '7环']
+        },
+        {
+            id: 'regenerate', name: '再生术', en: 'Regenerate', lv: 7, school: '变化',
+            time: '1分钟', range: '触及', dur: '1小时', conc: false, ritual: false, save: '无',
+            short: '无专注：立即回 4d8+15 HP，之后1小时每轮自动回 1 HP 并接回断肢',
+            desc: '触碰生物立即恢复 4d8+15 生命值，且在随后 1 小时内每回合开始自动恢复 1 点 HP（相当于不会因流血死在0HP）；断掉的肢体会在 2 分钟后重新长出。',
+            higher: '',
+            cls: ['bard', 'cleric', 'druid'], sub: [], party: [],
+            tags: ['断肢重生', '持久再生', '无专注', '7环']
+        },
+        {
+            id: 'resurrection', name: '复活术', en: 'Resurrection', lv: 7, school: '死灵',
+            time: '1小时', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '复活死亡百年内、非老死的生物并补全断肢（耗1000gp钻石）',
+            desc: '耗费至少 1000gp 钻石复活死亡不超过 100 年（且非老死）的生物，令其以满生命值回归、闭合全部创口并长回残缺肢体。',
+            higher: '',
+            cls: ['bard', 'cleric'], sub: [], party: [],
+            tags: ['高阶复活', '7环']
+        },
+        {
+            id: 'prismatic-spray', name: '虹光喷射', en: 'Prismatic Spray', lv: 7, school: '塑能',
+            time: '1动作', range: '自身(60尺锥形)', dur: '立即', conc: false, ritual: false, save: '敏捷/多种豁免',
+            short: '60尺七彩光束随机触发 10d6 各色伤害、石化或位面放逐',
+            desc: '扇形喷射八道炫目虹光覆盖 60 尺锥形，每名目标随机被 d8 决定的一至两道彩光击中：包含 10d6 火/酸/电/毒/冷、束缚转石化（体质）或致盲放逐异位面（感知）。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['七彩爆发', '石化/放逐', '7环']
+        },
+
+        // ================= 8环法术 (6) =================
+        {
+            id: 'mind-blank', name: '心智空白', en: 'Mind Blank', lv: 8, school: '防护',
+            time: '1动作', range: '触及', dur: '24小时', conc: false, ritual: false, save: '无',
+            short: '24小时无专注终极心防：免疫心灵伤、魅惑、探知读心甚至许愿术探测',
+            desc: '触碰一名自愿生物，使其在整整 24 小时内（无需专注）完全免疫心灵伤害、任何探测情绪或读心的效应、一切魅惑状态，连「许愿术」也无法窥视其心智或位置。',
+            higher: '',
+            cls: ['bard', 'wizard'], sub: ['wizard:abjuration'], party: ['miel'],
+            tags: ['终极心防', '24小时', '无专注', '8环']
+        },
+        {
+            id: 'antimagic-field', name: '反魔场', en: 'Antimagic Field', lv: 8, school: '防护',
+            time: '1动作', range: '自身(10尺)', dur: '1小时', conc: true, ritual: false, save: '无',
+            short: '周身10尺绝对禁魔：压制一切法术、魔法物品与召唤物（唯神器/神力除外）',
+            desc: '创造半径 10 尺的随身无魔领域：一切法术无法在其中施放或生效，魔法武器与道具暂时变回凡物，召唤生物瞬间消失，连力场墙都会被一碰就消隐的缝隙穿过。',
+            higher: '',
+            cls: ['cleric', 'wizard'], sub: ['wizard:abjuration'], party: ['miel'],
+            tags: ['绝对禁魔', '规则改写', '8环']
+        },
+        {
+            id: 'dominate-monster', name: '支配怪物', en: 'Dominate Monster', lv: 8, school: '惑控',
+            time: '1动作', range: '60尺', dur: '1小时', conc: true, ritual: false, save: '感知豁免',
+            short: '精神支配任意种族强大怪物（巨龙、恶魔等）听令作战1小时',
+            desc: '令几乎任意种族的可见生物过感知豁免（交战中目标具优势），失败即被魅惑并与你建立心灵纽带，持续 1 小时沦为你的傀儡战士。',
+            higher: '9环持续8小时。',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment'], party: [],
+            tags: ['终极支配', '控龙', '8环']
+        },
+        {
+            id: 'maze', name: '迷宫术', en: 'Maze', lv: 8, school: '咒法',
+            time: '1动作', range: '60尺', dur: '10分钟', conc: true, ritual: false, save: '无初段豁免(逃脱需DC20智力)',
+            short: '无豁免、绕过传奇抗性直接把任何强敌关进异界迷宫',
+            desc: '完全没有初始豁免（彻底无视传奇抗性！）直接将 60 尺内任意生物放逐进异界迷宫半位面；目标必须消耗整个动作通过极难的 DC 20 智力检定才能逃出（蛮力低智Boss噩梦）。',
+            higher: '',
+            cls: ['wizard'], sub: ['wizard:conjuration'], party: ['miel'],
+            tags: ['无豁免', '无视传奇抗性', '8环']
+        },
+        {
+            id: 'sunburst', name: '阳炎爆', en: 'Sunburst', lv: 8, school: '塑能',
+            time: '1动作', range: '150尺', dur: '立即', conc: false, ritual: false, save: '体质半伤+致盲',
+            short: '半径60尺巨大圣光核爆：12d6 光耀 + 致盲1分钟并驱散一切魔法黑暗',
+            desc: '半径 60 尺范围绽放耀眼日光（直接驱散一切产生黑暗的法术），区域内生物体质豁免失败受 12d6 光耀伤害并被致盲整整 1 分钟（不死生物与泥怪豁免具劣势）。',
+            higher: '',
+            cls: ['druid', 'sorcerer', 'wizard'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['超大核爆', '光耀', '驱散黑暗', '8环']
+        },
+        {
+            id: 'earthquake', name: '地震术', en: 'Earthquake', lv: 8, school: '塑能',
+            time: '1动作', range: '500尺', dur: '1分钟', conc: true, ritual: false, save: '敏捷(伏地/裂隙)',
+            short: '半径100尺地震天崩：夷平城堡塔楼、撕裂地缝与打断全屏专注',
+            desc: '引发半径 100 尺持续震颤（困难地形）：震倒生物、强制施法者过专注豁免、撕开 1d10×10 尺深渊裂隙吞噬敌军，并对沿途城墙建筑每轮造成 50 点摧毁伤害。',
+            higher: '',
+            cls: ['cleric', 'druid', 'sorcerer'], sub: [], party: [],
+            tags: ['攻城灭阵', '地形崩塌', '8环']
+        },
+
+        // ================= 9环法术 (8) =================
+        {
+            id: 'wish', name: '许愿术', en: 'Wish', lv: 9, school: '咒法',
+            time: '1动作', range: '自身', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '凡人最强法术：1动作无材料瞬间复制任意8环及以下法术或改写现实',
+            desc: '安全用法：1动作无视职业限制与昂贵材料瞬间复制世间任何 8 环及以下法术；冒险用法：直接口述改写现实（如全队回满、抹除伤害、制造25000gp非魔法物），但有 33% 概率从此永久失去施放许愿术的能力并承受虚弱反噬。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['warlock:goo'], party: ['miel'],
+            tags: ['九环天花板', '万金油', '改写现实', '9环']
+        },
+        {
+            id: 'meteor-swarm', name: '流星爆', en: 'Meteor Swarm', lv: 9, school: '塑能',
+            time: '1动作', range: '1英里', dur: '立即', conc: false, ritual: false, save: '敏捷半伤',
+            short: '1英里视距轰下4颗半径40尺陨石：20d6火焰 + 20d6钝击（合计40d6毁天灭地）',
+            desc: '在一英里内的四个可见点召唤炽热陨石坠落，每颗爆炸覆盖半径 40 尺球体并绕过拐角：区域内生物（多颗不叠加）敏捷豁免失败承受惊人的 20d6 火焰 + 20d6 钝击伤害（总计40d6！成功半伤）。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: ['wizard:evocation'], party: ['miel'],
+            tags: ['毁天灭地', '40d6', '超视距轰炸', '9环']
+        },
+        {
+            id: 'time-stop', name: '时间停止', en: 'Time Stop', lv: 9, school: '变化',
+            time: '1动作', range: '自身', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '冻结万物时间，独自连续执行 1d4+1 个完整回合',
+            desc: '为你以外的所有存在冻结时间流逝，你立刻连续获得 1d4+1 个独占回合自由移动、叠加防御 Buff 或布置力场/延时法术；一旦你的行动影响到除你或你携带物之外的生物即立刻终止时停。',
+            higher: '',
+            cls: ['sorcerer', 'wizard'], sub: [], party: ['miel'],
+            tags: ['时停', '连动铺场', '9环']
+        },
+        {
+            id: 'power-word-kill', name: '律令死亡', en: 'Power Word Kill', lv: 9, school: '惑控',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无豁免!',
+            short: '一字宣判：当前生命值不超过 100 点则无豁免直接即死！',
+            desc: '说出死亡律令指向 60 尺内可见生物：如果目标当前生命值不超过 100 点，则无任何豁免、无视大多数减伤直接死亡（连变形术都会来不及变回而当场毙命）；若超过 100 点则毫无效果。',
+            higher: '',
+            cls: ['bard', 'sorcerer', 'warlock', 'wizard'], sub: ['wizard:enchantment'], party: [],
+            tags: ['斩杀线100', '无豁免即死', '9环']
+        },
+        {
+            id: 'true-resurrection', name: '完全复生术', en: 'True Resurrection', lv: 9, school: '死灵',
+            time: '1小时', range: '触及', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '耗25000gp钻石复活死亡200年内生物，甚至凭名字重塑已毁尸身',
+            desc: '复活死亡不超过 200 年且非老死的生物（耗费25000gp钻石），回满全状态并消除所有诅咒与虚弱惩罚；即便尸体早已灰飞烟灭，只要念出真名便可在身旁原地重塑全新肉身。',
+            higher: '',
+            cls: ['cleric', 'druid'], sub: [], party: [],
+            tags: ['无尸复活', '终极治愈', '9环']
+        },
+        {
+            id: 'foresight', name: '预见术', en: 'Foresight', lv: 9, school: '预言',
+            time: '1分钟', range: '触及', dur: '8小时', conc: false, ritual: false, save: '无',
+            short: '8小时无专注预知未来：免疫突袭 + 全攻击/检定/豁免具优势 + 受击劣势',
+            desc: '触碰自愿生物赋予有限预知未来之力 8 小时（无需专注）：目标不会被突袭，在所有攻击检定、属性检定与豁免检定上均具优势，且一切针对它的攻击检定承受劣势。',
+            higher: '',
+            cls: ['bard', 'druid', 'warlock', 'wizard'], sub: ['wizard:divination'], party: ['miel'],
+            tags: ['全优势', '8小时无专注', '神级Buff', '9环']
+        },
+        {
+            id: 'true-polymorph', name: '完全变形术', en: 'True Polymorph', lv: 9, school: '变化',
+            time: '1动作', range: '30尺', dur: '1小时(专注满永久)', conc: true, ritual: false, save: '感知豁免',
+            short: '生物变古龙/魔鬼/物品，专注维持满1小时变为永久！',
+            desc: '将生物变成不超过其等级/CR的任意生物（如古铜龙、深狱炼魔），或把物件变成CR<=9生物、把生物变成物件。若成功维持专注完整 1 小时，变形效果将永久固化（直到被解除魔法）。',
+            higher: '',
+            cls: ['bard', 'warlock', 'wizard'], sub: [], party: [],
+            tags: ['变古龙', '永久变形', '9环']
+        },
+        {
+            id: 'mass-heal', name: '群体医疗术', en: 'Mass Heal', lv: 9, school: '塑能',
+            time: '1动作', range: '60尺', dur: '立即', conc: false, ritual: false, save: '无',
+            short: '700 点总治疗池任意分配给全团，兼清所有目盲耳聋疾病',
+            desc: '圣光倾泻而下，提供整整 700 点生命恢复池，由你自由分配给 60 尺内任意数量可见生物，并顺带治愈所有受疗者身上的疾病、目盲与耳聋状态。',
+            higher: '',
+            cls: ['cleric'], sub: ['cleric:life'], party: [],
+            tags: ['700血池', '终极群奶', '9环']
+        },
+    ];
+
+    // ── 本队等级与解锁环位计算（纯只读外部读取，零上下文占用） ──
+    function parseHornetTracks(cls, totalLv) {
+        const tot = Math.max(1, Math.round(Number(totalLv) || 11));
+        const s = String(cls || '');
+        const rm = s.match(/游侠\s*[（(]\s*(\d+)\s*[)）]/);
+        const fm = s.match(/战士\s*[（(]\s*(\d+)\s*[)）]/);
+        if (rm && fm) return { rangerLv: Number(rm[1]), fighterLv: Number(fm[1]) };
+        if (rm) {
+            const r = Number(rm[1]);
+            return { rangerLv: r, fighterLv: Math.max(0, tot - r) };
+        }
+        if (fm) {
+            const f = Number(fm[1]);
+            return { rangerLv: Math.max(0, tot - f), fighterLv: f };
+        }
+        const r = Math.min(7, tot);
+        return { rangerLv: r, fighterLv: Math.max(0, tot - r) };
+    }
+
+    function hornetMaxRing(rangerLv) {
+        const r = Math.max(1, Math.round(Number(rangerLv) || 7));
+        if (r >= 17) return 5;
+        if (r >= 13) return 4;
+        if (r >= 9) return 3;
+        if (r >= 5) return 2;
+        if (r >= 2) return 1;
+        return 0;
+    }
+
+    function mielMaxRing(mageLv) {
+        const m = Math.max(1, Math.round(Number(mageLv) || 11));
+        if (m >= 17) return 9;
+        if (m >= 15) return 8;
+        if (m >= 13) return 7;
+        if (m >= 11) return 6;
+        if (m >= 9) return 5;
+        if (m >= 7) return 4;
+        if (m >= 5) return 3;
+        if (m >= 3) return 2;
+        return 1;
+    }
+
+    // ── 状态管理 ──
+    const state = {
+        isOpen: false,
+        classId: 'party',
+        subId: '',
+        levelId: 'all',
+        query: '',
+        expandedId: '',
+        copiedId: '',
+        orbPos: null, // { side: 'left'|'right', topPct: number }
+        partyLevels: { rangerLv: 7, mageLv: 11 },
+        manualLevels: false,
+    };
+
+    const handles = {
+        timers: new Set(),
+        listeners: [],
+        toastTimer: null,
+        copyFlashTimer: null,
+        dragRAF: null,
+    };
+
+    function trackTimer(fn, delay) {
+        const id = hudWin.setTimeout(() => {
+            handles.timers.delete(id);
+            fn();
+        }, delay);
+        handles.timers.add(id);
+        return id;
+    }
+
+    function trackListener(target, type, fn, opts) {
+        if (!target || typeof target.addEventListener !== 'function') return;
+        target.addEventListener(type, fn, opts);
+        handles.listeners.push(() => {
+            try {
+                target.removeEventListener(type, fn, opts);
+            } catch (_) {}
+        });
+    }
+
+    function cleanup() {
+        for (const id of handles.timers) {
+            try { hudWin.clearTimeout(id); } catch (_) {}
+        }
+        handles.timers.clear();
+        if (handles.toastTimer) {
+            try { hudWin.clearTimeout(handles.toastTimer); } catch (_) {}
+            handles.toastTimer = null;
+        }
+        if (handles.copyFlashTimer) {
+            try { hudWin.clearTimeout(handles.copyFlashTimer); } catch (_) {}
+            handles.copyFlashTimer = null;
+        }
+        if (handles.dragRAF) {
+            try { hudWin.cancelAnimationFrame(handles.dragRAF); } catch (_) {}
+            handles.dragRAF = null;
+        }
+        while (handles.listeners.length > 0) {
+            const un = handles.listeners.pop();
+            try { un(); } catch (_) {}
+        }
+        try {
+            const oldRoot = hudDoc.getElementById(ROOT_ID);
+            if (oldRoot) oldRoot.remove();
+            const oldStyle = hudDoc.getElementById(STYLE_ID);
+            if (oldStyle) oldStyle.remove();
+            const oldToast = hudDoc.getElementById(TOAST_ID);
+            if (oldToast) oldToast.remove();
+        } catch (_) {}
+    }
+
+    // ── 工具函数 ──
+    function escHtml(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&#34;');
+    }
+
+    function clamp(v, lo, hi) {
+        return Math.min(hi, Math.max(lo, v));
+    }
+
+    function loadOrbPos() {
+        try {
+            const raw = hudWin.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && (parsed.side === 'left' || parsed.side === 'right') && typeof parsed.topPct === 'number') {
+                    return { side: parsed.side, topPct: clamp(parsed.topPct, 0.06, 0.88) };
+                }
+            }
+        } catch (_) {}
+        return { side: 'right', topPct: 0.62 };
+    }
+
+    function saveOrbPos(pos) {
+        try {
+            hudWin.localStorage.setItem(STORAGE_KEY, JSON.stringify(pos));
+        } catch (_) {}
+    }
+
+    function showToast(msg) {
+        let toast = hudDoc.getElementById(TOAST_ID);
+        if (!toast) {
+            toast = hudDoc.createElement('div');
+            toast.id = TOAST_ID;
+            hudDoc.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.classList.add('show');
+        if (handles.toastTimer) hudWin.clearTimeout(handles.toastTimer);
+        handles.toastTimer = trackTimer(() => {
+            const t = hudDoc.getElementById(TOAST_ID);
+            if (t) t.classList.remove('show');
+        }, 1600);
+    }
+
+    async function copyText(text) {
+        const str = String(text || '').trim();
+        if (!str) return false;
+        let ok = false;
+        try {
+            const nav = hudWin.navigator || navigator;
+            if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function' && hudWin.isSecureContext) {
+                await nav.clipboard.writeText(str);
+                ok = true;
+            }
+        } catch (_) {
+            ok = false;
+        }
+        if (!ok) {
+            try {
+                const ta = hudDoc.createElement('textarea');
+                ta.value = str;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px;opacity:0;pointer-events:none;';
+                hudDoc.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                if (typeof ta.setSelectionRange === 'function') {
+                    ta.setSelectionRange(0, str.length);
+                }
+                ok = Boolean(hudDoc.execCommand && hudDoc.execCommand('copy'));
+                ta.remove();
+            } catch (_) {
+                ok = false;
+            }
+        }
+        return ok;
+    }
+
+    function getAnmuTierInfo(spell) {
+        if (spell.lv === 0) return { label: '戏法', kind: 't0' };
+        const isNatureView = state.classId === 'ranger' || state.classId === 'druid' || state.subId === 'party:hornet';
+        const hasNatureClass = spell.cls.some(c => c === 'ranger' || c === 'druid') || spell.sub.some(s => s.startsWith('ranger:') || s.startsWith('druid:'));
+        if (spell.lv <= 3) {
+            if (isNatureView && hasNatureClass) return { label: '自然', kind: 't1n' };
+            return { label: '常规', kind: 't1' };
+        }
+        if (spell.lv <= 5 && isNatureView && hasNatureClass) {
+            return { label: '高自然', kind: 't2n' };
+        }
+        if (spell.lv <= 6) return { label: '高环', kind: 't2' };
+        return { label: '传奇', kind: 't3' };
+    }
+
+    function unwrapStat(raw) {
+        if (!raw) return null;
+        let obj = raw;
+        if (typeof obj === 'string') {
+            try { obj = JSON.parse(obj); } catch (_) { return null; }
+        }
+        if (obj && typeof obj === 'object' && obj.stat_data && typeof obj.stat_data === 'object') {
+            return obj.stat_data;
+        }
+        return (obj && typeof obj === 'object') ? obj : null;
+    }
+
+    async function refreshPartyLevels() {
+        if (state.manualLevels) return;
+        let stat = null;
+        const wins = [window, hudWin];
+        try { if (window.parent && !wins.includes(window.parent)) wins.push(window.parent); } catch (_) {}
+        for (const w of wins) {
+            try {
+                if (w && w.Mvu && typeof w.Mvu.getMvuData === 'function') {
+                    stat = unwrapStat(await w.Mvu.getMvuData({ type: 'message', message_id: 'latest' }));
+                    if (stat) break;
+                }
+            } catch (_) {}
+        }
+        if (!stat) {
+            for (const w of wins) {
+                try {
+                    if (w && typeof w.getVariables === 'function') {
+                        stat = unwrapStat(await w.getVariables({ type: 'message', message_id: 'latest' }));
+                        if (stat) break;
+                    }
+                } catch (_) {}
+            }
+        }
+        if (!stat) return;
+        const hero = stat['主角'] || {};
+        const mireille = (stat['同行伙伴'] && stat['同行伙伴']['米耶尔']) || {};
+        const heroLv = Math.max(1, Math.round(Number(hero['等级'] ?? 11) || 11));
+        const heroCls = String(hero['职业'] || '妖精漫游者游侠(7) / 战斗大师战士(4)');
+        const nextRangerLv = parseHornetTracks(heroCls, heroLv).rangerLv;
+        const nextMageLv = Math.max(1, Math.round(Number(mireille['等级'] ?? 11) || 11));
+        if (nextRangerLv !== state.partyLevels.rangerLv || nextMageLv !== state.partyLevels.mageLv) {
+            state.partyLevels = { rangerLv: nextRangerLv, mageLv: nextMageLv };
+            if (state.isOpen && state.classId === 'party') {
+                renderFilters();
+                renderList();
+            }
+        }
+    }
+
+    function getFilteredSpells() {
+        const q = state.query.trim().toLowerCase();
+        const lvFilter = state.levelId === 'all' ? null : Number(state.levelId);
+        const clsId = state.classId;
+        const subId = state.subId;
+        const hMax = hornetMaxRing(state.partyLevels.rangerLv);
+        const mMax = mielMaxRing(state.partyLevels.mageLv);
+
+        const list = [];
+        for (const sp of SPELLS) {
+            if (lvFilter !== null && sp.lv !== lvFilter) continue;
+
+            let matchesClass = false;
+            let isSubFeatured = false;
+
+            if (clsId === 'all') {
+                matchesClass = true;
+            } else if (clsId === 'party') {
+                const matchMiel = sp.party.includes('miel') && sp.lv <= mMax;
+                const matchHornet = sp.party.includes('hornet') && sp.lv <= hMax;
+                if (subId === 'party:miel') {
+                    matchesClass = matchMiel;
+                    isSubFeatured = matchesClass;
+                } else if (subId === 'party:hornet') {
+                    matchesClass = matchHornet;
+                    isSubFeatured = matchesClass;
+                } else {
+                    matchesClass = matchMiel || matchHornet;
+                    isSubFeatured = matchesClass;
+                }
+            } else {
+                const inBase = sp.cls.includes(clsId);
+                if (subId) {
+                    const inSub = sp.sub.includes(subId);
+                    matchesClass = inBase || inSub;
+                    isSubFeatured = inSub;
+                } else {
+                    const hasAnySubOfClass = sp.sub.some(s => s.startsWith(clsId + ':'));
+                    matchesClass = inBase || hasAnySubOfClass;
+                    isSubFeatured = !inBase && hasAnySubOfClass;
+                }
+            }
+
+            if (!matchesClass) continue;
+
+            if (q) {
+                const hay = (
+                    sp.name + ' ' + sp.en + ' ' + sp.school + ' ' +
+                    sp.short + ' ' + sp.desc + ' ' + sp.save + ' ' + sp.tags.join(' ')
+                ).toLowerCase();
+                if (!hay.includes(q)) continue;
+            }
+
+            list.push({ spell: sp, isSubFeatured });
+        }
+
+        // 排序：选定副职时专属置顶，其次按环位升序、再按原收录顺序
+        list.sort((a, b) => {
+            if (subId && clsId !== 'party') {
+                if (a.isSubFeatured !== b.isSubFeatured) return a.isSubFeatured ? -1 : 1;
+            }
+            if (a.spell.lv !== b.spell.lv) return a.spell.lv - b.spell.lv;
+            return 0;
+        });
+
+        return list;
+    }
+
+    // ── 样式注入 ──
+    function ensureStyle() {
+        const old = hudDoc.getElementById(STYLE_ID);
+        if (old) old.remove();
+        const style = hudDoc.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+            #${ROOT_ID} {
+                position: fixed;
+                inset: 0;
+                z-index: ${BASE_Z};
+                pointer-events: none;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+                height: 100dvh;
+                box-sizing: border-box;
+            }
+            #${ROOT_ID} *, #${ROOT_ID} *::before, #${ROOT_ID} *::after {
+                box-sizing: border-box;
+            }
+            #${ROOT_ID} .asb-orb {
+                pointer-events: auto;
+                position: fixed;
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                border: 1.5px solid #c9973e;
+                background: radial-gradient(circle at 32% 28%, #3a2b1a 0%, #1d150f 70%, #100c09 100%);
+                color: #f0d79c;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(240, 215, 156, 0.18) inset;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                opacity: 0.76;
+                touch-action: none;
+                user-select: none;
+                -webkit-user-select: none;
+                transition: opacity 0.2s, transform 0.16s, box-shadow 0.2s;
+                z-index: ${BASE_Z + 10};
+                padding: 0;
+            }
+            #${ROOT_ID} .asb-orb:hover,
+            #${ROOT_ID} .asb-orb.active,
+            #${ROOT_ID} .asb-orb.dragging {
+                opacity: 1;
+                box-shadow: 0 6px 22px rgba(201, 151, 62, 0.35), 0 0 0 1px rgba(240, 215, 156, 0.45) inset;
+            }
+            #${ROOT_ID} .asb-orb.snapping {
+                transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+            }
+            #${ROOT_ID} .asb-orb-badge {
+                position: absolute;
+                bottom: -3px;
+                right: -3px;
+                font-size: 9px;
+                line-height: 1;
+                font-weight: 700;
+                padding: 2px 4px;
+                border-radius: 6px;
+                background: #c9973e;
+                color: #161008;
+                border: 1px solid #161008;
+                pointer-events: none;
+            }
+            #${ROOT_ID} .asb-backdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(8, 6, 5, 0.68);
+                backdrop-filter: blur(2px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.18s ease;
+                z-index: ${BASE_Z + 20};
+            }
+            #${ROOT_ID}.open .asb-backdrop {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            #${ROOT_ID} .asb-modal-wrap {
+                position: fixed;
+                inset: 0;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 12px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+                pointer-events: none;
+                z-index: ${BASE_Z + 30};
+            }
+            #${ROOT_ID}.open .asb-modal-wrap {
+                display: flex;
+            }
+            #${ROOT_ID} .asb-panel {
+                pointer-events: auto;
+                width: min(580px, 95vw);
+                height: min(82dvh, 720px);
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                background: linear-gradient(180deg, #1d1713 0%, #120e0c 100%);
+                border: 1.5px solid #9f7c45;
+                border-radius: 14px;
+                box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82);
+                color: #f3ece0;
+                touch-action: manipulation;
+            }
+            @media (max-width: 640px) {
+                #${ROOT_ID} .asb-modal-wrap {
+                    align-items: flex-end;
+                    padding: 8px 6px 0;
+                }
+                #${ROOT_ID} .asb-panel {
+                    width: min(540px, calc(100vw - 12px));
+                    height: min(84dvh, 760px);
+                    border-bottom: none;
+                    border-radius: 14px 14px 0 0;
+                }
+            }
+            #${ROOT_ID} .asb-top {
+                flex-shrink: 0;
+                padding: 11px 12px 8px;
+                background: rgba(24, 19, 15, 0.96);
+                border-bottom: 1px solid rgba(159, 124, 69, 0.3);
+            }
+            #${ROOT_ID} .asb-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 8px;
+            }
+            #${ROOT_ID} .asb-title-wrap {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                min-width: 0;
+            }
+            #${ROOT_ID} .asb-title {
+                font-size: 15px;
+                font-weight: 700;
+                color: #e8d5a7;
+                letter-spacing: 0.3px;
+                white-space: nowrap;
+            }
+            #${ROOT_ID} .asb-count {
+                font-size: 11px;
+                color: #cbb891;
+                background: rgba(159, 124, 69, 0.16);
+                border: 1px solid rgba(159, 124, 69, 0.35);
+                border-radius: 10px;
+                padding: 1px 7px;
+                white-space: nowrap;
+            }
+            #${ROOT_ID} .asb-head-actions {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-shrink: 0;
+            }
+            #${ROOT_ID} .asb-reset-btn {
+                background: rgba(159, 124, 69, 0.14);
+                border: 1px solid rgba(159, 124, 69, 0.38);
+                color: #e5cb94;
+                border-radius: 6px;
+                height: 28px;
+                padding: 0 8px;
+                font-size: 11.5px;
+                cursor: pointer;
+            }
+            #${ROOT_ID} .asb-close-btn {
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(159, 124, 69, 0.38);
+                color: #d6c5a3;
+                border-radius: 6px;
+                width: 30px;
+                height: 28px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            #${ROOT_ID} .asb-search-wrap {
+                position: relative;
+                margin-bottom: 8px;
+            }
+            #${ROOT_ID} .asb-search-ico {
+                position: absolute;
+                left: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #9e8a68;
+                pointer-events: none;
+                display: flex;
+            }
+            #${ROOT_ID} .asb-search {
+                width: 100%;
+                height: 36px;
+                padding: 0 34px 0 32px;
+                border-radius: 8px;
+                border: 1px solid rgba(159, 124, 69, 0.38);
+                background: rgba(10, 8, 7, 0.8);
+                color: #f5ebd8;
+                font-size: 16px;
+                outline: none;
+            }
+            #${ROOT_ID} .asb-search::placeholder {
+                color: #7d6d56;
+                font-size: 13px;
+            }
+            #${ROOT_ID} .asb-search:focus {
+                border-color: #e2b866;
+            }
+            #${ROOT_ID} .asb-search-clear {
+                position: absolute;
+                right: 6px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                border: none;
+                background: rgba(159, 124, 69, 0.25);
+                color: #f3e4c3;
+                font-size: 13px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            #${ROOT_ID} .asb-strip {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                overflow-x: auto;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+                padding: 2px 0;
+            }
+            #${ROOT_ID} .asb-strip::-webkit-scrollbar {
+                display: none;
+            }
+            #${ROOT_ID} .asb-strip + .asb-strip {
+                margin-top: 5px;
+            }
+            #${ROOT_ID} .asb-chip {
+                flex-shrink: 0;
+                border: 1px solid rgba(159, 124, 69, 0.3);
+                background: rgba(34, 27, 21, 0.9);
+                color: #ccb996;
+                border-radius: 999px;
+                padding: 5px 10px;
+                font-size: 12px;
+                font-weight: 500;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: background 0.15s, border-color 0.15s, color 0.15s;
+            }
+            #${ROOT_ID} .asb-chip.active {
+                background: rgba(184, 139, 68, 0.26);
+                border-color: #e2b866;
+                color: #ffe8b5;
+                font-weight: 700;
+            }
+            #${ROOT_ID} .asb-chip.sub {
+                padding: 3px 9px;
+                font-size: 11px;
+                background: rgba(24, 20, 17, 0.92);
+                border-color: rgba(159, 124, 69, 0.24);
+                color: #a89677;
+            }
+            #${ROOT_ID} .asb-chip.sub.active {
+                background: rgba(74, 52, 24, 0.85);
+                border-color: #d8ac5a;
+                color: #f6dfad;
+            }
+            #${ROOT_ID} .asb-chip.lv {
+                padding: 3px 8px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+            #${ROOT_ID} .asb-list {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 8px 10px 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+            }
+            #${ROOT_ID} .asb-empty {
+                margin: 24px 12px;
+                padding: 18px 14px;
+                border: 1px dashed rgba(159, 124, 69, 0.3);
+                border-radius: 10px;
+                text-align: center;
+                color: #9e8d72;
+                font-size: 13px;
+                line-height: 1.6;
+            }
+            #${ROOT_ID} .asb-card {
+                background: rgba(31, 25, 20, 0.94);
+                border: 1px solid rgba(159, 124, 69, 0.28);
+                border-radius: 9px;
+                overflow: hidden;
+                flex-shrink: 0;
+                transition: border-color 0.15s;
+            }
+            #${ROOT_ID} .asb-card.expanded {
+                border-color: #d8ac5a;
+                background: rgba(37, 29, 22, 0.98);
+            }
+            #${ROOT_ID} .asb-card-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 9px;
+                cursor: pointer;
+                min-height: 54px;
+            }
+            #${ROOT_ID} .asb-lv-pill {
+                flex-shrink: 0;
+                width: 38px;
+                height: 36px;
+                border-radius: 7px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 700;
+                line-height: 1.15;
+                border: 1px solid transparent;
+            }
+            #${ROOT_ID} .asb-lv-pill.lv-0 { background: rgba(71, 85, 105, 0.35); border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1; }
+            #${ROOT_ID} .asb-lv-pill.lv-low { background: rgba(16, 110, 82, 0.32); border-color: rgba(52, 211, 153, 0.38); color: #86efac; }
+            #${ROOT_ID} .asb-lv-pill.lv-mid { background: rgba(30, 80, 140, 0.36); border-color: rgba(96, 165, 250, 0.42); color: #93c5fd; }
+            #${ROOT_ID} .asb-lv-pill.lv-high { background: rgba(146, 98, 22, 0.38); border-color: rgba(234, 179, 8, 0.48); color: #fde047; }
+            #${ROOT_ID} .asb-lv-pill.lv-leg { background: rgba(127, 29, 29, 0.45); border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+            #${ROOT_ID} .asb-lv-sub {
+                font-size: 9px;
+                font-weight: 600;
+                opacity: 0.85;
+            }
+            #${ROOT_ID} .asb-card-main {
+                flex: 1;
+                min-width: 0;
+            }
+            #${ROOT_ID} .asb-card-title-line {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-bottom: 2px;
+            }
+            #${ROOT_ID} .asb-sp-name {
+                font-size: 13.5px;
+                font-weight: 700;
+                color: #f6ebd4;
+            }
+            #${ROOT_ID} .asb-tag {
+                font-size: 10px;
+                line-height: 1.2;
+                padding: 1px 5px;
+                border-radius: 4px;
+                font-weight: 600;
+                flex-shrink: 0;
+            }
+            #${ROOT_ID} .asb-tag.conc { background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(192, 132, 252, 0.42); color: #e9d5ff; }
+            #${ROOT_ID} .asb-tag.rit { background: rgba(14, 165, 233, 0.18); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd; }
+            #${ROOT_ID} .asb-tag.act { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.4); color: #fde68a; }
+            #${ROOT_ID} .asb-tag.sub { background: rgba(201, 151, 62, 0.24); border: 1px solid rgba(226, 184, 102, 0.55); color: #f8dfa6; }
+            #${ROOT_ID} .asb-short {
+                font-size: 11.5px;
+                color: #aa987a;
+                line-height: 1.35;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            #${ROOT_ID} .asb-copy-btn {
+                flex-shrink: 0;
+                width: 34px;
+                height: 34px;
+                border-radius: 8px;
+                border: 1px solid rgba(159, 124, 69, 0.35);
+                background: rgba(18, 14, 11, 0.72);
+                color: #dfca9f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                padding: 0;
+                transition: background 0.15s, border-color 0.15s, color 0.15s;
+            }
+            #${ROOT_ID} .asb-copy-btn:active {
+                transform: scale(0.94);
+            }
+            #${ROOT_ID} .asb-copy-btn.copied {
+                background: rgba(34, 120, 74, 0.45);
+                border-color: #4ade80;
+                color: #bbf7d0;
+            }
+            #${ROOT_ID} .asb-chev {
+                flex-shrink: 0;
+                color: #8f7b5d;
+                font-size: 11px;
+                transition: transform 0.16s;
+                user-select: none;
+            }
+            #${ROOT_ID} .asb-card.expanded .asb-chev {
+                transform: rotate(180deg);
+                color: #e2b866;
+            }
+            #${ROOT_ID} .asb-detail {
+                border-top: 1px solid rgba(159, 124, 69, 0.24);
+                padding: 9px 10px 10px;
+                background: rgba(15, 11, 9, 0.55);
+                font-size: 12px;
+                line-height: 1.55;
+                color: #e2d6c0;
+            }
+            #${ROOT_ID} .asb-meta-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px 8px;
+                margin-bottom: 8px;
+                padding: 7px 8px;
+                background: rgba(28, 22, 17, 0.75);
+                border: 1px solid rgba(159, 124, 69, 0.2);
+                border-radius: 6px;
+                font-size: 11.5px;
+            }
+            #${ROOT_ID} .asb-meta-k {
+                color: #9e8a68;
+            }
+            #${ROOT_ID} .asb-meta-v {
+                color: #f0e3ca;
+                font-weight: 500;
+            }
+            #${ROOT_ID} .asb-desc {
+                margin: 0 0 7px;
+                color: #e6dac3;
+            }
+            #${ROOT_ID} .asb-higher {
+                margin: 0 0 8px;
+                padding: 6px 8px;
+                border-left: 2.5px solid #c9973e;
+                background: rgba(201, 151, 62, 0.1);
+                border-radius: 0 5px 5px 0;
+                font-size: 11.5px;
+                color: #ecd7aa;
+            }
+            #${ROOT_ID} .asb-detail-foot {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding-top: 6px;
+                border-top: 1px dashed rgba(159, 124, 69, 0.22);
+            }
+            #${ROOT_ID} .asb-en-cls {
+                font-size: 11px;
+                color: #9a886b;
+                min-width: 0;
+            }
+            #${ROOT_ID} .asb-copy-pill {
+                border: 1px solid #c9973e;
+                background: linear-gradient(180deg, rgba(184, 139, 68, 0.28) 0%, rgba(139, 100, 41, 0.28) 100%);
+                color: #f6e0b0;
+                border-radius: 6px;
+                padding: 4px 10px;
+                font-size: 11.5px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            #${ROOT_ID} .asb-copy-pill.copied {
+                border-color: #4ade80;
+                background: rgba(34, 120, 74, 0.45);
+                color: #bbf7d0;
+            }
+            #${ROOT_ID} .asb-footer {
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 7px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+                background: rgba(16, 12, 10, 0.96);
+                border-top: 1px solid rgba(159, 124, 69, 0.26);
+                font-size: 11px;
+                color: #968468;
+            }
+            #${ROOT_ID} .asb-foot-close {
+                background: linear-gradient(180deg, #b88b44 0%, #8b6429 100%);
+                color: #161008;
+                border: 1px solid #e4be74;
+                border-radius: 7px;
+                padding: 5px 14px;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+            #${TOAST_ID} {
+                position: fixed;
+                top: max(16px, env(safe-area-inset-top, 16px));
+                left: 50%;
+                transform: translateX(-50%) translateY(-10px);
+                z-index: ${BASE_Z + 500};
+                background: rgba(24, 19, 14, 0.96);
+                border: 1px solid #d8ac5a;
+                color: #f8e5ba;
+                padding: 7px 14px;
+                border-radius: 999px;
+                font-size: 12.5px;
+                font-weight: 600;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.16s, transform 0.16s;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            }
+            #${TOAST_ID}.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            @media (max-width: 390px) {
+                #${ROOT_ID} .asb-top { padding: 9px 9px 7px; }
+                #${ROOT_ID} .asb-list { padding: 7px 8px 10px; }
+                #${ROOT_ID} .asb-sp-name { font-size: 13px; }
+                #${ROOT_ID} .asb-meta-grid { grid-template-columns: 1fr; }
+            }
+        `;
+        hudDoc.head.appendChild(style);
+    }
+
+    // ── DOM 构建与渲染 ──
+    const SVG_BOOK = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/><path d="M9 11h5"/></svg>';
+    const SVG_SEARCH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+    const SVG_COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const SVG_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    let rootEl = null;
+    let orbEl = null;
+    let listEl = null;
+    let countEl = null;
+    let resetBtnEl = null;
+    let searchInputEl = null;
+    let searchClearEl = null;
+    let classStripEl = null;
+    let subStripEl = null;
+    let levelStripEl = null;
+
+    function applyOrbPosition(snapAnim) {
+        if (!orbEl) return;
+        const pos = state.orbPos || loadOrbPos();
+        state.orbPos = pos;
+        const vw = hudWin.innerWidth || hudDoc.documentElement.clientWidth || 375;
+        const vh = hudWin.innerHeight || hudDoc.documentElement.clientHeight || 667;
+        const orbW = orbEl.offsetWidth || 44;
+        const orbH = orbEl.offsetHeight || 44;
+        const margin = 8;
+        const left = pos.side === 'left' ? margin : Math.max(margin, vw - orbW - margin);
+        const top = clamp(Math.round(pos.topPct * vh), 48, Math.max(48, vh - orbH - 58));
+
+        if (snapAnim) orbEl.classList.add('snapping');
+        else orbEl.classList.remove('snapping');
+        orbEl.style.left = left + 'px';
+        orbEl.style.top = top + 'px';
+        orbEl.style.right = 'auto';
+        orbEl.style.bottom = 'auto';
+    }
+
+    function openPanel() {
+        if (!rootEl) return;
+        state.isOpen = true;
+        rootEl.classList.add('open');
+        if (orbEl) orbEl.classList.add('active');
+        renderFilters();
+        renderList();
+        refreshPartyLevels();
+    }
+
+    function closePanel() {
+        if (!rootEl) return;
+        state.isOpen = false;
+        rootEl.classList.remove('open');
+        if (orbEl) orbEl.classList.remove('active');
+    }
+
+    function togglePanel() {
+        if (state.isOpen) closePanel();
+        else openPanel();
+    }
+
+    function triggerCopy(spell) {
+        copyText(spell.name).then(ok => {
+            if (ok) {
+                state.copiedId = spell.id;
+                renderList();
+                showToast('已复制：' + spell.name);
+                if (handles.copyFlashTimer) hudWin.clearTimeout(handles.copyFlashTimer);
+                handles.copyFlashTimer = trackTimer(() => {
+                    if (state.copiedId === spell.id) {
+                        state.copiedId = '';
+                        renderList();
+                    }
+                }, 1200);
+            } else {
+                showToast('复制失败，请手动长按法术名复制');
+            }
+        });
+    }
+
+    function renderFilters() {
+        if (!classStripEl || !subStripEl || !levelStripEl) return;
+
+        classStripEl.innerHTML = CLASSES.map(c => {
+            const active = state.classId === c.id ? ' active' : '';
+            return `<button type="button" class="asb-chip${active}" data-cls="${escHtml(c.id)}">${escHtml(c.label)}</button>`;
+        }).join('');
+
+        const curCls = CLASS_MAP[state.classId];
+        if (curCls && curCls.subs && curCls.subs.length > 0) {
+            subStripEl.style.display = 'flex';
+            const allActive = !state.subId ? ' active' : '';
+            const allLabel = curCls.id === 'party' ? '全队常用' : '全部' + curCls.label;
+            const hMax = hornetMaxRing(state.partyLevels.rangerLv);
+            const mMax = mielMaxRing(state.partyLevels.mageLv);
+            const subHtml = curCls.subs.map(s => {
+                const act = state.subId === s.id ? ' active' : '';
+                let label = s.label;
+                if (s.id === 'party:miel') label = `米耶尔 · 防护法师 (至${mMax}环)`;
+                else if (s.id === 'party:hornet') label = hMax > 0 ? `霍妮特 · 妖精游侠 (至${hMax}环)` : '霍妮特 · 妖精游侠 (未解锁)';
+                return `<button type="button" class="asb-chip sub${act}" data-sub="${escHtml(s.id)}">${escHtml(label)}</button>`;
+            }).join('');
+            subStripEl.innerHTML = `<button type="button" class="asb-chip sub${allActive}" data-sub="">${escHtml(allLabel)}</button>` + subHtml;
+        } else {
+            subStripEl.style.display = 'none';
+            subStripEl.innerHTML = '';
+        }
+
+        levelStripEl.innerHTML = LEVELS.map(lv => {
+            const active = state.levelId === lv.id ? ' active' : '';
+            return `<button type="button" class="asb-chip lv${active}" data-lv="${escHtml(lv.id)}">${escHtml(lv.label)}</button>`;
+        }).join('');
+
+        if (searchClearEl) {
+            searchClearEl.style.display = state.query ? 'flex' : 'none';
+        }
+        if (resetBtnEl) {
+            const dirty = Boolean(state.query || state.levelId !== 'all' || state.subId || state.classId !== 'party');
+            resetBtnEl.style.display = dirty ? 'inline-block' : 'none';
+        }
+    }
+
+    function levelPillClass(lv) {
+        if (lv === 0) return 'lv-0';
+        if (lv <= 2) return 'lv-low';
+        if (lv === 3) return 'lv-mid';
+        if (lv <= 6) return 'lv-high';
+        return 'lv-leg';
+    }
+
+    function renderList() {
+        if (!listEl) return;
+        const items = getFilteredSpells();
+        if (countEl) countEl.textContent = items.length + ' 项';
+
+        if (items.length === 0) {
+            listEl.innerHTML = '<div class="asb-empty">未找到匹配法术。<br>试试清空搜索词，或切回「全部」职业 /「全环」。</div>';
+            return;
+        }
+
+        const activeSubMeta = state.subId ? SUB_MAP[state.subId] : null;
+        const html = items.map(({ spell, isSubFeatured }) => {
+            const expanded = state.expandedId === spell.id;
+            const copied = state.copiedId === spell.id;
+            const tier = getAnmuTierInfo(spell);
+            const lvText = spell.lv === 0 ? '戏法' : spell.lv + '环';
+
+            const tags = [];
+            if (isSubFeatured) {
+                const badgeText = activeSubMeta ? activeSubMeta.badge : '副职';
+                tags.push(`<span class="asb-tag sub">${escHtml(badgeText)}</span>`);
+            }
+            if (spell.conc) tags.push('<span class="asb-tag conc">专</span>');
+            if (spell.ritual) tags.push('<span class="asb-tag rit">仪</span>');
+            if (spell.time === '1反应' || spell.time === '1附赠动作') {
+                tags.push(`<span class="asb-tag act">${escHtml(spell.time.slice(1))}</span>`);
+            }
+
+            let detailHtml = '';
+            if (expanded) {
+                const clsLabels = spell.cls.map(cid => (CLASS_MAP[cid] ? CLASS_MAP[cid].label : cid)).join(' / ');
+                const higherHtml = spell.higher
+                    ? `<div class="asb-higher"><strong>升环效果：</strong>${escHtml(spell.higher)}</div>`
+                    : '';
+                detailHtml = `
+                    <div class="asb-detail">
+                        <div class="asb-meta-grid">
+                            <div><span class="asb-meta-k">施法时间：</span><span class="asb-meta-v">${escHtml(spell.time)}</span></div>
+                            <div><span class="asb-meta-k">施法距离：</span><span class="asb-meta-v">${escHtml(spell.range)}</span></div>
+                            <div><span class="asb-meta-k">持续时间：</span><span class="asb-meta-v">${escHtml(spell.dur)}${spell.conc ? '（需专注）' : ''}</span></div>
+                            <div><span class="asb-meta-k">学派/对抗：</span><span class="asb-meta-v">${escHtml(spell.school)} · ${escHtml(spell.save)}</span></div>
+                        </div>
+                        <p class="asb-desc">${escHtml(spell.desc)}</p>
+                        ${higherHtml}
+                        <div class="asb-detail-foot">
+                            <span class="asb-en-cls">${escHtml(spell.en)}${clsLabels ? ' · ' + escHtml(clsLabels) : ''}</span>
+                            <button type="button" class="asb-copy-pill${copied ? ' copied' : ''}" data-copy="${escHtml(spell.id)}">${copied ? '✓ 已复制' : '复制法术名'}</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="asb-card${expanded ? ' expanded' : ''}" data-sp="${escHtml(spell.id)}">
+                    <div class="asb-card-row" data-toggle="${escHtml(spell.id)}">
+                        <div class="asb-lv-pill ${levelPillClass(spell.lv)}">
+                            <span>${escHtml(lvText)}</span>
+                            <span class="asb-lv-sub">${escHtml(tier.label)}</span>
+                        </div>
+                        <div class="asb-card-main">
+                            <div class="asb-card-title-line">
+                                <span class="asb-sp-name">${escHtml(spell.name)}</span>
+                                ${tags.join('')}
+                            </div>
+                            <div class="asb-short">${escHtml(spell.short)}</div>
+                        </div>
+                        <button type="button" class="asb-copy-btn${copied ? ' copied' : ''}" data-copy="${escHtml(spell.id)}" title="复制法术名" aria-label="复制${escHtml(spell.name)}">${copied ? SVG_CHECK : SVG_COPY}</button>
+                        <span class="asb-chev">▼</span>
+                    </div>
+                    ${detailHtml}
+                </div>
+            `;
+        }).join('');
+
+        listEl.innerHTML = html;
+    }
+
+    function bindEvents() {
+        // 悬浮球拖拽与点击（Pointer Capture）
+        let dragging = false;
+        let justMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let startLeft = 0;
+        let startTop = 0;
+
+        trackListener(orbEl, 'pointerdown', e => {
+            if (e.button && e.button !== 0) return;
+            dragging = true;
+            justMoved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            startLeft = orbEl.offsetLeft;
+            startTop = orbEl.offsetTop;
+            orbEl.classList.remove('snapping');
+            orbEl.classList.add('dragging');
+            try { orbEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+            const onMove = ev => {
+                if (!dragging) return;
+                if (Math.abs(ev.clientX - startX) + Math.abs(ev.clientY - startY) > 6) {
+                    justMoved = true;
+                }
+                if (handles.dragRAF) hudWin.cancelAnimationFrame(handles.dragRAF);
+                handles.dragRAF = hudWin.requestAnimationFrame(() => {
+                    const vw = hudWin.innerWidth || 375;
+                    const vh = hudWin.innerHeight || 667;
+                    const ow = orbEl.offsetWidth || 44;
+                    const oh = orbEl.offsetHeight || 44;
+                    const nx = clamp(startLeft + (ev.clientX - startX), 4, Math.max(4, vw - ow - 4));
+                    const ny = clamp(startTop + (ev.clientY - startY), 8, Math.max(8, vh - oh - 8));
+                    orbEl.style.left = nx + 'px';
+                    orbEl.style.top = ny + 'px';
+                });
+            };
+
+            const finishDrag = ev => {
+                if (!dragging) return;
+                dragging = false;
+                orbEl.classList.remove('dragging');
+                try { orbEl.releasePointerCapture(e.pointerId); } catch (_) {}
+                orbEl.removeEventListener('pointermove', onMove);
+                orbEl.removeEventListener('pointerup', finishDrag);
+                orbEl.removeEventListener('pointercancel', finishDrag);
+
+                if (justMoved) {
+                    const vw = hudWin.innerWidth || 375;
+                    const vh = hudWin.innerHeight || 667;
+                    const ow = orbEl.offsetWidth || 44;
+                    const curLeft = orbEl.offsetLeft;
+                    const curTop = orbEl.offsetTop;
+                    const side = curLeft + ow / 2 < vw / 2 ? 'left' : 'right';
+                    const topPct = clamp(curTop / Math.max(1, vh), 0.06, 0.88);
+                    state.orbPos = { side, topPct };
+                    saveOrbPos(state.orbPos);
+                    applyOrbPosition(true);
+                } else {
+                    togglePanel();
+                }
+                ev.stopPropagation();
+            };
+
+            orbEl.addEventListener('pointermove', onMove);
+            orbEl.addEventListener('pointerup', finishDrag);
+            orbEl.addEventListener('pointercancel', finishDrag);
+        });
+
+        // 遮罩与关闭按钮
+        trackListener(rootEl.querySelector('.asb-backdrop'), 'click', closePanel);
+        trackListener(rootEl.querySelector('.asb-close-btn'), 'click', closePanel);
+        trackListener(rootEl.querySelector('.asb-foot-close'), 'click', closePanel);
+
+        // 重置过滤
+        trackListener(resetBtnEl, 'click', () => {
+            state.classId = 'party';
+            state.subId = '';
+            state.levelId = 'all';
+            state.query = '';
+            state.expandedId = '';
+            if (searchInputEl) searchInputEl.value = '';
+            renderFilters();
+            renderList();
+        });
+
+        // 搜索框
+        trackListener(searchInputEl, 'input', () => {
+            state.query = searchInputEl.value || '';
+            renderFilters();
+            renderList();
+        });
+        trackListener(searchClearEl, 'click', () => {
+            state.query = '';
+            if (searchInputEl) {
+                searchInputEl.value = '';
+                searchInputEl.focus();
+            }
+            renderFilters();
+            renderList();
+        });
+
+        // 职业、副职与环位筛选（事件委托）
+        trackListener(classStripEl, 'click', ev => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('[data-cls]') : null;
+            if (!btn) return;
+            const cid = btn.getAttribute('data-cls');
+            if (!cid || state.classId === cid) return;
+            state.classId = cid;
+            state.subId = '';
+            state.expandedId = '';
+            renderFilters();
+            renderList();
+            if (listEl) listEl.scrollTop = 0;
+        });
+
+        trackListener(subStripEl, 'click', ev => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('[data-sub]') : null;
+            if (!btn) return;
+            const sid = btn.getAttribute('data-sub') || '';
+            state.subId = state.subId === sid ? '' : sid;
+            state.expandedId = '';
+            renderFilters();
+            renderList();
+            if (listEl) listEl.scrollTop = 0;
+        });
+
+        trackListener(levelStripEl, 'click', ev => {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lv]') : null;
+            if (!btn) return;
+            const lid = btn.getAttribute('data-lv') || 'all';
+            state.levelId = lid;
+            state.expandedId = '';
+            renderFilters();
+            renderList();
+            if (listEl) listEl.scrollTop = 0;
+        });
+
+        // 列表点击展开 / 一键复制（事件委托）
+        trackListener(listEl, 'click', ev => {
+            const copyBtn = ev.target && ev.target.closest ? ev.target.closest('[data-copy]') : null;
+            if (copyBtn) {
+                ev.stopPropagation();
+                const id = copyBtn.getAttribute('data-copy');
+                const found = SPELLS.find(s => s.id === id);
+                if (found) triggerCopy(found);
+                return;
+            }
+            const row = ev.target && ev.target.closest ? ev.target.closest('[data-toggle]') : null;
+            if (row) {
+                const id = row.getAttribute('data-toggle');
+                state.expandedId = state.expandedId === id ? '' : id;
+                renderList();
+            }
+        });
+
+        // 视口变化重新吸边 & ESC 关闭
+        trackListener(hudWin, 'resize', () => applyOrbPosition(false));
+        trackListener(hudDoc, 'keydown', ev => {
+            if (ev.key === 'Escape' && state.isOpen) closePanel();
+        });
+    }
+
+    function boot() {
+        if (!hudDoc.body) return;
+        cleanup();
+        ensureStyle();
+        state.orbPos = loadOrbPos();
+
+        rootEl = hudDoc.createElement('div');
+        rootEl.id = ROOT_ID;
+        rootEl.innerHTML = `
+            <button type="button" class="asb-orb" title="安姆法表速查" aria-label="打开法表速查">
+                ${SVG_BOOK}
+                <span class="asb-orb-badge">法</span>
+            </button>
+            <div class="asb-backdrop"></div>
+            <div class="asb-modal-wrap">
+                <div class="asb-panel" role="dialog" aria-modal="true" aria-label="安姆法表速查">
+                    <div class="asb-top">
+                        <div class="asb-head">
+                            <div class="asb-title-wrap">
+                                <span class="asb-title">📖 安姆法表速查</span>
+                                <span class="asb-count">0 项</span>
+                            </div>
+                            <div class="asb-head-actions">
+                                <button type="button" class="asb-reset-btn" style="display:none;">重置</button>
+                                <button type="button" class="asb-close-btn" aria-label="关闭">✕</button>
+                            </div>
+                        </div>
+                        <div class="asb-search-wrap">
+                            <span class="asb-search-ico">${SVG_SEARCH}</span>
+                            <input type="search" class="asb-search" placeholder="搜法术名 / 英文 / 关键词（如 火焰、反制、传送）" autocomplete="off" spellcheck="false">
+                            <button type="button" class="asb-search-clear" style="display:none;" aria-label="清空搜索">×</button>
+                        </div>
+                        <div class="asb-strip" data-strip="class"></div>
+                        <div class="asb-strip" data-strip="sub" style="display:none;"></div>
+                        <div class="asb-strip" data-strip="level"></div>
+                    </div>
+                    <div class="asb-list"></div>
+                    <div class="asb-footer">
+                        <span>专=专注 · 仪=仪式 · 点击右侧图标复制法术名</span>
+                        <button type="button" class="asb-foot-close">收起</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        hudDoc.body.appendChild(rootEl);
+
+        orbEl = rootEl.querySelector('.asb-orb');
+        listEl = rootEl.querySelector('.asb-list');
+        countEl = rootEl.querySelector('.asb-count');
+        resetBtnEl = rootEl.querySelector('.asb-reset-btn');
+        searchInputEl = rootEl.querySelector('.asb-search');
+        searchClearEl = rootEl.querySelector('.asb-search-clear');
+        classStripEl = rootEl.querySelector('[data-strip="class"]');
+        subStripEl = rootEl.querySelector('[data-strip="sub"]');
+        levelStripEl = rootEl.querySelector('[data-strip="level"]');
+
+        applyOrbPosition(false);
+        renderFilters();
+        renderList();
+        bindEvents();
+        refreshPartyLevels();
+
+        try {
+            const mvu = (typeof Mvu !== 'undefined' && Mvu) || (hudWin && hudWin.Mvu);
+            if (mvu && mvu.events && mvu.events.VARIABLE_UPDATE_ENDED && typeof eventOn === 'function') {
+                eventOn(mvu.events.VARIABLE_UPDATE_ENDED, () => { refreshPartyLevels(); });
+            }
+        } catch (_) {}
+        trackListener(hudWin, 'anmu:mvu-updated', () => { refreshPartyLevels(); });
+
+        try {
+            hudWin.__anmuSpellbookCleanup__ = cleanup;
+            hudWin.__anmuSpellbook__ = {
+                open: openPanel,
+                close: closePanel,
+                toggle: togglePanel,
+                cleanup,
+                refreshPartyLevels,
+                setPreviewLevels: (opts) => {
+                    state.manualLevels = true;
+                    state.partyLevels = {
+                        rangerLv: Math.max(1, Math.round(Number(opts && opts.rangerLv) || 7)),
+                        mageLv: Math.max(1, Math.round(Number(opts && opts.mageLv) || 11)),
+                    };
+                    renderFilters();
+                    renderList();
+                },
+                getPartyLevels: () => Object.assign({}, state.partyLevels),
+                getSpellCount: () => SPELLS.length,
+                getClasses: () => CLASSES.map(c => c.id),
+            };
+        } catch (_) {}
+    }
+
+    // 页面/角色卡卸载时清理残留悬浮球
+    try {
+        window.addEventListener('pagehide', cleanup);
+        window.addEventListener('beforeunload', cleanup);
+    } catch (_) {}
+
+    if (hudDoc.readyState === 'loading') {
+        hudDoc.addEventListener('DOMContentLoaded', boot, { once: true });
+    } else {
+        boot();
+    }
+})();
+
+  </script>
+</body>
+</html>
