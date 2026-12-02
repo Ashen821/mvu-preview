@@ -6,7 +6,7 @@
 
 | 页面 | 地址（部署后） | 说明 |
 | :--- | :--- | :--- |
-| 首页 | `https://<用户名>.github.io/mvu-preview/` | 入口，显示最后更新时间 |
+| 首页 | `https://ashen821.github.io/mvu-preview/` | 入口，显示最后更新时间 |
 | 战斗与检定控制台 | `.../dice-console.html` | 由主项目 `preview_dice_console.html` 复制而来 |
 | 法表速查悬浮球 | `.../spellbook.html` | 由主项目 `preview_spellbook.html` 复制而来 |
 
@@ -24,6 +24,8 @@
 
 ## 第一次上传（只需做一次）
 
+> 已于 2026-12-02 完成（仓库 Ashen821/mvu-preview），本节保留作换电脑时的参考。
+
 1. 浏览器登录 GitHub → 右上角 **+** → **New repository**：
    - Repository name 填 `mvu-preview`
    - 可见性选 **Public**（GitHub Pages 免费版必须公开）
@@ -32,7 +34,7 @@
 
    ```powershell
    cd "F:\WorkSpace\MVu预览站"
-   git remote add origin https://github.com/<用户名>/mvu-preview.git
+   git remote add origin https://github.com/Ashen821/mvu-preview.git
    git push -u origin main
    ```
 
@@ -41,7 +43,7 @@
    - Source 选 **Deploy from a branch**
    - Branch 选 **main**，目录选 **/(root)**  然后 **Save**
 4. 等 1 分钟左右刷新该页面，顶部会出现站点地址：
-   `https://<用户名>.github.io/mvu-preview/`
+   `https://ashen821.github.io/mvu-preview/`
 5. 把首页链接发给朋友即可。
 
 ## 注意
