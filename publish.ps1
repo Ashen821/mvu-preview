@@ -46,26 +46,40 @@ foreach ($page in $pages) {
     }
 }
 
+# 校验主项目预览页是否为最新构建产物
+Push-Location -LiteralPath $projectRoot
+try {
+    python build_preview.py --check
+    if ($LASTEXITCODE -ne 0) {
+        Stop-WithError '主项目 preview_dice_console.html 不是最新构建产物，请先运行 python build_preview.py（或 python tools/check_all.py --build）。'
+    }
+} finally {
+    Pop-Location
+}
+
 $now = Get-Date
 foreach ($page in $pages) {
     Copy-Item -LiteralPath $page.Source -Destination $page.Target -Force
     Write-Host ("  已复制：{0}" -f $page.Title) -ForegroundColor Green
 }
 
-# 首页「最后更新」读取的就是这个文件
-$version = [ordered]@{
-    publishedAt = $now.ToString('yyyy-MM-dd HH:mm')
-    summary     = '两个预览页已同步'
+# 仅当页面确实有变化时才更新 version.json，避免每次无改动也生成空提交
+$pageChanges = @(git status --porcelain -- dice-console.html spellbook.html index.html)
+if ($pageChanges.Count -gt 0) {
+    $version = [ordered]@{
+        publishedAt = $now.ToString('yyyy-MM-dd HH:mm')
+        summary     = '两个预览页已同步'
+    }
+    $json = $version | ConvertTo-Json
+    [System.IO.File]::WriteAllText((Join-Path $siteRoot 'version.json'), $json, (New-Object System.Text.UTF8Encoding($false)))
 }
-$json = $version | ConvertTo-Json
-[System.IO.File]::WriteAllText((Join-Path $siteRoot 'version.json'), $json, (New-Object System.Text.UTF8Encoding($false)))
 
 # ---- 提交到本地仓库 ----
-git add -A
+git add -- dice-console.html spellbook.html index.html version.json
 if ($LASTEXITCODE -ne 0) {
     Stop-WithError 'git add 失败：仓库可能被其他窗口占用（例如另一个提交正在进行），关掉后重试。'
 }
-$pending = @(git status --porcelain)
+$pending = @(git status --porcelain -- dice-console.html spellbook.html index.html version.json)
 if ($pending.Count -gt 0) {
     git commit -q -m ("publish: " + $now.ToString('yyyy-MM-dd HH:mm'))
     if ($LASTEXITCODE -ne 0) {

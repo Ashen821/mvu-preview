@@ -155,8 +155,8 @@
       <span>切换本队等级预览：</span>
       <button type="button" class="st-lvbtn active" onclick="setLvPreset(this, 7, 11)">开局(游侠7/法11)</button>
       <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 9, 13)">进阶(游侠9/法13)</button>
-      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 13, 15)">高环(游侠13/法15)</button>
-      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 17, 17)">巅峰(游侠17/法17)</button>
+      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 11, 15)">高环(游侠11/法15)</button>
+      <button type="button" class="st-lvbtn" onclick="setLvPreset(this, 15, 17)">巅峰(游侠15/法17)</button>
     </div>
     <div class="st-chat">
       <div class="st-tip">
@@ -210,7 +210,7 @@
     const STYLE_ID = 'anmu-spellbook-style';
     const TOAST_ID = 'anmu-spellbook-toast';
     const STORAGE_KEY = 'anmu_spellbook_orb_v1';
-    const BASE_Z = 2147482000;
+    const BASE_Z = 99900;
 
     // ── 宿主页定位（优先顶层 SillyTavern window） ──
     let hudWin = window;
@@ -1843,6 +1843,17 @@
     // ── 本队等级与解锁环位计算（纯只读外部读取，零上下文占用） ──
     function parseHornetTracks(cls, totalLv) {
         const tot = Math.max(1, Math.round(Number(totalLv) || 11));
+        if (cls && typeof cls === 'object' && !Array.isArray(cls)) {
+            const rObj = cls['游侠'];
+            const fObj = cls['战士'];
+            const rLv = rObj && typeof rObj === 'object' ? Number(rObj['等级']) : Number(rObj);
+            const fLv = fObj && typeof fObj === 'object' ? Number(fObj['等级']) : Number(fObj);
+            const hasR = Number.isFinite(rLv) && rLv > 0;
+            const hasF = Number.isFinite(fLv) && fLv > 0;
+            if (hasR && hasF) return { rangerLv: Math.round(rLv), fighterLv: Math.round(fLv) };
+            if (hasR) return { rangerLv: Math.round(rLv), fighterLv: Math.max(0, tot - Math.round(rLv)) };
+            if (hasF) return { rangerLv: Math.max(0, tot - Math.round(fLv)), fighterLv: Math.round(fLv) };
+        }
         const s = String(cls || '');
         const rm = s.match(/游侠\s*[（(]\s*(\d+)\s*[)）]/);
         const fm = s.match(/战士\s*[（(]\s*(\d+)\s*[)）]/);
@@ -1859,10 +1870,21 @@
         return { rangerLv: r, fighterLv: Math.max(0, tot - r) };
     }
 
+    function parseMageLv(cls, totalLv) {
+        if (cls && typeof cls === 'object' && !Array.isArray(cls)) {
+            const mObj = cls['法师'];
+            const mLv = mObj && typeof mObj === 'object' ? Number(mObj['等级']) : Number(mObj);
+            if (Number.isFinite(mLv) && mLv > 0) return Math.round(mLv);
+        }
+        return Math.max(1, Math.round(Number(totalLv) || 11));
+    }
+
     function hornetMaxRing(rangerLv) {
-        const r = Math.max(1, Math.round(Number(rangerLv) || 7));
-        if (r >= 17) return 5;
-        if (r >= 13) return 4;
+        const n = Number(rangerLv);
+        const r = Number.isFinite(n) ? Math.max(0, Math.round(n)) : 7;
+        // 压缩后的游侠节奏：11 级解锁 4 环、15 级解锁 5 环
+        if (r >= 15) return 5;
+        if (r >= 11) return 4;
         if (r >= 9) return 3;
         if (r >= 5) return 2;
         if (r >= 2) return 1;
@@ -1902,6 +1924,7 @@
         toastTimer: null,
         copyFlashTimer: null,
         dragRAF: null,
+        disposed: false,
     };
 
     function trackTimer(fn, delay) {
@@ -1924,6 +1947,7 @@
     }
 
     function cleanup() {
+        handles.disposed = true;
         for (const id of handles.timers) {
             try { hudWin.clearTimeout(id); } catch (_) {}
         }
@@ -2090,9 +2114,9 @@
         const hero = stat['主角'] || {};
         const mireille = (stat['同行伙伴'] && stat['同行伙伴']['米耶尔']) || {};
         const heroLv = Math.max(1, Math.round(Number(hero['等级'] ?? 11) || 11));
-        const heroCls = String(hero['职业'] || '妖精漫游者游侠(7) / 战斗大师战士(4)');
+        const heroCls = hero['职业'] || { 游侠: { 子职: '妖精漫游者', 等级: 7 }, 战士: { 子职: '战斗大师', 等级: 4 } };
         const nextRangerLv = parseHornetTracks(heroCls, heroLv).rangerLv;
-        const nextMageLv = Math.max(1, Math.round(Number(mireille['等级'] ?? 11) || 11));
+        const nextMageLv = parseMageLv(mireille['职业'], mireille['等级']);
         if (nextRangerLv !== state.partyLevels.rangerLv || nextMageLv !== state.partyLevels.mageLv) {
             state.partyLevels = { rangerLv: nextRangerLv, mageLv: nextMageLv };
             if (state.isOpen && state.classId === 'party') {
@@ -2939,6 +2963,7 @@
                 }
                 if (handles.dragRAF) hudWin.cancelAnimationFrame(handles.dragRAF);
                 handles.dragRAF = hudWin.requestAnimationFrame(() => {
+                    if (!dragging) return;
                     const vw = hudWin.innerWidth || 375;
                     const vh = hudWin.innerHeight || 667;
                     const ow = orbEl.offsetWidth || 44;
@@ -2953,6 +2978,10 @@
             const finishDrag = ev => {
                 if (!dragging) return;
                 dragging = false;
+                if (handles.dragRAF) {
+                    try { hudWin.cancelAnimationFrame(handles.dragRAF); } catch (_) {}
+                    handles.dragRAF = null;
+                }
                 orbEl.classList.remove('dragging');
                 try { orbEl.releasePointerCapture(e.pointerId); } catch (_) {}
                 orbEl.removeEventListener('pointermove', onMove);
@@ -3137,12 +3166,20 @@
         bindEvents();
         refreshPartyLevels();
 
-        try {
-            const mvu = (typeof Mvu !== 'undefined' && Mvu) || (hudWin && hudWin.Mvu);
-            if (mvu && mvu.events && mvu.events.VARIABLE_UPDATE_ENDED && typeof eventOn === 'function') {
-                eventOn(mvu.events.VARIABLE_UPDATE_ENDED, () => { refreshPartyLevels(); });
-            }
-        } catch (_) {}
+        const attachMvuListener = (retry = 0) => {
+            if (handles.disposed) return;
+            try {
+                const mvu = (typeof Mvu !== 'undefined' && Mvu) || (hudWin && hudWin.Mvu);
+                if (mvu && mvu.events && mvu.events.VARIABLE_UPDATE_ENDED && typeof eventOn === 'function') {
+                    eventOn(mvu.events.VARIABLE_UPDATE_ENDED, () => {
+                        if (!handles.disposed) refreshPartyLevels();
+                    });
+                    return;
+                }
+            } catch (_) {}
+            if (retry < 10) trackTimer(() => attachMvuListener(retry + 1), 1000);
+        };
+        attachMvuListener(0);
         trackListener(hudWin, 'anmu:mvu-updated', () => { refreshPartyLevels(); });
 
         try {
